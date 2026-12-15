@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>播客 AI 后期套件 · 小明工作台</title>
+<meta name="description" content="199 元播客后期套件，含 4 个 Skill、22 个功能脚本和安装指南。先试远程录音对齐，再通过 B 站私信订购。">
+<meta name="theme-color" content="#f8f8f5">
+<link rel="icon" href="/studio/mark.svg?v=ming1" type="image/svg+xml">
+<link rel="canonical" href="https://ai-xiaomin.onrender.com/shop/">
+<meta property="og:url" content="https://ai-xiaomin.onrender.com/shop/">
+<meta property="og:title" content="播客 AI 后期套件 · 小明工作台">
+<meta property="og:type" content="website">
+<meta property="og:description" content="199 元播客后期套件，含 4 个 Skill、22 个功能脚本和安装指南。先试远程录音对齐，再通过 B 站私信订购。">
+<meta property="og:image" content="https://ai-xiaomin.onrender.com/studio/sea-1560.webp">
+
+<link rel="stylesheet" href="/studio/studio.css?v=20261215">
+<script src="/studio/index-data.js?v=20261215e" defer></script>
+<script src="/studio/studio.js?v=20261215b" defer></script>
+<link rel="stylesheet" href="/studio/features.css?v=20261215e">
+</head>
+<body class="editorial">
+<a class="skip" href="#content">跳到正文</a>
+<header class="topbar wrap" id="top">
+<a class="brand" href="/" aria-label="小明工作台首页"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 34" fill="#191915"><path d="M1 0h11v4H5v7H1zm38 0H28v4h7v7h4zM1 34h11v-4H5v-7H1zM39 34H28v-4h7v-7h4z"/><path d="M8 8h10v18H8zm3 3v4h4v-4zm0 7v5h4v-5z" fill-rule="evenodd"/><path fill="#e24320" d="M21 7h11v20h-5v-3h2v-4h-5l-1 7h-4l2-9zm3 3v2h5v-2zm0 5v2h5v-2z" fill-rule="evenodd"/></svg><span>小明工作台</span></a>
+<nav id="nav" aria-label="主导航"><a href="/" >首页</a><a href="/projects/" >项目索引</a><a href="/creator/" >摄影</a><a href="/podcast/" >播客</a><a href="/field/" >教学与在地</a><a href="/tools/" aria-current="page">工具</a><a href="/about/" >关于</a>
+</nav>
+<div class="util"><span class="city"><span class="dial" aria-hidden="true"></span>常熟 <time id="time"></time></span>
+<button type="button" class="find" aria-label="搜索全站" title="搜索 ⌘ K" data-search><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="7.2"/><path d="m15.5 15.5 6 6"/></svg></button>
+<button type="button" class="burger" aria-label="菜单" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 8h22M1 16h22"/></svg><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5l14 14m0-14L5 19"/></svg></button></div></header>
+<main id="content" class="wrap shop">
+<header class="pitch">
+<div><span class="over">Skill 商店　/　Podcast 01</span><h1>播客 AI<br>后期套件</h1>
+<p>开头对准了，聊到半小时，嘉宾的声音又慢了半拍。把会议录屏和各自的原声交给脚本，找出时间差，再决定从哪一句剪。</p>
+<div class="actions"><a class="primary" href="#order">¥199　选购套件 ↘</a><a class="under" href="#contents">查看交付清单 ↓</a></div>
+<small>v1.0.0　/　macOS · Antigravity　/　数字下载包</small></div>
+<figure class="material audio-demo" id="demo">
+<figcaption><span>双轨对齐实验</span><span>模拟波形　01 / 04</span></figcaption>
+<div class="screen"><div class="wave-labels"><span>开头　00:00</span><span>结尾　30:00</span></div>
+<svg viewBox="0 0 540 214" role="img" aria-label="录屏与嘉宾轨在开头和结尾的波峰位置示意图">
+<defs><pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M0 18V0H18" fill="none" stroke="#d0dcc7" opacity=".18"/></pattern>
+<clipPath id="pane"><path d="M0 0H261V214H0ZM279 0H540V214H279Z"/></clipPath></defs>
+<g clip-path="url(#pane)"><path fill="url(#grid)" d="M0 0H540V214H0Z"/>
+<g fill="none" stroke="#a6ac9d" opacity=".6"><path d="M0 57H540M0 157H540M69 0V214M348 0V214" stroke-dasharray="4 4"/></g>
+<g fill="none" stroke-width="2.3"><path id="signal" d="M0 57h253" stroke="#c1eaba"/><path id="take" d="M0 157h253" stroke="#ff8758"/></g></g></svg>
+<div class="legend"><span>录屏参考轨</span><span>嘉宾本地轨</span></div></div>
+<div class="switches" hidden><button data-mode="0" aria-pressed="true">原始录音</button><button data-mode="1" aria-pressed="false">只对开头</button><button data-mode="2" aria-pressed="false">校正漂移</button></div>
+<p id="result" aria-live="polite">嘉宾轨开头晚了 420 毫秒，到结尾晚了 600 毫秒。</p>
+</figure>
+</header>
+<section class="chapter" id="contents"><div><span class="over">Inside the kit</span><h2>一套里有四个 Skill</h2></div>
+<div class="prose"><p>同一场谈话，录法不同，处理顺序也不同。展开看每一步需要的素材、检查方法和交付文件。</p>
+<div class="notes">
+<details open><summary>01　远程多轨对齐与粗剪</summary><p>导入会议录屏、主持人与嘉宾分轨。先用共同声音找时间差，必要时用多段转写匹配。分段检查漂移和切口，输出审片视频、无字幕底片和 SRT 字幕。</p><code>video_acoustic_alignment.py · verify_splices.py</code></details>
+<details><summary>02　同一房间的混音</summary><p>把每支麦克风的录音分开，找出分段错位与串音。检查混音时长、峰值和响度，保留前后两个版本供耳朵比较。需要换入剪映时先复制工程。</p><code>verify_mix.py · clone_jianying_project.py</code></details>
+<details><summary>03　单轨口播粗剪</summary><p>将长录音分块转写，保留绝对时间。把“321”重录口令和长停顿列成候选切点，人工试听后再剪，给呼吸留出余量。</p><code>siliconflow_asr.py · podcast_rough_cut.py</code></details>
+<details><summary>04　成片包装与发布检查</summary><p>用定稿音频重新对齐文字，生成节目时间轴、封面与竖屏切片。核对时间码和小宇宙节目简介的 HTML 格式，最后在本地页面汇总待发布内容。</p><code>build_publish_hub.py · validate_delivery.py</code></details>
+</div><a href="/skill-store/#xm-podcast-remote-multitrack-roughcut" class="under">先试免费版的远程对轨清单 ↗</a></div></section>
+<section class="chapter"><div><span class="over">Compatibility</span><h2>下单前先看环境</h2></div><div class="prose"><p>面向 Mac 上使用 Antigravity 的创作者。准备 Python 3.11 或以上版本、FFmpeg 和 Chrome。部分逐词字幕功能另需 Apple 芯片和 MLX。其他系统请先咨询兼容性。</p><p>安装包内有 4 个 Skill、22 个 Python 功能脚本、1 份粗剪测试、安装脚本、配置模板和说明。免费库提供轻量工作步骤。<strong>199 元包含这套数字文件，不含代剪、第三方账号和接口费用。</strong></p><p>可选云端转写会将音频发送给转写服务，需自备密钥并承担用量费用。请先取得录音使用许可，不能外传的素材请勿启用云端转写。</p></div></section>
+<section id="order" class="chapter"><div><span class="over">Order　/　01</span><h2>确认选购信息</h2></div>
+<div class="prose">
+<div class="ticket"><div class="sum"><div>播客 AI 后期套件 <small>v1.0.0　× 1 份</small></div><strong>¥199</strong></div>
+<p>选出最常遇到的场景，方便我核对环境。每份都含四个 Skill。</p>
+<div class="fields"><label>录制场景<select id="usecase"><option>远程多轨访谈</option><option>同房间多人录音</option><option>单人口播粗剪</option><option>成片包装与发布</option></select></label><label>电脑环境<select id="device"><option>请帮我确认兼容性</option><option>Mac · Apple 芯片</option><option>Mac · Intel 芯片</option><option>其他系统，先咨询</option></select></label></div>
+<label for="draft">私信内容</label><textarea id="draft" rows="4" readonly>你好，我想购买播客 AI 后期套件 v1.0.0，1 份 199 元。请先帮我核实兼容性、付款与交付方式。</textarea>
+<div class="actions"><button class="primary" data-copy hidden>复制选购信息</button><a href="https://space.bilibili.com/14987" class="under" target="_blank" rel="noopener noreferrer">去 B 站发私信 ↗</a></div><small role="status"></small></div>
+<h3>怎么收货？</h3><p>复制上面的文字，进入「搞艺术的小明」B 站主页，点「发消息」粘贴发送。手机端可在哔哩哔哩 App 搜索 UID 14987。先确认兼容性、付款和交付安排，我核实到账后会人工发送下载信息。</p><p>此页只在本机生成文字，不会提交订单或扣款。请勿在评论区留下个人资料、密钥或付款凭证。</p>
+</div></section>
+</main>
+<script src="/studio/offer.js?v=20261215e" defer></script>
+<footer class="foot wrap">
+<div><a class="brand" href="/" aria-label="小明工作台首页"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 34" fill="#191915"><path d="M1 0h11v4H5v7H1zm38 0H28v4h7v7h4zM1 34h11v-4H5v-7H1zM39 34H28v-4h7v-7h4z"/><path d="M8 8h10v18H8zm3 3v4h4v-4zm0 7v5h4v-5z" fill-rule="evenodd"/><path fill="#e24320" d="M21 7h11v20h-5v-3h2v-4h-5l-1 7h-4l2-9zm3 3v2h5v-2zm0 5v2h5v-2z" fill-rule="evenodd"/></svg><span>小明工作台</span></a><nav aria-label="站外主页"><a class="social" href="https://space.bilibili.com/14987">哔哩哔哩 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="social" href="https://www.douyin.com/user/MS4wLjABAAAAuCIdWPp_zTJqLV8wiqz-r2ZshGCSs36JuKJuDR7uIa4fbTyFKCcBqPMZUI8rgEKO">抖音 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="social" href="https://www.youtube.com/channel/UCC6olgibNJxA1oxG2FlO2CQ">YouTube <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="social" href="https://www.xiaohongshu.com/user/profile/5ca42c54000000001603c81a">小红书 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="social" href="https://www.xiaoyuzhoufm.com/podcast/6106db87d8dd6e8d8f872427">小宇宙 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="social" href="https://github.com/smwswk">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+</nav><a class="backtop" href="#top">回顶部 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22V3M4 11l8-8 8 8"/></svg></a></div>
+<div class="legal"><span>© 2026 搞艺术的小明</span><span>常熟，中国 &nbsp; / &nbsp; 更新于 2026.12.15</span></div>
+</footer>
+<dialog id="lookup" aria-label="搜索小明工作台">
+<div class="qline"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="7.2"/><path d="m15.5 15.5 6 6"/></svg><input id="query" type="search" placeholder="搜索项目、单集、视频、工具…" aria-label="搜索关键词" autocomplete="off"><button data-close aria-label="关闭搜索"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5l14 14m0-14L5 19"/></svg></button></div>
+<div id="found" aria-live="polite"></div>
+<div id="hits"></div></dialog>
+<dialog id="loupe" aria-label="大图查看器"><button data-close aria-label="关闭大图"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+<figure><img alt=""><figcaption></figcaption></figure><button data-turn="-1" aria-label="上一张"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 12H3m8-8-8 8 8 8"/></svg></button><button data-turn="1" aria-label="下一张"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></button></dialog>
+</body>
+</html>
