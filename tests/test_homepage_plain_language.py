@@ -51,7 +51,7 @@ class HomepagePlainLanguageTest(unittest.TestCase):
     def test_homepage_uses_public_brand(self):
         html = HOME.read_text()
         self.assertIn("<title>小明工作台 · 搞艺术的小明</title>", html)
-        self.assertIn("搞艺术的小明", html)
+        self.assertIn('<meta name="description" content="搞艺术的小明。', html)
         self.assertIn("© 2026 搞艺术的小明", html)
         self.assertNotIn("复制微信", html)
         self.assertIn('class="home-page workbench-home"', html)
