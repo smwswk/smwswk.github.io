@@ -30,7 +30,11 @@ class ResponsiveMedia(unittest.TestCase):
             self.assertEqual(hero["sizes"], preload["imagesizes"])
             self.assertEqual(hero["srcset"], preload["imagesrcset"])
             self.assertEqual(hero["fetchpriority"], "high")
-            self.assertNotIn("loading", hero)
+            # The preload starts immediately on the selected host. The native
+            # img must not also be fetched speculatively from the other one.
+            self.assertEqual(hero["loading"], "lazy")
+            self.assertEqual(preload["media"], "(scripting: none)")
+            self.assertIn("preload.media = 'all'", (ROOT / path).read_text())
             self.assertTrue(page.find("template", "data-near"))
             for img in page.find("img", "src"):
                 self.assertTrue(img["width"] and img["height"])

@@ -128,12 +128,14 @@
     const a=active[frame],img=$('img',loupe);
     const preview=$('img',a);
     img.alt=preview.alt;
-    img.src=preview.currentSrc||preview.src;
+    const small=preview.currentSrc||preview.src;
+    if(small)img.src=small;
+    else img.removeAttribute('src');
     const full=new Image();
     full.onload=()=>{
       if(loupe.open&&active[frame]===a)img.src=full.src;
     };
-    full.src=a.href;
+    if(!window.studioImages?.original(full,a.href))full.src=a.href;
     $('figcaption',loupe).textContent=two(frame+1)+' / '+two(active.length)+'　'+(a.dataset.note||img.alt);
     all('[data-turn]',loupe).forEach(b=>b.hidden=active.length<=1);
   }
@@ -151,6 +153,7 @@
     const large=gallery.classList.toggle('large');
     for(const link of all('a[data-photo]',gallery)){
       const img=$('img',link);
+      if(window.studioImages?.layout(img,link.href,large))continue;
       if(!img.dataset.gridSrc){
         img.dataset.gridSrc=img.getAttribute('src');
         img.dataset.gridChoices=img.getAttribute('srcset')||'';

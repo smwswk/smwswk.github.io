@@ -6,6 +6,219 @@
 <title>失败美学 · 小明工作台</title>
 <meta name="description" content="Failure Aesthetics　本组为 AI 生成的视觉实验。">
 <meta name="theme-color" content="#f8f8f5">
+<script id="image-delivery">
+(() => {
+'use strict';
+const hosts = ['https://ai-xiaomin.onrender.com', 'https://smwswk.github.io'];
+const home = hosts.indexOf(location.origin);
+const preload = document.querySelector('link[imagesrcset]');
+if (home < 0 || !('loading' in HTMLImageElement.prototype) || !window.IntersectionObserver) {
+if (preload) preload.media = 'all';
+return;
+}
+const key = 'studio.imageRoute.v1';
+const ttl = 10 * 60 * 1000;
+const connection = navigator.connection;
+const network = () => connection?.type || connection?.effectiveType || '';
+const saving = () => !!connection?.saveData;
+let best = home, expires = 0, generation = 0, changing = false;
+let healthy = new Set();
+const now = Date.now();
+try {
+const last = JSON.parse(localStorage.getItem(key));
+if (last && (last.site === 0 || last.site === 1) && last.network === network()
+&& last.until > now && last.until <= now + ttl && !saving()) {
+best = last.site;
+expires = last.until;
+healthy.add(best);
+}
+} catch {}
+function remember(site, duration) {
+best = site;
+expires = Date.now() + duration;
+healthy.add(site);
+try {
+localStorage.setItem(key, JSON.stringify({site, until:expires, network:network()}));
+} catch {}
+}
+function measure() {
+if (changing || saving() || Date.now() < expires || navigator.onLine === false) return;
+const round = ++generation;
+changing = true;
+const sample = '/studio/mark.svg?route=' + Math.floor(Date.now() / ttl);
+const done = [false, false], elapsed = [Infinity, Infinity];
+const start = performance.now();
+function finish() {
+if (generation !== round || !changing) return;
+changing = false;
+if (!healthy.size) {
+expires = Date.now() + 30000;
+return;
+}
+const other = 1 - home;
+remember(elapsed[other] + 100 < elapsed[home] ? other : home, ttl);
+}
+healthy = new Set();
+hosts.forEach((origin, i) => {
+const probe = new Image();
+probe.referrerPolicy = 'no-referrer';
+probe.fetchPriority = 'low';
+probe.onload = probe.onerror = event => {
+if (generation !== round || !changing) return;
+done[i] = true;
+if (event.type === 'load' && probe.naturalWidth) {
+healthy.add(i);
+elapsed[i] = performance.now() - start;
+setTimeout(finish, 110);
+}
+if (done[1 - i]) finish();
+};
+probe.src = origin + sample;
+});
+setTimeout(finish, 3200);
+}
+function changed() {
+generation++;
+changing = false;
+best = home;
+expires = 0;
+healthy.clear();
+try { localStorage.removeItem(key); } catch {}
+measure();
+}
+let networkID = network();
+connection?.addEventListener?.('change', () => {
+if (networkID === network()) return;
+networkID = network();
+changed();
+});
+window.addEventListener('online', changed);
+function sizes(value) {
+const scale = (saving() ? 1 : 2) / (devicePixelRatio || 1);
+const slot = value?.match(/([\d.]+)vw/);
+if (!slot || scale >= 1) return value;
+return '(max-width:480px) ' + (Number(slot[1]) * scale).toFixed(2) + 'vw, ' + value;
+}
+function choices(set, site) {
+return set.replace(/(^|,\s*)(\/studio\/[^,\s]+)/g, (_, sep, path) => sep + hosts[site] + path);
+}
+const first = best;
+if (preload) {
+preload.setAttribute('imagesizes', sizes(preload.getAttribute('imagesizes')));
+preload.setAttribute('imagesrcset', choices(preload.getAttribute('imagesrcset'), first));
+preload.media = 'all';
+}
+measure();
+const pending = new WeakMap();
+const grid = new WeakMap();
+const near = new IntersectionObserver(entries => {
+for (const entry of entries) {
+if (!entry.isIntersecting) continue;
+const img = entry.target;
+const item = pending.get(img);
+near.unobserve(img);
+if (item) start(img, item);
+}
+}, {rootMargin:saving() ? '60px 0px' : '210px 0px'});
+function detach(img) {
+near.unobserve(img);
+const last = pending.get(img);
+if (last?.clear) last.clear();
+pending.delete(img);
+}
+function start(img, item) {
+measure();
+let site = item.fixed ?? best;
+let retried = false, timer;
+function request() {
+if (item.set) {
+img.sizes = sizes(item.sizes);
+img.srcset = choices(item.set, site);
+} else img.removeAttribute('srcset');
+img.src = hosts[site] + item.path;
+img.loading = 'eager';
+img.style.removeProperty('visibility');
+img.style.removeProperty('min-width');
+if (!retried && !saving()) {
+timer = setTimeout(() => {
+if (!img.complete && !document.hidden && navigator.onLine !== false) retry();
+}, item.set ? 4500 : 10000);
+}
+}
+function retry() {
+if (retried) {
+detach(img);
+return;
+}
+clearTimeout(timer);
+retried = true;
+site = 1 - site;
+request();
+}
+function loaded() {
+if (retried && best !== site) {
+generation++;
+changing = false;
+remember(site, 120000);
+}
+detach(img);
+}
+item.clear = () => {
+clearTimeout(timer);
+img.removeEventListener('load', loaded);
+img.removeEventListener('error', retry);
+};
+img.addEventListener('load', loaded);
+img.addEventListener('error', retry);
+request();
+}
+function schedule(img, item, immediate) {
+detach(img);
+pending.set(img, item);
+if (immediate) start(img, item);
+else {
+img.style.minWidth = '0';
+img.style.visibility = 'hidden';
+img.removeAttribute('srcset');
+img.removeAttribute('src');
+near.observe(img);
+}
+}
+function prepare(img) {
+if (grid.has(img) || !img.closest('main') || !img.hasAttribute('srcset')) return;
+const path = img.getAttribute('src');
+if (!path?.startsWith('/studio/') && !path?.startsWith('/photo/thumbs/')) return;
+const item = {path, set:img.getAttribute('srcset'), sizes:img.sizes};
+const high = img.getAttribute('fetchpriority') === 'high';
+if (high && preload) item.fixed = first;
+grid.set(img, item);
+schedule(img, item, high);
+}
+const observer = new MutationObserver(records => {
+for (const record of records) for (const node of record.addedNodes) {
+if (node.nodeType !== 1) continue;
+if (node.tagName === 'IMG') prepare(node);
+else if (node.childElementCount) node.querySelectorAll('img[srcset]').forEach(prepare);
+}
+});
+observer.observe(document.documentElement, {childList:true, subtree:true});
+function original(img, href, immediate = true) {
+const url = new URL(href, location.href);
+if (url.origin !== location.origin || !/^\/(creator|photo|lit-visual)\//.test(url.pathname)) return false;
+schedule(img, {path:url.pathname}, immediate);
+return true;
+}
+window.studioImages = {
+original,
+layout(img, href, large) {
+if (!grid.has(img)) return false;
+if (large) return original(img, href, false);
+schedule(img, {...grid.get(img), fixed:undefined}, false);
+return true;
+}
+};
+})();
+</script>
 <link rel="icon" href="/studio/mark.svg" type="image/svg+xml">
 <link rel="canonical" href="https://ai-xiaomin.onrender.com/lit-visual/failure-aesthetics/">
 <meta property="og:url" content="https://ai-xiaomin.onrender.com/lit-visual/failure-aesthetics/">
@@ -16,7 +229,7 @@
 
 <link rel="stylesheet" href="/studio/studio.css?v=20261215">
 <script src="/studio/index-data.js?v=20261215b" defer></script>
-<script src="/studio/studio.js?v=20261215b" defer></script>
+<script src="/studio/studio.js?v=20261215c" defer></script>
 </head>
 <body class="editorial">
 <a class="skip" href="#content">跳到正文</a>
@@ -42,7 +255,7 @@
 <details class="prompt"><summary>查看图像提示词</summary>
 <p><b>abandoned_theater · 废弃剧院</b><br>An empty theater with red velvet seats covered in dust, a single spotlight illuminating the stage where nothing is happening, heavy curtains slightly parted, abandoned grandeur, desaturated warm tones, long stillness, Gregory Crewdson aesthetic, 35mm film</p>
 <p><b>empty_subway_train · 空地铁</b><br>An empty subway train car at night, fluorescent lights humming, seats empty, advertisements still lit, the train moving through dark tunnels with no passengers, reflections in the windows showing empty seats, urban solitude, cool artificial light, symmetrical composition</p></details>
-<div class="gallery artWall"><a class="artframe" data-photo href="images/abandoned_pool_162218.webp"><img src="/studio/i/08bdb5e8b-760.webp" srcset="/studio/i/08bdb5e8b-400.webp 400w, /studio/i/08bdb5e8b-760.webp 760w" sizes="(max-width:740px) 44vw, (min-width:1720px) 490px, 29vw" width="1254" height="1254" alt="废弃泳池" fetchpriority="high" decoding="async" class=""><b>废弃泳池</b><small>被遗弃的空间</small></a><a class="artframe" data-photo href="images/abandoned_theater_162314.webp"><img src="/studio/i/54209ed68-760.webp" srcset="/studio/i/54209ed68-400.webp 400w, /studio/i/54209ed68-760.webp 760w" sizes="(max-width:740px) 44vw, (min-width:1720px) 490px, 29vw" width="1254" height="1254" alt="废弃剧院" loading="lazy" decoding="async" class=""><b>废弃剧院</b><small>被遗弃的空间</small></a><a class="artframe" data-photo href="images/abandoned_hospital_162402.webp"><img src="/studio/i/4509cf2cf-760.webp" srcset="/studio/i/4509cf2cf-400.webp 400w, /studio/i/4509cf2cf-760.webp 760w" sizes="(max-width:740px) 44vw, (min-width:1720px) 490px, 29vw" width="1254" height="1254" alt="废弃医院" loading="lazy" decoding="async" class=""><b>废弃医院</b><small>被遗弃的空间</small></a><a class="artframe" data-photo href="images/abandoned_church_162436.webp"><img src="/studio/i/81da863e9-760.webp" srcset="/studio/i/81da863e9-400.webp 400w, /studio/i/81da863e9-760.webp 760w" sizes="(max-width:740px) 44vw, (min-width:1720px) 490px, 29vw" width="1254" height="1254" alt="废弃教堂" loading="lazy" decoding="async" class=""><b>废弃教堂</b><small>被遗弃的空间</small></a><a class="artframe" data-photo href="images/abandoned_factory_162520.webp"><img src="/studio/i/3f8529ec8-760.webp" srcset="/studio/i/3f8529ec8-400.webp 400w, /studio/i/3f8529ec8-760.webp 760w" sizes="(max-width:740px) 44vw, (min-width:1720px) 490px, 29vw" width="1254" height="1254" alt="废弃工厂" loading="lazy" decoding="async" class=""><b>废弃工厂</b><small>被遗弃的空间</small></a><a class="artframe" data-photo href="images/abandoned_amusement_park_162603.webp"><img src="/studio/i/efdeb7c01-760.webp" srcset="/studio/i/efdeb7c01-400.webp 400w, /studio/i/efdeb7c01-760.webp 760w" sizes="(max-width:740px) 44vw, (min-width:1720px) 490px, 29vw" width="1254" height="1254" alt="废弃游乐园" loading="lazy" decoding="async" class=""><b>废弃游乐园</b><small>被遗弃的空间</small></a><a class="artframe" data-photo href="images/abandoned_library_162647.webp"><img src="/studio/i/2acfe9419-760.webp" srcset="/studio/i/2acfe9419-400.webp 400w, /studio/i/2acfe9419-760.webp 760w" sizes="(max-width:740px) 44vw, (min-width:1720px) 490px, 29vw" width="1254" height="1254" alt="废弃图书馆" loading="lazy" decoding="async" class=""><b>废弃图书馆</b><small>被遗弃的空间</small></a><a class="artframe" data-photo href="images/abandoned_greenhouse_162726.webp"><img src="/studio/i/d5c746aa1-760.webp" srcset="/studio/i/d5c746aa1-400.webp 400w, /studio/i/d5c746aa1-760.webp 760w" sizes="(max-width:740px) 44vw, (min-width:1720px) 490px, 29vw" width="1254" height="1254" alt="废弃温室" loading="lazy" decoding="async" class=""><b>废弃温室</b><small>被遗弃的空间</small></a><a class="artframe" data-photo href="images/abandoned_train_station_162814.webp"><img src="/studio/i/900282ede-760.webp" srcset="/studio/i/900282ede-400.webp 400w, /studio/i/900282ede-760.webp 760w" sizes="(max-width:740px) 44vw, (min-width:1720px) 490px, 29vw" width="1254" height="1254" alt="废弃火车站" loading="lazy" decoding="async" class=""><b>废弃火车站</b><small>被遗弃的空间</small></a><a class="artframe" data-photo href="images/abandoned_ballroom_162859.webp"><img src="/studio/i/47dfcaef6-760.webp" srcset="/studio/i/47dfcaef6-400.webp 400w, /studio/i/47dfcaef6-760.webp 760w" sizes="(max-width:740px) 44vw, (min-width:1720px) 490px, 29vw" width="1254" height="1254" alt="废弃舞厅" loading="lazy" decoding="async" class=""><b>废弃舞厅</b><small>被遗弃的空间</small></a><a class="artframe" data-photo href="images/abandoned_observatory_162938.webp"><img src="/studio/i/f03f2d56e-760.webp" srcset="/studio/i/f03f2d56e-400.webp 400w, /studio/i/f03f2d56e-760.webp 760w" sizes="(max-width:740px) 44vw, (min-width:1720px) 490px, 29vw" width="1254" height="1254" alt="废弃天文台" loading="lazy" decoding="async" class=""><b>废弃天文台</b><small>被遗弃的空间</small></a><a class="artframe" data-photo href="images/empty_subway_train_163029.webp"><img src="/studio/i/b14778218-760.webp" srcset="/studio/i/b14778218-400.webp 400w, /studio/i/b14778218-760.webp 760w" sizes="(max-width:740px) 44vw, (min-width:1720px) 490px, 29vw" width="1254" height="1254" alt="空地铁车厢" loading="lazy" decoding="async" class=""><b>空地铁车厢</b><small>没有人的城市</small></a><a class="artframe" data-photo href="images/empty_highway_dawn_163112.webp"><img src="/studio/i/d67f47e80-760.webp" srcset="/studio/i/d67f47e80-400.webp 400w, /studio/i/d67f47e80-760.webp 760w" sizes="(max-width:740px) 44vw, (min-width:1720px) 490px, 29vw" width="1254" height="1254" alt="空高速公路" loading="lazy" decoding="async" class=""><b>空高速公路</b><small>没有人的城市</small></a><a class="artframe" data-photo href="images/empty_airport_gate_163145.webp"><img src="/studio/i/4157bde59-760.webp" srcset="/studio/i/4157bde59-400.webp 400w, /studio/i/4157bde59-760.webp 760w" sizes="(max-width:740px) 44vw, (min-width:1720px) 490px, 29vw" width="1254" height="1254" alt="空机场登机口" loading="lazy" decoding="async" class=""><b>空机场登机口</b><small>没有人的城市</small></a><a class="artframe" data-photo href="images/empty_stadium_163227.webp"><img src="/studio/i/cbd1b28dc-760.webp" srcset="/studio/i/cbd1b28dc-400.webp 400w, /studio/i/cbd1b28dc-760.webp 760w" sizes="(max-width:740px) 44vw, (min-width:1720px) 490px, 29vw" width="1254" height="1254" alt="空体育场" loading="lazy" decoding="async" class=""><b>空体育场</b><small>没有人的城市</small></a><a class="artframe" data-photo href="images/empty_parking_garage_163312.webp"><img src="/studio/i/ffa734647-760.webp" srcset="/studio/i/ffa734647-400.webp 400w, /studio/i/ffa734647-760.webp 760w" sizes="(max-width:740px) 44vw, (min-width:1720px) 490px, 29vw" width="1254" height="1254" alt="空停车场" loading="lazy" decoding="async" class=""><b>空停车场</b><small>没有人的城市</small></a><a class="artframe" data-photo href="images/city_veins_155951.webp"><img src="/studio/i/ba2b9ea7a-760.webp" srcset="/studio/i/ba2b9ea7a-400.webp 400w, /studio/i/ba2b9ea7a-760.webp 760w" sizes="(max-width:740px) 44vw, (min-width:1720px) 490px, 29vw" width="1254" height="1254" alt="城市脉络" loading="lazy" decoding="async" class=""><b>城市脉络</b><small>沉默的物体</small></a><a class="artframe" data-photo href="images/empty_escalator_155907.webp"><img src="/studio/i/e5aa91c99-760.webp" srcset="/studio/i/e5aa91c99-400.webp 400w, /studio/i/e5aa91c99-760.webp 760w" sizes="(max-width:740px) 44vw, (min-width:1720px) 490px, 29vw" width="1254" height="1254" alt="空扶手梯" loading="lazy" decoding="async" class=""><b>空扶手梯</b><small>沉默的物体</small></a><a class="artframe" data-photo href="images/mirror_wasteland_160142.webp"><img src="/studio/i/5555f5754-760.webp" srcset="/studio/i/5555f5754-400.webp 400w, /studio/i/5555f5754-760.webp 760w" sizes="(max-width:740px) 44vw, (min-width:1720px) 490px, 29vw" width="1254" height="1254" alt="镜中废墟" loading="lazy" decoding="async" class=""><b>镜中废墟</b><small>沉默的物体</small></a><a class="artframe" data-photo href="images/piano_forest_160104.webp"><img src="/studio/i/691a56383-760.webp" srcset="/studio/i/691a56383-400.webp 400w, /studio/i/691a56383-760.webp 760w" sizes="(max-width:740px) 44vw, (min-width:1720px) 490px, 29vw" width="1254" height="1254" alt="钢琴森林" loading="lazy" decoding="async" class=""><b>钢琴森林</b><small>沉默的物体</small></a><a class="artframe" data-photo href="images/vending_machine_beach_160029.webp"><img src="/studio/i/76d70c25f-760.webp" srcset="/studio/i/76d70c25f-400.webp 400w, /studio/i/76d70c25f-760.webp 760w" sizes="(max-width:740px) 44vw, (min-width:1720px) 490px, 29vw" width="1254" height="1254" alt="沙滩贩卖机" loading="lazy" decoding="async" class=""><b>沙滩贩卖机</b><small>沉默的物体</small></a></div>
+<div class="gallery artWall"><a class="artframe" data-photo href="images/abandoned_pool_162218.webp"><img src="/studio/i/08bdb5e8b-760.webp" srcset="/studio/i/08bdb5e8b-400.webp 400w, /studio/i/08bdb5e8b-760.webp 760w" sizes="(max-width:740px) 44vw, (min-width:1720px) 490px, 29vw" width="1254" height="1254" alt="废弃泳池" fetchpriority="high" loading="lazy" decoding="async" class=""><b>废弃泳池</b><small>被遗弃的空间</small></a><a class="artframe" data-photo href="images/abandoned_theater_162314.webp"><img src="/studio/i/54209ed68-760.webp" srcset="/studio/i/54209ed68-400.webp 400w, /studio/i/54209ed68-760.webp 760w" sizes="(max-width:740px) 44vw, (min-width:1720px) 490px, 29vw" width="1254" height="1254" alt="废弃剧院" loading="lazy" decoding="async" class=""><b>废弃剧院</b><small>被遗弃的空间</small></a><a class="artframe" data-photo href="images/abandoned_hospital_162402.webp"><img src="/studio/i/4509cf2cf-760.webp" srcset="/studio/i/4509cf2cf-400.webp 400w, /studio/i/4509cf2cf-760.webp 760w" sizes="(max-width:740px) 44vw, (min-width:1720px) 490px, 29vw" width="1254" height="1254" alt="废弃医院" loading="lazy" decoding="async" class=""><b>废弃医院</b><small>被遗弃的空间</small></a><a class="artframe" data-photo href="images/abandoned_church_162436.webp"><img src="/studio/i/81da863e9-760.webp" srcset="/studio/i/81da863e9-400.webp 400w, /studio/i/81da863e9-760.webp 760w" sizes="(max-width:740px) 44vw, (min-width:1720px) 490px, 29vw" width="1254" height="1254" alt="废弃教堂" loading="lazy" decoding="async" class=""><b>废弃教堂</b><small>被遗弃的空间</small></a><a class="artframe" data-photo href="images/abandoned_factory_162520.webp"><img src="/studio/i/3f8529ec8-760.webp" srcset="/studio/i/3f8529ec8-400.webp 400w, /studio/i/3f8529ec8-760.webp 760w" sizes="(max-width:740px) 44vw, (min-width:1720px) 490px, 29vw" width="1254" height="1254" alt="废弃工厂" loading="lazy" decoding="async" class=""><b>废弃工厂</b><small>被遗弃的空间</small></a><a class="artframe" data-photo href="images/abandoned_amusement_park_162603.webp"><img src="/studio/i/efdeb7c01-760.webp" srcset="/studio/i/efdeb7c01-400.webp 400w, /studio/i/efdeb7c01-760.webp 760w" sizes="(max-width:740px) 44vw, (min-width:1720px) 490px, 29vw" width="1254" height="1254" alt="废弃游乐园" loading="lazy" decoding="async" class=""><b>废弃游乐园</b><small>被遗弃的空间</small></a><a class="artframe" data-photo href="images/abandoned_library_162647.webp"><img src="/studio/i/2acfe9419-760.webp" srcset="/studio/i/2acfe9419-400.webp 400w, /studio/i/2acfe9419-760.webp 760w" sizes="(max-width:740px) 44vw, (min-width:1720px) 490px, 29vw" width="1254" height="1254" alt="废弃图书馆" loading="lazy" decoding="async" class=""><b>废弃图书馆</b><small>被遗弃的空间</small></a><a class="artframe" data-photo href="images/abandoned_greenhouse_162726.webp"><img src="/studio/i/d5c746aa1-760.webp" srcset="/studio/i/d5c746aa1-400.webp 400w, /studio/i/d5c746aa1-760.webp 760w" sizes="(max-width:740px) 44vw, (min-width:1720px) 490px, 29vw" width="1254" height="1254" alt="废弃温室" loading="lazy" decoding="async" class=""><b>废弃温室</b><small>被遗弃的空间</small></a><a class="artframe" data-photo href="images/abandoned_train_station_162814.webp"><img src="/studio/i/900282ede-760.webp" srcset="/studio/i/900282ede-400.webp 400w, /studio/i/900282ede-760.webp 760w" sizes="(max-width:740px) 44vw, (min-width:1720px) 490px, 29vw" width="1254" height="1254" alt="废弃火车站" loading="lazy" decoding="async" class=""><b>废弃火车站</b><small>被遗弃的空间</small></a><a class="artframe" data-photo href="images/abandoned_ballroom_162859.webp"><img src="/studio/i/47dfcaef6-760.webp" srcset="/studio/i/47dfcaef6-400.webp 400w, /studio/i/47dfcaef6-760.webp 760w" sizes="(max-width:740px) 44vw, (min-width:1720px) 490px, 29vw" width="1254" height="1254" alt="废弃舞厅" loading="lazy" decoding="async" class=""><b>废弃舞厅</b><small>被遗弃的空间</small></a><a class="artframe" data-photo href="images/abandoned_observatory_162938.webp"><img src="/studio/i/f03f2d56e-760.webp" srcset="/studio/i/f03f2d56e-400.webp 400w, /studio/i/f03f2d56e-760.webp 760w" sizes="(max-width:740px) 44vw, (min-width:1720px) 490px, 29vw" width="1254" height="1254" alt="废弃天文台" loading="lazy" decoding="async" class=""><b>废弃天文台</b><small>被遗弃的空间</small></a><a class="artframe" data-photo href="images/empty_subway_train_163029.webp"><img src="/studio/i/b14778218-760.webp" srcset="/studio/i/b14778218-400.webp 400w, /studio/i/b14778218-760.webp 760w" sizes="(max-width:740px) 44vw, (min-width:1720px) 490px, 29vw" width="1254" height="1254" alt="空地铁车厢" loading="lazy" decoding="async" class=""><b>空地铁车厢</b><small>没有人的城市</small></a><a class="artframe" data-photo href="images/empty_highway_dawn_163112.webp"><img src="/studio/i/d67f47e80-760.webp" srcset="/studio/i/d67f47e80-400.webp 400w, /studio/i/d67f47e80-760.webp 760w" sizes="(max-width:740px) 44vw, (min-width:1720px) 490px, 29vw" width="1254" height="1254" alt="空高速公路" loading="lazy" decoding="async" class=""><b>空高速公路</b><small>没有人的城市</small></a><a class="artframe" data-photo href="images/empty_airport_gate_163145.webp"><img src="/studio/i/4157bde59-760.webp" srcset="/studio/i/4157bde59-400.webp 400w, /studio/i/4157bde59-760.webp 760w" sizes="(max-width:740px) 44vw, (min-width:1720px) 490px, 29vw" width="1254" height="1254" alt="空机场登机口" loading="lazy" decoding="async" class=""><b>空机场登机口</b><small>没有人的城市</small></a><a class="artframe" data-photo href="images/empty_stadium_163227.webp"><img src="/studio/i/cbd1b28dc-760.webp" srcset="/studio/i/cbd1b28dc-400.webp 400w, /studio/i/cbd1b28dc-760.webp 760w" sizes="(max-width:740px) 44vw, (min-width:1720px) 490px, 29vw" width="1254" height="1254" alt="空体育场" loading="lazy" decoding="async" class=""><b>空体育场</b><small>没有人的城市</small></a><a class="artframe" data-photo href="images/empty_parking_garage_163312.webp"><img src="/studio/i/ffa734647-760.webp" srcset="/studio/i/ffa734647-400.webp 400w, /studio/i/ffa734647-760.webp 760w" sizes="(max-width:740px) 44vw, (min-width:1720px) 490px, 29vw" width="1254" height="1254" alt="空停车场" loading="lazy" decoding="async" class=""><b>空停车场</b><small>没有人的城市</small></a><a class="artframe" data-photo href="images/city_veins_155951.webp"><img src="/studio/i/ba2b9ea7a-760.webp" srcset="/studio/i/ba2b9ea7a-400.webp 400w, /studio/i/ba2b9ea7a-760.webp 760w" sizes="(max-width:740px) 44vw, (min-width:1720px) 490px, 29vw" width="1254" height="1254" alt="城市脉络" loading="lazy" decoding="async" class=""><b>城市脉络</b><small>沉默的物体</small></a><a class="artframe" data-photo href="images/empty_escalator_155907.webp"><img src="/studio/i/e5aa91c99-760.webp" srcset="/studio/i/e5aa91c99-400.webp 400w, /studio/i/e5aa91c99-760.webp 760w" sizes="(max-width:740px) 44vw, (min-width:1720px) 490px, 29vw" width="1254" height="1254" alt="空扶手梯" loading="lazy" decoding="async" class=""><b>空扶手梯</b><small>沉默的物体</small></a><a class="artframe" data-photo href="images/mirror_wasteland_160142.webp"><img src="/studio/i/5555f5754-760.webp" srcset="/studio/i/5555f5754-400.webp 400w, /studio/i/5555f5754-760.webp 760w" sizes="(max-width:740px) 44vw, (min-width:1720px) 490px, 29vw" width="1254" height="1254" alt="镜中废墟" loading="lazy" decoding="async" class=""><b>镜中废墟</b><small>沉默的物体</small></a><a class="artframe" data-photo href="images/piano_forest_160104.webp"><img src="/studio/i/691a56383-760.webp" srcset="/studio/i/691a56383-400.webp 400w, /studio/i/691a56383-760.webp 760w" sizes="(max-width:740px) 44vw, (min-width:1720px) 490px, 29vw" width="1254" height="1254" alt="钢琴森林" loading="lazy" decoding="async" class=""><b>钢琴森林</b><small>沉默的物体</small></a><a class="artframe" data-photo href="images/vending_machine_beach_160029.webp"><img src="/studio/i/76d70c25f-760.webp" srcset="/studio/i/76d70c25f-400.webp 400w, /studio/i/76d70c25f-760.webp 760w" sizes="(max-width:740px) 44vw, (min-width:1720px) 490px, 29vw" width="1254" height="1254" alt="沙滩贩卖机" loading="lazy" decoding="async" class=""><b>沙滩贩卖机</b><small>沉默的物体</small></a></div>
 <div class="turnpage"><a class="jump" href="/lit-visual/">全部视觉实验 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a><a class="jump" href="/projects/">项目索引 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a></div>
 </main>
 <footer class="foot wrap">

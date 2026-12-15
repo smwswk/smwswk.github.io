@@ -6,7 +6,220 @@
 <title>小明工作台 · 搞艺术的小明</title>
 <meta name="description" content="搞艺术的小明。常熟的摄影创作者、《接触印相》联合主播与策划。摄影项目、视频、在地活动、教学和 AI 工具。">
 <meta name="theme-color" content="#f8f8f5">
-<link rel="preload" as="image" type="image/webp" imagesrcset="/studio/i/1cf293a5d-440.webp 440w, /studio/i/1cf293a5d-760.webp 760w, /studio/i/1cf293a5d-1050.webp 1050w, /studio/sea-1560.webp 1400w" imagesizes="(max-width:740px) 90vw, (min-width:1720px) 945px, 55vw" fetchpriority="high">
+<link rel="preload" media="(scripting: none)" as="image" type="image/webp" imagesrcset="/studio/i/1cf293a5d-440.webp 440w, /studio/i/1cf293a5d-760.webp 760w, /studio/i/1cf293a5d-1050.webp 1050w, /studio/sea-1560.webp 1400w" imagesizes="(max-width:740px) 90vw, (min-width:1720px) 945px, 55vw" fetchpriority="high">
+<script id="image-delivery">
+(() => {
+'use strict';
+const hosts = ['https://ai-xiaomin.onrender.com', 'https://smwswk.github.io'];
+const home = hosts.indexOf(location.origin);
+const preload = document.querySelector('link[imagesrcset]');
+if (home < 0 || !('loading' in HTMLImageElement.prototype) || !window.IntersectionObserver) {
+if (preload) preload.media = 'all';
+return;
+}
+const key = 'studio.imageRoute.v1';
+const ttl = 10 * 60 * 1000;
+const connection = navigator.connection;
+const network = () => connection?.type || connection?.effectiveType || '';
+const saving = () => !!connection?.saveData;
+let best = home, expires = 0, generation = 0, changing = false;
+let healthy = new Set();
+const now = Date.now();
+try {
+const last = JSON.parse(localStorage.getItem(key));
+if (last && (last.site === 0 || last.site === 1) && last.network === network()
+&& last.until > now && last.until <= now + ttl && !saving()) {
+best = last.site;
+expires = last.until;
+healthy.add(best);
+}
+} catch {}
+function remember(site, duration) {
+best = site;
+expires = Date.now() + duration;
+healthy.add(site);
+try {
+localStorage.setItem(key, JSON.stringify({site, until:expires, network:network()}));
+} catch {}
+}
+function measure() {
+if (changing || saving() || Date.now() < expires || navigator.onLine === false) return;
+const round = ++generation;
+changing = true;
+const sample = '/studio/mark.svg?route=' + Math.floor(Date.now() / ttl);
+const done = [false, false], elapsed = [Infinity, Infinity];
+const start = performance.now();
+function finish() {
+if (generation !== round || !changing) return;
+changing = false;
+if (!healthy.size) {
+expires = Date.now() + 30000;
+return;
+}
+const other = 1 - home;
+remember(elapsed[other] + 100 < elapsed[home] ? other : home, ttl);
+}
+healthy = new Set();
+hosts.forEach((origin, i) => {
+const probe = new Image();
+probe.referrerPolicy = 'no-referrer';
+probe.fetchPriority = 'low';
+probe.onload = probe.onerror = event => {
+if (generation !== round || !changing) return;
+done[i] = true;
+if (event.type === 'load' && probe.naturalWidth) {
+healthy.add(i);
+elapsed[i] = performance.now() - start;
+setTimeout(finish, 110);
+}
+if (done[1 - i]) finish();
+};
+probe.src = origin + sample;
+});
+setTimeout(finish, 3200);
+}
+function changed() {
+generation++;
+changing = false;
+best = home;
+expires = 0;
+healthy.clear();
+try { localStorage.removeItem(key); } catch {}
+measure();
+}
+let networkID = network();
+connection?.addEventListener?.('change', () => {
+if (networkID === network()) return;
+networkID = network();
+changed();
+});
+window.addEventListener('online', changed);
+function sizes(value) {
+const scale = (saving() ? 1 : 2) / (devicePixelRatio || 1);
+const slot = value?.match(/([\d.]+)vw/);
+if (!slot || scale >= 1) return value;
+return '(max-width:480px) ' + (Number(slot[1]) * scale).toFixed(2) + 'vw, ' + value;
+}
+function choices(set, site) {
+return set.replace(/(^|,\s*)(\/studio\/[^,\s]+)/g, (_, sep, path) => sep + hosts[site] + path);
+}
+const first = best;
+if (preload) {
+preload.setAttribute('imagesizes', sizes(preload.getAttribute('imagesizes')));
+preload.setAttribute('imagesrcset', choices(preload.getAttribute('imagesrcset'), first));
+preload.media = 'all';
+}
+measure();
+const pending = new WeakMap();
+const grid = new WeakMap();
+const near = new IntersectionObserver(entries => {
+for (const entry of entries) {
+if (!entry.isIntersecting) continue;
+const img = entry.target;
+const item = pending.get(img);
+near.unobserve(img);
+if (item) start(img, item);
+}
+}, {rootMargin:saving() ? '60px 0px' : '210px 0px'});
+function detach(img) {
+near.unobserve(img);
+const last = pending.get(img);
+if (last?.clear) last.clear();
+pending.delete(img);
+}
+function start(img, item) {
+measure();
+let site = item.fixed ?? best;
+let retried = false, timer;
+function request() {
+if (item.set) {
+img.sizes = sizes(item.sizes);
+img.srcset = choices(item.set, site);
+} else img.removeAttribute('srcset');
+img.src = hosts[site] + item.path;
+img.loading = 'eager';
+img.style.removeProperty('visibility');
+img.style.removeProperty('min-width');
+if (!retried && !saving()) {
+timer = setTimeout(() => {
+if (!img.complete && !document.hidden && navigator.onLine !== false) retry();
+}, item.set ? 4500 : 10000);
+}
+}
+function retry() {
+if (retried) {
+detach(img);
+return;
+}
+clearTimeout(timer);
+retried = true;
+site = 1 - site;
+request();
+}
+function loaded() {
+if (retried && best !== site) {
+generation++;
+changing = false;
+remember(site, 120000);
+}
+detach(img);
+}
+item.clear = () => {
+clearTimeout(timer);
+img.removeEventListener('load', loaded);
+img.removeEventListener('error', retry);
+};
+img.addEventListener('load', loaded);
+img.addEventListener('error', retry);
+request();
+}
+function schedule(img, item, immediate) {
+detach(img);
+pending.set(img, item);
+if (immediate) start(img, item);
+else {
+img.style.minWidth = '0';
+img.style.visibility = 'hidden';
+img.removeAttribute('srcset');
+img.removeAttribute('src');
+near.observe(img);
+}
+}
+function prepare(img) {
+if (grid.has(img) || !img.closest('main') || !img.hasAttribute('srcset')) return;
+const path = img.getAttribute('src');
+if (!path?.startsWith('/studio/') && !path?.startsWith('/photo/thumbs/')) return;
+const item = {path, set:img.getAttribute('srcset'), sizes:img.sizes};
+const high = img.getAttribute('fetchpriority') === 'high';
+if (high && preload) item.fixed = first;
+grid.set(img, item);
+schedule(img, item, high);
+}
+const observer = new MutationObserver(records => {
+for (const record of records) for (const node of record.addedNodes) {
+if (node.nodeType !== 1) continue;
+if (node.tagName === 'IMG') prepare(node);
+else if (node.childElementCount) node.querySelectorAll('img[srcset]').forEach(prepare);
+}
+});
+observer.observe(document.documentElement, {childList:true, subtree:true});
+function original(img, href, immediate = true) {
+const url = new URL(href, location.href);
+if (url.origin !== location.origin || !/^\/(creator|photo|lit-visual)\//.test(url.pathname)) return false;
+schedule(img, {path:url.pathname}, immediate);
+return true;
+}
+window.studioImages = {
+original,
+layout(img, href, large) {
+if (!grid.has(img)) return false;
+if (large) return original(img, href, false);
+schedule(img, {...grid.get(img), fixed:undefined}, false);
+return true;
+}
+};
+})();
+</script>
 <style>
 .slides .slide:nth-child(1){background:url(data:image/webp;base64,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) center 45%/cover no-repeat}
 </style>
@@ -20,7 +233,7 @@
 
 <link rel="stylesheet" href="/studio/studio.css?v=20261215">
 <script src="/studio/index-data.js?v=20261215b" defer></script>
-<script src="/studio/studio.js?v=20261215b" defer></script>
+<script src="/studio/studio.js?v=20261215c" defer></script>
 </head>
 <body class="home-page workbench-home">
 <a class="skip" href="#content">跳到正文</a>
@@ -39,7 +252,7 @@
  <p>我在常熟拍照、教摄影，也是《接触印相》的联合主播和策划。最近用代码画了两块手表和一整片晶圆。</p>
  <a class="textlink" href="/about/">关于我 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a></div>
  <figure id="folio" aria-label="摄影作品选页" tabindex="0">
- <div class="slides"><a class="slide" href="/creator/surface/" data-name="表面" data-note="2018 · 平遥国际摄影大展"><img src="/studio/i/1cf293a5d-760.webp" srcset="/studio/i/1cf293a5d-440.webp 440w, /studio/i/1cf293a5d-760.webp 760w, /studio/i/1cf293a5d-1050.webp 1050w, /studio/sea-1560.webp 1400w" sizes="(max-width:740px) 90vw, (min-width:1720px) 945px, 55vw" width="1400" height="1050" alt="蓝色海面上，几个人在浮标围起的水域里游泳" fetchpriority="high" decoding="async" class=""></a><a class="slide" href="/creator/2077/" hidden data-name="2077" data-note="城市边缘系列"><img src="/studio/i/74f5dd848-760.webp" srcset="/studio/i/74f5dd848-440.webp 440w, /studio/i/74f5dd848-760.webp 760w, /studio/i/74f5dd848-1050.webp 1050w, /studio/tree-1560.webp 1560w" sizes="(max-width:740px) 90vw, (min-width:1720px) 945px, 55vw" width="1560" height="1040" alt="树影横过一面绿色的围墙" loading="lazy" decoding="async" class=""></a><a class="slide" href="/creator/light/" hidden data-name="光" data-note="日常观察系列"><img src="/studio/i/26c2159a5-760.webp" srcset="/studio/i/26c2159a5-440.webp 440w, /studio/i/26c2159a5-760.webp 760w, /studio/i/26c2159a5-1050.webp 1050w, /studio/mirror-1560.webp 1560w" sizes="(max-width:740px) 90vw, (min-width:1720px) 945px, 55vw" width="1560" height="911" alt="室内圆镜反射出明暗两面" loading="lazy" decoding="async" class=""></a><a class="slide" href="/creator/surface/" hidden data-name="表面" data-note="2018 · 平遥国际摄影大展"><img src="/studio/i/0d576b34b-760.webp" srcset="/studio/i/0d576b34b-440.webp 440w, /studio/i/0d576b34b-760.webp 760w, /studio/i/0d576b34b-1050.webp 1050w, /studio/shore-1560.webp 1560w" sizes="(max-width:740px) 90vw, (min-width:1720px) 945px, 55vw" width="1560" height="1191" alt="海滩上，摄影师躺下拍摄一对新人" loading="lazy" decoding="async" class=""></a><a class="slide" href="/creator/light/" hidden data-name="光" data-note="日常观察系列"><img src="/studio/i/d3023952e-760.webp" srcset="/studio/i/d3023952e-440.webp 440w, /studio/i/d3023952e-760.webp 760w, /studio/i/d3023952e-1050.webp 1050w, /studio/wall-1560.webp 1560w" sizes="(max-width:740px) 90vw, (min-width:1720px) 945px, 55vw" width="1560" height="952" alt="一条亮光从黑白巷子间穿过" loading="lazy" decoding="async" class=""></a></div>
+ <div class="slides"><a class="slide" href="/creator/surface/" data-name="表面" data-note="2018 · 平遥国际摄影大展"><img src="/studio/i/1cf293a5d-760.webp" srcset="/studio/i/1cf293a5d-440.webp 440w, /studio/i/1cf293a5d-760.webp 760w, /studio/i/1cf293a5d-1050.webp 1050w, /studio/sea-1560.webp 1400w" sizes="(max-width:740px) 90vw, (min-width:1720px) 945px, 55vw" width="1400" height="1050" alt="蓝色海面上，几个人在浮标围起的水域里游泳" fetchpriority="high" loading="lazy" decoding="async" class=""></a><a class="slide" href="/creator/2077/" hidden data-name="2077" data-note="城市边缘系列"><img src="/studio/i/74f5dd848-760.webp" srcset="/studio/i/74f5dd848-440.webp 440w, /studio/i/74f5dd848-760.webp 760w, /studio/i/74f5dd848-1050.webp 1050w, /studio/tree-1560.webp 1560w" sizes="(max-width:740px) 90vw, (min-width:1720px) 945px, 55vw" width="1560" height="1040" alt="树影横过一面绿色的围墙" loading="lazy" decoding="async" class=""></a><a class="slide" href="/creator/light/" hidden data-name="光" data-note="日常观察系列"><img src="/studio/i/26c2159a5-760.webp" srcset="/studio/i/26c2159a5-440.webp 440w, /studio/i/26c2159a5-760.webp 760w, /studio/i/26c2159a5-1050.webp 1050w, /studio/mirror-1560.webp 1560w" sizes="(max-width:740px) 90vw, (min-width:1720px) 945px, 55vw" width="1560" height="911" alt="室内圆镜反射出明暗两面" loading="lazy" decoding="async" class=""></a><a class="slide" href="/creator/surface/" hidden data-name="表面" data-note="2018 · 平遥国际摄影大展"><img src="/studio/i/0d576b34b-760.webp" srcset="/studio/i/0d576b34b-440.webp 440w, /studio/i/0d576b34b-760.webp 760w, /studio/i/0d576b34b-1050.webp 1050w, /studio/shore-1560.webp 1560w" sizes="(max-width:740px) 90vw, (min-width:1720px) 945px, 55vw" width="1560" height="1191" alt="海滩上，摄影师躺下拍摄一对新人" loading="lazy" decoding="async" class=""></a><a class="slide" href="/creator/light/" hidden data-name="光" data-note="日常观察系列"><img src="/studio/i/d3023952e-760.webp" srcset="/studio/i/d3023952e-440.webp 440w, /studio/i/d3023952e-760.webp 760w, /studio/i/d3023952e-1050.webp 1050w, /studio/wall-1560.webp 1560w" sizes="(max-width:740px) 90vw, (min-width:1720px) 945px, 55vw" width="1560" height="952" alt="一条亮光从黑白巷子间穿过" loading="lazy" decoding="async" class=""></a></div>
  <figcaption><a class="credit" href="/creator/surface/" aria-live="polite"><b>表面</b><span>2018 · 平遥国际摄影大展</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
  <div class="pager"><button aria-label="上一幅" data-turn="-1"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 12H3m8-8-8 8 8 8"/></svg></button><span><strong>01</strong> / 05</span><button aria-label="下一幅" data-turn="1"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></button></div></figcaption>
  </figure>
