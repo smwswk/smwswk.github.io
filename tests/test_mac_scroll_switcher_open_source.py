@@ -54,6 +54,10 @@ class MacScrollSwitcherOpenSourceTest(unittest.TestCase):
             self.assertTrue(archive.is_file(), f"missing {archive}")
             with zipfile.ZipFile(archive) as zf:
                 names = zf.namelist()
+                manifests = [name for name in names if name.endswith("/Info.plist")]
+                self.assertEqual(len(manifests), 1)
+                self.assertTrue(zf.read(manifests[0]) == (SOURCE / "Info.plist").read_bytes(),
+                                "Both published bundles must match the public manifest.")
             self.assertTrue(names)
             joined = "\n".join(names)
             self.assertNotIn(".DS_Store", joined)
