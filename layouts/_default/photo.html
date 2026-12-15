@@ -15,8 +15,8 @@
 <meta property="og:image" content="https://ai-xiaomin.onrender.com/studio/sea-1560.webp">
 
 <link rel="stylesheet" href="/studio/studio.css?v=20261215">
-<script src="/studio/index-data.js?v=20261215" defer></script>
-<script src="/studio/studio.js?v=20261215" defer></script>
+<script src="/studio/index-data.js?v=20261215b" defer></script>
+<script src="/studio/studio.js?v=20261215b" defer></script>
 </head>
 <body class="editorial">
 <a class="skip" href="#content">跳到正文</a>
@@ -40,8 +40,10 @@
  {{ if or (in $p.name "portra400") (in $p.name "sanctuary") }}{{ $key = "study" }}{{ else if hasPrefix $p.name "B" }}{{ $key = "portrait" }}{{ end }}
  {{ $file := replaceRE "[.][^.]+$" ".jpg" $p.name }}
  {{ $url := $p.web | default (printf "/photo/web/%s" $file) }}
- {{ $tn := $p.thumb | default (printf "/photo/thumbs/%s" $file) }}
- <a data-photo data-category="{{ $key }}" href="{{ $url }}" data-note="单幅 {{ add $i 1 }}"><img loading="lazy" decoding="async" alt="单幅 {{ add $i 1 }}" src="{{ $tn }}"><span>{{ printf "%02d" (add $i 1) }}</span></a>
+ {{ $jpg := printf "/photo/thumbs/%s" $file }}
+ {{ $tn := $p.thumb | default $jpg }}
+ {{ if index hugo.Data.photoSizes $jpg }}{{ $tn = $jpg }}{{ end }}
+ <a data-photo data-category="{{ $key }}" href="{{ $url }}" data-note="单幅 {{ add $i 1 }}"><img loading="lazy" decoding="async" alt="单幅 {{ add $i 1 }}" src="{{ $tn }}"{{ with index hugo.Data.photoSizes $tn }} {{ printf "srcset=%q" . | safeHTMLAttr }} sizes="(max-width:740px) 44vw, (max-width:1050px) 29vw, (min-width:1720px) 375px, 22vw"{{ end }}><span>{{ printf "%02d" (add $i 1) }}</span></a>
 {{ end }}</div>
 </main>
 <footer class="foot wrap">

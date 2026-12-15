@@ -412,5 +412,137 @@ window.studioIndex = [
   "糖水摄影师的失业",
   "/lit-visual/sweet-water-unemployment/",
   "生成 小说 影像实验"
+ ],
+ [
+  "播客",
+  "Contact Sheets China · 英文专题",
+  "/podcast/en/",
+  "接触印相 英文 20 篇"
+ ],
+ [
+  "播客",
+  "接触印相 · 全部节目",
+  "/podcast/#episodes",
+  "116 期 节目目录"
+ ],
+ [
+  "英文专题",
+  "Alec Soth on Losing Faith, Playing Again and Knowing When a Photography Project Is Finished",
+  "/podcast/en/alec-soth-interview/",
+  "接触印相 失去对摄影的信念，说明你还不是机器人 | 接触Alec Soth | Vol.45"
+ ],
+ [
+  "英文专题",
+  "Cai Dongdong on Making Photographs Without Pressing the Shutter",
+  "/podcast/en/cai-dongdong-interview/",
+  "接触印相 接触蔡东东:不按快门 我们该如何摄影 | Vol.4"
+ ],
+ [
+  "英文专题",
+  "Chen Ronghui on Photojournalism, Professional Reflex and the Making of a News Image",
+  "/podcast/en/chen-ronghui-photojournalism/",
+  "接触印相 接触陈荣辉：前摄影记者谈特朗普遇袭“神照” | Vol.18"
+ ],
+ [
+  "英文专题",
+  "Chinese Photobooks: Huangfu Xiaoliang on Learning from a 2,000-Book Collection",
+  "/podcast/en/chinese-photobooks-huangfu-xiaoliang/",
+  "接触印相 接触皇甫晓亮：拥有2000本摄影画册是什么感受？| Vol.7"
+ ],
+ [
+  "英文专题",
+  "Inside China's Photography Art Market with Artist and Publisher Shaoyan Yu",
+  "/podcast/en/chinese-photography-art-market/",
+  "接触印相 中国摄影艺术市场的秘密 | 接触余少龑 | Vol.39"
+ ],
+ [
+  "英文专题",
+  "Film Photography in China: Wan Chaofan Walks the Huangpu River with a 6×17 Camera",
+  "/podcast/en/film-photography-in-china-wan-chaofan/",
+  "接触印相 拍胶片，一次就买100卷 | 接触宛超凡 | Vol.49"
+ ],
+ [
+  "英文专题",
+  "Jing Huang After the Leica Oskar Barnack Award: How to Photograph When Success Interrupts Seeing",
+  "/podcast/en/huang-jing-leica-photographer/",
+  "接触印相 徕卡新人奖获奖之后，我不会拍照了 | 接触黄京 | Vol.47"
+ ],
+ [
+  "英文专题",
+  "Leica Photography in China: Camera History, Rangefinder Culture and the Luxury Myth",
+  "/podcast/en/leica-photography-china/",
+  "接触印相 徕卡宇宙：从战壕到奢侈品柜台的相机神话｜冲卷时间"
+ ],
+ [
+  "英文专题",
+  "Liu Yuchen Photographs a Guitar Factory Town in Guizhou by Phone",
+  "/podcast/en/liu-yuchen-factory-photography/",
+  "接触印相 接触刘煜辰：用手机拍工厂赢了100000奖金 | Vol.31"
+ ],
+ [
+  "英文专题",
+  "Ma Liang on Staged Photography, Mobile Studio and Papa's Time Machine",
+  "/podcast/en/ma-liang-photographer-interview/",
+  "接触印相 接触马良：戏剧世家、广告导演到离经叛道的摄影师 | Vol.17"
+ ],
+ [
+  "英文专题",
+  "Niu Tong's Express Delivery: Photographing China's Couriers from Work to Home",
+  "/podcast/en/niu-tong-courier-photography-china/",
+  "接触印相 接触牛童：拍下快递员生活的我入围了徕卡摄影奖 | Vol.24"
+ ],
+ [
+  "英文专题",
+  "Photographing Northeast China Beyond the Rust-Belt Cliché",
+  "/podcast/en/northeast-china-photography/",
+  "接触印相 三个东北摄影师带你重新认识东北 | 接触崔善生&徐盛哲 | Vol.32"
+ ],
+ [
+  "英文专题",
+  "Photographing Strangers in China and Abroad: Sun Yibing on Permission, Power and Portraiture",
+  "/podcast/en/photographing-strangers-in-china-sun-yibing/",
+  "接触印相 为什么拍陌生人这么难？| 接触孙一冰 | Vol.50"
+ ],
+ [
+  "英文专题",
+  "Photography Podcasts in China Debate Why More Pictures Look the Same",
+  "/podcast/en/photography-podcasts-in-china/",
+  "接触印相 拍得越多越像，审美趋同怎么破？2025首届中文摄影播客节"
+ ],
+ [
+  "英文专题",
+  "Walking 700 Kilometres Across Kenya: Qilin on the Camel Journey That Reversed His Camera",
+  "/podcast/en/qilin-kenya-camel-photography/",
+  "接触印相 牵着骆驼穿行肯尼亚700公里，我「曝光」了自己 | 接触齐林 | Vol.48"
+ ],
+ [
+  "英文专题",
+  "Robert Zhao Renhui on Trees, Fictional Archives and the Urban Afterlife of Nature",
+  "/podcast/en/robert-zhao-renhui-interview/",
+  "接触印相 一棵树倒下之后，我们才开始记住它……| 接触赵仁辉 | Vol.51"
+ ],
+ [
+  "英文专题",
+  "Women Photographers in China: Wang Xiaoyuzhou on Film Portraits, Clients and Returning to Work",
+  "/podcast/en/women-photographers-in-china-wang-xiaoyuzhou/",
+  "接触印相 接触王小宇宙：女摄 已婚已育 还能商拍吗？| Åre咖啡｜Vol. 9"
+ ],
+ [
+  "英文专题",
+  "Wu Fang's Motherhood at 60: A 15-Year Chinese Documentary Project",
+  "/podcast/en/wu-fang-world-press-photo-china/",
+  "接触印相 中传摄影专业被砍与AI时代的活人感 | 3&4月摄影资讯"
+ ],
+ [
+  "英文专题",
+  "Yang Yankang on Faith, Patience and the Ethics of Documentary Photography",
+  "/podcast/en/yang-yankang-interview/",
+  "接触印相 接触杨延康：今天你拍照了吗？| Vol. 8"
+ ],
+ [
+  "英文专题",
+  "Zhou Yang Photographs Chinese Literati Gardens Across a Decade",
+  "/podcast/en/zhou-yang-forest-photography/",
+  "接触印相 用十年拍下不朽的林泉 | 接触周仰 | Vol.42"
  ]
 ];

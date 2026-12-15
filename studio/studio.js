@@ -3,6 +3,23 @@
   const $=(s,el=document)=>el.querySelector(s);
   const all=(s,el=document)=>Array.from(el.querySelectorAll(s));
   const two=n=>String(n).padStart(2,'0');
+  // The lower project cards can be more than a screen away on phones.
+  // Keep their fixed space and request the image when the card approaches.
+  const delayed=all('template[data-near]');
+  function revealImage(t){
+    t.nextElementSibling?.remove();
+    t.replaceWith(t.content);
+  }
+  if(delayed.length&&'IntersectionObserver' in window){
+    const observer=new IntersectionObserver(entries=>{
+      for(const entry of entries){
+        if(!entry.isIntersecting)continue;
+        observer.unobserve(entry.target);
+        revealImage($('template[data-near]',entry.target));
+      }
+    },{rootMargin:'360px 0px'});
+    delayed.forEach(t=>observer.observe(t.parentElement));
+  }else delayed.forEach(revealImage);
   const format=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Shanghai',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
   function updateTime(){
     const time=$('#time');
@@ -109,8 +126,14 @@
   function display(dir){
     frame=(frame+dir+active.length)%active.length;
     const a=active[frame],img=$('img',loupe);
-    img.src=a.href;
-    img.alt=$('img',a).alt;
+    const preview=$('img',a);
+    img.alt=preview.alt;
+    img.src=preview.currentSrc||preview.src;
+    const full=new Image();
+    full.onload=()=>{
+      if(loupe.open&&active[frame]===a)img.src=full.src;
+    };
+    full.src=a.href;
     $('figcaption',loupe).textContent=two(frame+1)+' / '+two(active.length)+'　'+(a.dataset.note||img.alt);
     all('[data-turn]',loupe).forEach(b=>b.hidden=active.length<=1);
   }
@@ -126,6 +149,20 @@
   const toggle=$('[data-layout]');
   toggle?.addEventListener('click',()=>{
     const large=gallery.classList.toggle('large');
+    for(const link of all('a[data-photo]',gallery)){
+      const img=$('img',link);
+      if(!img.dataset.gridSrc){
+        img.dataset.gridSrc=img.getAttribute('src');
+        img.dataset.gridChoices=img.getAttribute('srcset')||'';
+      }
+      if(large){
+        img.src=link.href;
+        img.removeAttribute('srcset');
+      }else{
+        if(img.dataset.gridChoices)img.srcset=img.dataset.gridChoices;
+        img.setAttribute('src',img.dataset.gridSrc);
+      }
+    }
     toggle.setAttribute('aria-pressed',String(large));
     toggle.textContent=large?'切回网格':'逐幅展开';
   });
