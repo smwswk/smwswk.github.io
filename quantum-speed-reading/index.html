@@ -4,117 +4,49 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>量子速读 · 小明工作台</title>
-<meta name="description" content="从转录到笔记的个人工作流。">
+<meta name="description" content="量子速读公开版。用同一份定稿导出网页、手机 PDF 和 Markdown，保留原文和已核实的回看链接。">
 <meta name="theme-color" content="#f8f8f5">
-<link rel="icon" href="/studio/mark.svg" type="image/svg+xml">
+<link rel="icon" href="/studio/mark.svg?v=ming1" type="image/svg+xml">
 <link rel="canonical" href="https://ai-xiaomin.onrender.com/quantum-speed-reading/">
 <meta property="og:url" content="https://ai-xiaomin.onrender.com/quantum-speed-reading/">
 <meta property="og:title" content="量子速读 · 小明工作台">
 <meta property="og:type" content="website">
-<meta property="og:description" content="从转录到笔记的个人工作流。">
+<meta property="og:description" content="量子速读公开版。用同一份定稿导出网页、手机 PDF 和 Markdown，保留原文和已核实的回看链接。">
 <meta property="og:image" content="https://ai-xiaomin.onrender.com/studio/sea-1560.webp">
 
 <link rel="stylesheet" href="/studio/studio.css?v=20261215">
-<script src="/studio/index-data.js?v=20261215b" defer></script>
+<script src="/studio/index-data.js?v=20261215d" defer></script>
 <script src="/studio/studio.js?v=20261215b" defer></script>
+<link rel="stylesheet" href="/studio/skills.css?v=1">
 </head>
 <body class="editorial">
 <a class="skip" href="#content">跳到正文</a>
 <header class="topbar wrap" id="top">
-<a class="brand" href="/" aria-label="小明工作台首页"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 34" fill="#191915"><path d="M1 0h11v4H5v7H1zm38 0H28v4h7v7h4zM1 34h11v-4H5v-7H1zM39 34H28v-4h7v-7h4z"/><circle cx="20" cy="17" r="10.7" fill="#ef4526"/></svg><span>小明工作台</span></a>
+<a class="brand" href="/" aria-label="小明工作台首页"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 34" fill="#191915"><path d="M1 0h11v4H5v7H1zm38 0H28v4h7v7h4zM1 34h11v-4H5v-7H1zM39 34H28v-4h7v-7h4z"/><path d="M8 8h10v18H8zm3 3v4h4v-4zm0 7v5h4v-5z" fill-rule="evenodd"/><path fill="#e24320" d="M21 7h11v20h-5v-3h2v-4h-5l-1 7h-4l2-9zm3 3v2h5v-2zm0 5v2h5v-2z" fill-rule="evenodd"/></svg><span>小明工作台</span></a>
 <nav id="nav" aria-label="主导航"><a href="/" >首页</a><a href="/projects/" >项目索引</a><a href="/creator/" >摄影</a><a href="/podcast/" >播客</a><a href="/field/" >教学与在地</a><a href="/tools/" aria-current="page">工具</a><a href="/about/" >关于</a>
 </nav>
 <div class="util"><span class="city"><span class="dial" aria-hidden="true"></span>常熟 <time id="time"></time></span>
 <button type="button" class="find" aria-label="搜索全站" title="搜索 ⌘ K" data-search><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="7.2"/><path d="m15.5 15.5 6 6"/></svg></button>
 <button type="button" class="burger" aria-label="菜单" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 8h22M1 16h22"/></svg><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5l14 14m0-14L5 19"/></svg></button></div></header>
-<main id="content" class="wrap">
-<div class="utility">
-<div class="q-page">
-
-<section class="q-hero">
-<div>
-<p class="over">自用内容处理工作流</p>
-<h1>量子速读</h1>
-<p class="q-lead">量子速读 Skill 是新版内容引擎 2026.07.02 的可安装包：把 B站、小宇宙、小红书、公众号、知乎、会议录音和课程视频批量处理成完整转录、内容复原、理解式摘要、高光金句、知识卡片和记忆候选。适合已有 Codex 环境、想搭建个人内容处理流水线的用户。</p>
-<div class="q-actions">
-<a class="q-btn" href="/skill-store/">查看开源 Skill</a>
-<a class="q-btn secondary" href="#deliverables">查看输出内容</a>
-</div>
-</div>
-
-</section>
-<div class="q-metrics">
-<div class="q-metric"><strong>多平台</strong><span>覆盖 B站、小宇宙、小红书、公众号、知乎和本地音视频。</span></div>
-<div class="q-metric"><strong>全转录</strong><span>音视频先转成可追溯全文，再进入摘要层。</span></div>
-<div class="q-metric"><strong>质检</strong><span>简介、字幕、反爬壳和短文本会被标记补采。</span></div>
-<div class="q-metric"><strong>入库</strong><span>相关洞察进入审核队列，不直接污染长期记忆。</span></div>
-</div>
-<section class="q-section" id="deliverables">
-<h2>输出内容</h2>
-<div class="q-grid">
-<article class="q-panel">
-<h3>完整转录</h3>
-<p>音视频先下载、切片、转录、合并，保留可追溯来源，不用简介或字幕凑总结。</p>
-</article>
-<article class="q-panel">
-<h3>内容复原</h3>
-<p>先把材料讲了什么复原清楚，再输出一句话概括、论点推导、高光亮点、金句和与项目相关的判断。</p>
-</article>
-<article class="q-panel">
-<h3>知识候选</h3>
-<p>从摘要里抽取可复用洞察，进入审核队列，避免把无关热点灌进长期记忆。</p>
-</article>
-</div>
-</section>
-<section class="q-section">
-<h2>处理流程</h2>
-<div class="q-flow">
-<div class="q-step"><strong>1</strong>
-<h3>扫描</h3>
-<p>从链接、稍后再看、提醒事项或素材目录整理来源。</p></div>
-<div class="q-step"><strong>2</strong>
-<h3>下载</h3>
-<p>按平台处理网页、音频、视频和图文正文。</p></div>
-<div class="q-step"><strong>3</strong>
-<h3>转录</h3>
-<p>音视频全量 ASR，保留每段 chunk 和全文。</p></div>
-<div class="q-step"><strong>4</strong>
-<h3>总结</h3>
-<p>按内容复原和理解式摘要标准写高光与判断。</p></div>
-<div class="q-step"><strong>5</strong>
-<h3>入库</h3>
-<p>只把相关洞察放入审核队列，等待确认。</p></div>
-</div>
-</section>
-<section class="q-section">
-<h2>适合谁</h2>
-<div class="q-grid">
-<article class="q-panel">
-<h3>内容创作者</h3>
-<ul><li>批量处理播客、视频、文章和选题素材。</li><li>从素材中提取金句、高光和可复用观点。</li></ul>
-</article>
-<article class="q-panel">
-<h3>研究与整理</h3>
-<ul><li>把行业信息转成结构化摘要和知识卡片。</li><li>保留来源，方便复核和二次写作。</li></ul>
-</article>
-<article class="q-panel">
-<h3>培训机构</h3>
-<ul><li>处理课程、直播、会议录音和复盘材料。</li><li>沉淀讲义、纪要、问答和训练素材。</li></ul>
-</article>
-</div>
-</section>
-<section class="q-section q-price">
-<div>
-<h2>开源说明</h2>
-<p>已有 Codex 环境的用户可以从开源目录查看安装方法和自检脚本。页面不提供代跑、部署、长期维护或个人咨询。</p>
-</div>
-<a class="q-btn" href="/skill-store/">查看开源目录</a>
-</section>
-</div>
-</div>
-</main>
+<main id="content" class="wrap"><header class="intro"><div><span class="over">Agent Skills　/　2026.12.15</span><h1>量子速读</h1></div><div>
+<p>把读过的文章和听过的访谈，整理成一份能回到原文的阅读稿。先扫结论，想追问时，再展开细节。</p>
+<div class="morelinks"><a class="jump" href="/skill-store/downloads/quantum-speed-reading-20261215.zip">下载公开版 ZIP <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v13m-6-6 6 6 6-6M3 16v5h18v-5"/></svg></a><a class="jump" href="/skill-store/">创作 Skill 库 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a></div></div></header>
+<section class="slice" id="deliverables"><div class="secthead"><h2>一份定稿，三种读法 <small>Reader</small></h2></div>
+<div class="columns"><article><span class="over">01 / HTML</span><h3>电脑上展开细节</h3><p>切到「只看结论」快速浏览，点开单条，核对支持结论的数字、条件和来源。</p></article>
+<article><span class="over">02 / PDF</span><h3>手机上按主题读</h3><p>按内容长度分页。保留原题和已核对的链接，有准确时间点时可以回到原片。</p></article>
+<article><span class="over">03 / Markdown</span><h3>留一份可改的底稿</h3><p>把标题、结论和细节留在纯文字稿里，方便继续做选题、备课和引用核对。</p></article></div></section>
+<section class="chapter"><div><span class="over">Example</span><h2>试读一条</h2></div><div class="prose"><p class="fine">虚构的排版示例</p>
+<h3>一小时的活，换电脑后十分钟就行？</h3><p><strong>十分钟只够导出。挑片和修图还用了半小时。</strong></p>
+<details><summary>展开细节</summary><p>作者从点下「导出」才开始计时。把进度条往前拖，才能看到选片和修图那半小时。</p></details></div></section>
+<section class="chapter" id="install"><div><span class="over">Setup</span><h2>从示例开始</h2></div><div class="prose">
+<p>下载解压，在 <code>quantum-speed-reading</code> 目录中先做离线自检。需要 Python 3.10 或更高版本。再根据 INSTALL.md 准备 Playwright、Chrome 或 Chromium、PyMuPDF 和可选的 Pillow。</p>
+<pre class="skcode"><code>python3 scripts/validate_skill.py
+python3 scripts/reader.py examples/reader.json --out example-output</code></pre>
+<p>第一次先用包内的虚构示例，之后按 references/reader.md 换成自己的核稿内容。脚本会检查遗漏、重复和分页，遇到同名成品会停止。</p>
+<h3>处理音频前</h3><p>排版和自检都在本地进行。可选的转录与测速脚本需要准备音频切片和服务密钥，会向硅基流动发送音频，可能收费。只处理你有权上传的内容。</p>
+<div class="morelinks"><a class="jump" href="/skill-store/downloads/quantum-speed-reading-20261215.zip">下载 2026.12.15 版 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v13m-6-6 6 6 6-6M3 16v5h18v-5"/></svg></a><a class="jump" href="/skill-store/#xm-content-engine">看选题工作流 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a></div></div></section></main>
 <footer class="foot wrap">
-<div><a class="brand" href="/" aria-label="小明工作台首页"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 34" fill="#191915"><path d="M1 0h11v4H5v7H1zm38 0H28v4h7v7h4zM1 34h11v-4H5v-7H1zM39 34H28v-4h7v-7h4z"/><circle cx="20" cy="17" r="10.7" fill="#ef4526"/></svg><span>小明工作台</span></a><nav aria-label="站外主页"><a class="social" href="https://space.bilibili.com/14987">哔哩哔哩 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="social" href="https://www.xiaohongshu.com/user/profile/5ca42c54000000001603c81a">小红书 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="social" href="https://www.xiaoyuzhoufm.com/podcast/6106db87d8dd6e8d8f872427">小宇宙 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="social" href="https://github.com/smwswk">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+<div><a class="brand" href="/" aria-label="小明工作台首页"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 34" fill="#191915"><path d="M1 0h11v4H5v7H1zm38 0H28v4h7v7h4zM1 34h11v-4H5v-7H1zM39 34H28v-4h7v-7h4z"/><path d="M8 8h10v18H8zm3 3v4h4v-4zm0 7v5h4v-5z" fill-rule="evenodd"/><path fill="#e24320" d="M21 7h11v20h-5v-3h2v-4h-5l-1 7h-4l2-9zm3 3v2h5v-2zm0 5v2h5v-2z" fill-rule="evenodd"/></svg><span>小明工作台</span></a><nav aria-label="站外主页"><a class="social" href="https://space.bilibili.com/14987">哔哩哔哩 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="social" href="https://www.xiaohongshu.com/user/profile/5ca42c54000000001603c81a">小红书 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="social" href="https://www.xiaoyuzhoufm.com/podcast/6106db87d8dd6e8d8f872427">小宇宙 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="social" href="https://github.com/smwswk">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
 </nav><a class="backtop" href="#top">回顶部 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22V3M4 11l8-8 8 8"/></svg></a></div>
 <div class="legal"><span>© 2026 搞艺术的小明</span><span>常熟，中国 &nbsp; / &nbsp; 更新于 2026.12.15</span></div>
 </footer>

@@ -163,7 +163,7 @@ window.studioIndex = [
  ],
  [
   "工具与实验",
-  "桌面工具与 Agent Skills",
+  "桌面工具与实用程序",
   "/tools/#downloads",
   "开源 下载与使用说明 工具"
  ],
@@ -357,13 +357,13 @@ window.studioIndex = [
   "工具",
   "量子速读",
   "/quantum-speed-reading/",
-  "转录 笔记"
+  "转录 笔记 速读反馈 PDF Markdown 网页 只看结论 内容引擎"
  ],
  [
   "工具",
-  "开源 Skills",
+  "创作 Skill 库",
   "/skill-store/",
-  "下载"
+  "24 个轻量版 2 个工具包 Agent Skills 下载 公开版"
  ],
  [
   "关于",
@@ -544,5 +544,149 @@ window.studioIndex = [
   "Zhou Yang Photographs Chinese Literati Gardens Across a Decade",
   "/podcast/en/zhou-yang-forest-photography/",
   "接触印相 用十年拍下不朽的林泉 | 接触周仰 | Vol.42"
+ ],
+ [
+  "Skill",
+  "再看一眼",
+  "/skill-store/#xm-zaikan-yiyan",
+  "视频 从一件每天都用的东西里，找到值得拍的设计细节。 物件照片、一次真实的使用经历 xm-zaikan-yiyan zaikan-yiyan"
+ ],
+ [
+  "Skill",
+  "课程切片",
+  "/skill-store/#xm-short-clip-studio",
+  "视频 从一段长课里剪出一个能独立讲明白的方法。 带时间码的讲课转录、发布时长 xm-short-clip-studio short-clip-studio"
+ ],
+ [
+  "Skill",
+  "B 站充电节目",
+  "/skill-store/#xm-bilibili-charging-video",
+  "视频 把一段口播拆成连续镜头，标清哪些动画需要重做。 逐字稿、已有片段清单、目标画幅 xm-bilibili-charging-video bilibili-charging-video"
+ ],
+ [
+  "Skill",
+  "摄影研究节目",
+  "/skill-store/#xm-bilibili-research-episode",
+  "视频 从一张代表作进入摄影师的创作历程。 作品清单、图录页码、采访及出处 xm-bilibili-research-episode bilibili-research-episode"
+ ],
+ [
+  "Skill",
+  "封面与标题卡",
+  "/skill-store/#xm-video-cover-titlecard",
+  "视频 同一张照片，试排横屏、竖屏和方形标题。 封面原图、标题、发布平台 xm-video-cover-titlecard video-cover-titlecard"
+ ],
+ [
+  "Skill",
+  "空镜清单",
+  "/skill-store/#xm-minimax-broll-video",
+  "视频 在拍摄或生成前算清楚，还缺哪几个过场。 旁白、素材目录、目标时长 xm-minimax-broll-video minimax-broll-video"
+ ],
+ [
+  "Skill",
+  "内容引擎",
+  "/skill-store/#xm-content-engine",
+  "工作 从读过的资料里找新选题，保留每条判断的出处。 已获授权的笔记、旧选题清单 xm-content-engine 内容引擎"
+ ],
+ [
+  "Skill",
+  "创作资料备份检查",
+  "/skill-store/#xm-mac-backup-recovery",
+  "工作 用一个小项目验证备份，到底能不能找回来。 脱敏后的文件清单、备份时间和已有校验记录 xm-mac-backup-recovery mac-backup-recovery"
+ ],
+ [
+  "Skill",
+  "Mac 远程连接排查",
+  "/skill-store/#xm-fix-mac-controls-mac",
+  "工作 分清电脑离线、连接中断和应用状态不同步。 本人设备的系统版本、故障提示、发生顺序 xm-fix-mac-controls-mac fix-mac-controls-mac"
+ ],
+ [
+  "Skill",
+  "课件放映检查",
+  "/skill-store/#xm-ppt-craft-guard",
+  "工作 找出投影时读不清、看不全和讲不顺的页面。 课件截图、授课对象、教室环境 xm-ppt-craft-guard ppt-craft-guard"
+ ],
+ [
+  "Skill",
+  "节目发布前审读",
+  "/skill-store/#xm-program-risk-audit",
+  "工作 检查画面、字幕和引述里容易遗漏的公开边界。 待发文稿、画面说明及已确认的授权范围 xm-program-risk-audit program-risk-audit"
+ ],
+ [
+  "Skill",
+  "摄影选题雷达",
+  "/skill-store/#xm-photography-topic-radar",
+  "摄影 把反复出现的摄影问题变成能动手拍的题目。 匿名评论、旧节目目录和拍摄条件 xm-photography-topic-radar photography-topic-radar"
+ ],
+ [
+  "Skill",
+  "半月摄影展讯",
+  "/skill-store/#xm-photo-exhibition-xhs",
+  "摄影 把零散的开幕信息整理成可用的看展日历。 城市、起止日期、官方展讯链接或文字 xm-photo-exhibition-xhs photo-exhibition-xhs"
+ ],
+ [
+  "Skill",
+  "胶片风格批量校样",
+  "/skill-store/#xm-spektralab-batch-film",
+  "摄影 让一组照片的纸色和边框一致，同时保留每张的光线差别。 联系表、参考样片和可用的拍摄信息 xm-spektralab-batch-film spektralab-batch-film"
+ ],
+ [
+  "Skill",
+  "旧稿重编",
+  "/skill-store/#xm-podcast-draft-polish",
+  "播客 让反复改过的几版大纲重新变成一场对话。 多版提纲、确定保留的话题与嘉宾信息 xm-podcast-draft-polish podcast-draft-polish"
+ ],
+ [
+  "Skill",
+  "双人主持提词稿",
+  "/skill-store/#xm-podcast-host-script",
+  "播客 把大纲写成两个人能自然交接的话。 本期主题、两位主播的分工、录音时长 xm-podcast-host-script podcast-host-script"
+ ],
+ [
+  "Skill",
+  "远程多轨对齐",
+  "/skill-store/#xm-podcast-remote-multitrack-roughcut",
+  "播客 用会议参考轨定位每位说话人本地录音的偏移。 参考录音、分轨信息、可核对的共同声音 xm-podcast-remote-multitrack-roughcut podcast-remote-multitrack-roughcut"
+ ],
+ [
+  "Skill",
+  "现场录音混音检查",
+  "/skill-store/#xm-offline-podcast-track-mixing",
+  "播客 处理录音机自动分段、串音和忽大忽小的人声。 分轨清单、参考成片与试听记录 xm-offline-podcast-track-mixing offline-podcast-track-mixing"
+ ],
+ [
+  "Skill",
+  "播客粗剪",
+  "/skill-store/#xm-podcast-rough-cut",
+  "播客 在逐字稿里找重录、空白和剪掉会改变原意的句子。 有时间码和说话人标记的转录 xm-podcast-rough-cut podcast-rough-cut"
+ ],
+ [
+  "Skill",
+  "单集 Show Notes",
+  "/skill-store/#xm-shownotes",
+  "播客 把谈话里的书、人物和关键段落整理成听众能回查的页面。 定版转录、时间码和已核过的资料 xm-shownotes shownotes"
+ ],
+ [
+  "Skill",
+  "播客成片交付",
+  "/skill-store/#xm-podcast-post-production",
+  "播客 让音频、视频、简介和平台文案指向同一版节目。 成片清单、节目简介、封面和发布平台 xm-podcast-post-production podcast-post-production"
+ ],
+ [
+  "Skill",
+  "播客竖屏切片",
+  "/skill-store/#xm-podcast-xhs-clip-editor",
+  "播客 保住一句精彩回答所需要的上下文。 单集转录、嘉宾称呼和可用画面 xm-podcast-xhs-clip-editor podcast-xhs-clip-editor"
+ ],
+ [
+  "Skill",
+  "主持复盘",
+  "/skill-store/#xm-podcast-host-reflection",
+  "播客 回到原话，判断哪次追问让谈话往前走了一步。 原提纲、说话人转录和主持人想复盘的问题 xm-podcast-host-reflection podcast-host-reflection"
+ ],
+ [
+  "Skill",
+  "节目承诺回查",
+  "/skill-store/#xm-podcast-promise-audit",
+  "播客 从往期口播里找出说过要做、还没确认做完的事。 往期逐字稿与后续节目目录 xm-podcast-promise-audit podcast-promise-audit"
  ]
 ];

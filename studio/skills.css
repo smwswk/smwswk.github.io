@@ -1,0 +1,83 @@
+.skills-head h1{white-space:nowrap}
+.skills-head .morelinks{gap:12px 26px}
+.skills-head .morelinks a:first-child{background:var(--ink);color:var(--paper);padding:13px 18px;border:0}
+.skills-head .morelinks a:first-child:hover{background:#be3519}
+.skillset{border-top:1px solid var(--ink);margin-bottom:var(--unit)}
+.skbar,.skbar>div,.sksearch,.skactions,.skempty{display:flex;align-items:center;gap:12px 28px;flex-wrap:wrap}
+.skbar{justify-content:space-between;padding:23px 0;border-bottom:1px solid var(--ink)}
+.skbar button{font-size:16px;gap:7px;color:var(--light);padding:10px 0;border-bottom:2px solid transparent}
+.skbar small,.sknum,.skcategory,.skfeedback{font:13px/1.5 var(--mono);color:var(--light)}
+.skbar button[aria-pressed=true]{border-color:var(--accent);color:var(--ink);font-weight:600}
+.skbar button[aria-pressed=true] small{color:#bf3217}
+.sksearch{gap:10px;border:1px solid #bbbcb3;padding:0 12px;height:45px;flex-wrap:nowrap}
+.sksearch svg{width:20px;height:20px}
+.sksearch input{min-width:0;width:200px;padding:8px 0;background:transparent;border:none;font-size:16px;line-height:1.25}
+.sksearch:focus-within{outline:2px solid #1179a4;outline-offset:2px}
+.sksearch input:focus-visible{outline:0}
+.skfeedback:not(:empty){padding:16px 0;border-bottom:1px solid var(--line)}
+.recipe{border-top:none;padding:0;border-bottom:1px solid var(--line);scroll-margin-top:12px}
+.recipe summary{font-weight:400;display:grid;grid-template-columns:5% 8% 32% 1fr 24px;align-items:center;line-height:1.55;list-style:none;cursor:pointer;padding:24px 0;gap:0 1vw}
+.recipe summary::-webkit-details-marker{display:none}
+.recipe summary::after,.recipe[open] summary::after{content:none}
+.recipe summary strong{font-size:clamp(19px,1.65vw,28px);font-weight:570;letter-spacing:-.035em}
+.recipe summary i{display:block;width:20px;height:20px;position:relative;justify-self:end}
+.recipe summary i::after,.recipe summary i::before{position:absolute;inset:9px 0 auto;content:'';height:1.5px;background:var(--ink)}
+.recipe summary i::after{transform:rotate(90deg)}
+.recipe[open] summary i::after{display:none}
+.recipe[open] summary i::before{background:var(--accent);height:2px}
+.recipe[open] .sknum,.recipe summary:hover strong{color:#bf3217}
+.recipe[open] .sknum::before{display:inline-block;content:"";width:6px;height:6px;background:var(--accent);margin:0 7px 2px 0}
+.skwhat{color:#50514d;font-size:clamp(15px,1.13vw,19px)}
+.skdetail{display:grid;grid-template-columns:39% 1fr;gap:3.8%;margin-left:calc(13% + 2vw);padding-bottom:34px}
+.skdetail h3{font-size:13px;color:var(--light);font-weight:500;letter-spacing:.04em;margin-bottom:8px}
+.skdetail h3:not(:first-child){margin-top:18px}
+.skdetail p{margin:0;font-size:16px;line-height:1.7;text-wrap:pretty}
+.skask{padding:20px 24px;background:#edeee8}
+.skask p{font:clamp(17px,1.3vw,22px)/1.7 var(--serif)}
+.skactions{gap:12px 24px;margin-top:20px}
+.skactions .jump{font-size:14px;line-height:1.5;min-height:32px}
+.skactions button{color:#b73217;border-bottom:1px solid}
+.skactions .icon{width:17px}
+.skempty{padding:32px 0}
+.columns.skkits{grid-template-columns:repeat(2,minmax(0,1fr));gap:5vw}
+.skcode{margin:24px 0;white-space:pre-wrap;overflow-wrap:anywhere;background:#eaece5;padding:22px;font:15px/1.8 var(--mono)}
+#install code{font-family:var(--mono)}
+#install .fine{font-size:14px;color:var(--light);margin-top:32px}
+@media(max-width:970px){
+ .skdetail{margin-left:0;gap:4%;grid-template-columns:40% 56%}
+ .skbar>div{gap:18px}
+ .recipe summary{grid-template-columns:6% 8% 30% 1fr 22px}
+}
+@media(max-width:740px){
+ .skills-head .morelinks{gap:12px 18px}
+ .skills-head .morelinks a:first-child{padding:12px 14px}
+ .skbar{gap:16px;padding:13px 0 18px}
+ .skbar>div,.sksearch{width:100%}
+ .skbar>div{gap:6px;justify-content:space-between}
+ .skbar button{font-size:15px;gap:4px}
+ .skbar small{font-size:10px}
+ .sksearch input{flex:1}
+ .recipe summary{grid-template-columns:32px auto 1fr 18px;gap:6px 12px;padding:20px 0}
+ .sknum{grid-row:1;grid-column:1}.skcategory{grid-row:1;grid-column:3;justify-self:start}
+ .recipe summary strong{grid-column:2;grid-row:1}
+ .recipe summary i{grid-column:4;grid-row:1;width:17px}
+ .skwhat{grid-column:2/5;grid-row:2;font-size:14px}
+ .skdetail{display:block;padding-bottom:22px}
+ .skdetail>div:first-child{padding:0 0 16px 44px}
+ .skdetail h3{margin:0 0 5px}
+ .skdetail h3:not(:first-child){margin-top:12px}
+ .skdetail p{font-size:15px}
+ .skask{padding:18px}
+ .skask p{font-size:17px}
+ .skactions{gap:6px 17px;margin-top:14px}
+ .columns.skkits article+article{margin-top:18px}
+ .skcode{font-size:13px;padding:14px}
+}
+@media(max-width:450px){
+ .skcategory{display:none}
+ .recipe summary strong{grid-column:2/4}
+ .recipe summary{gap:8px 8px}
+ .skdetail>div:first-child{padding-left:40px}
+ .skbar button{font-size:14px}
+}
+@media(max-width:355px){.skbar small{display:none}.skills-head h1{font-size:39px}}

@@ -3,52 +3,171 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>开源 Skills · 小明工作台</title>
-<meta name="description" content="单独整理、审核过的两个 Agent Skills。安装前可以先读说明，了解程序会访问哪些资料。">
+<title>创作 Skill 库 · 小明工作台</title>
+<meta name="description" content="24 个可以直接试用的创作工作流，涵盖视频、播客、摄影和日常工作。另有量子速读和额度尾注工具包。">
 <meta name="theme-color" content="#f8f8f5">
-<link rel="icon" href="/studio/mark.svg" type="image/svg+xml">
+<link rel="icon" href="/studio/mark.svg?v=ming1" type="image/svg+xml">
 <link rel="canonical" href="https://ai-xiaomin.onrender.com/skill-store/">
 <meta property="og:url" content="https://ai-xiaomin.onrender.com/skill-store/">
-<meta property="og:title" content="开源 Skills · 小明工作台">
+<meta property="og:title" content="创作 Skill 库 · 小明工作台">
 <meta property="og:type" content="website">
-<meta property="og:description" content="单独整理、审核过的两个 Agent Skills。安装前可以先读说明，了解程序会访问哪些资料。">
+<meta property="og:description" content="24 个可以直接试用的创作工作流，涵盖视频、播客、摄影和日常工作。另有量子速读和额度尾注工具包。">
 <meta property="og:image" content="https://ai-xiaomin.onrender.com/studio/sea-1560.webp">
 
 <link rel="stylesheet" href="/studio/studio.css?v=20261215">
-<script src="/studio/index-data.js?v=20261215b" defer></script>
+<script src="/studio/index-data.js?v=20261215d" defer></script>
 <script src="/studio/studio.js?v=20261215b" defer></script>
+<link rel="stylesheet" href="/studio/skills.css?v=1">
+<script src="/studio/skills.js?v=1" defer></script>
 </head>
 <body class="editorial">
 <a class="skip" href="#content">跳到正文</a>
 <header class="topbar wrap" id="top">
-<a class="brand" href="/" aria-label="小明工作台首页"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 34" fill="#191915"><path d="M1 0h11v4H5v7H1zm38 0H28v4h7v7h4zM1 34h11v-4H5v-7H1zM39 34H28v-4h7v-7h4z"/><circle cx="20" cy="17" r="10.7" fill="#ef4526"/></svg><span>小明工作台</span></a>
+<a class="brand" href="/" aria-label="小明工作台首页"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 34" fill="#191915"><path d="M1 0h11v4H5v7H1zm38 0H28v4h7v7h4zM1 34h11v-4H5v-7H1zM39 34H28v-4h7v-7h4z"/><path d="M8 8h10v18H8zm3 3v4h4v-4zm0 7v5h4v-5z" fill-rule="evenodd"/><path fill="#e24320" d="M21 7h11v20h-5v-3h2v-4h-5l-1 7h-4l2-9zm3 3v2h5v-2zm0 5v2h5v-2z" fill-rule="evenodd"/></svg><span>小明工作台</span></a>
 <nav id="nav" aria-label="主导航"><a href="/" >首页</a><a href="/projects/" >项目索引</a><a href="/creator/" >摄影</a><a href="/podcast/" >播客</a><a href="/field/" >教学与在地</a><a href="/tools/" aria-current="page">工具</a><a href="/about/" >关于</a>
 </nav>
 <div class="util"><span class="city"><span class="dial" aria-hidden="true"></span>常熟 <time id="time"></time></span>
 <button type="button" class="find" aria-label="搜索全站" title="搜索 ⌘ K" data-search><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="7.2"/><path d="m15.5 15.5 6 6"/></svg></button>
 <button type="button" class="burger" aria-label="菜单" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 8h22M1 16h22"/></svg><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5l14 14m0-14L5 19"/></svg></button></div></header>
-<main id="content" class="wrap"><header class="intro">
-<div><span class="over">Agent Skills</span>
-<h1>开源 Skills</h1></div>
-<div>
-<p>单独整理、审核过的两个 Agent Skills。安装前可以先读说明，了解程序会访问哪些资料。</p><a class="textlink" href="/tools/">全部工具 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a></div></header>
-<section class="chapter" id="free-skills">
-<div><span class="over">01 / MIT</span>
-<h2>额度尾注 Skill</h2></div>
-<div class="prose">
-<p>在 Codex 回复末尾显示一行额度状态。使用本机登录信息请求用量，不上传对话内容。提供脚本、说明与许可证。</p>
-<div class="morelinks"><a class="jump" href="/quota-footer-skill/">使用说明 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a><a class="jump" href="/skill-store/downloads/quota-footer.zip">下载 ZIP <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a></div></div>
+<main id="content" class="wrap"><header class="intro skills-head"><div><span class="over">Agent Skills　/　2026.12.15</span><h1>创作 Skill 库</h1></div>
+<div><p>我把拍照、录播客和做视频时常用的方法，写成了 24 个轻量版 Skill。点开一项，复制提问就能试。</p>
+<div class="morelinks"><a class="jump" href="/skill-store/downloads/xiaoming-creator-skills-20261215.zip">整包下载 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v13m-6-6 6 6 6-6M3 16v5h18v-5"/></svg></a><a class="jump" href="#install">怎么用 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a><a class="jump" href="#free-skills">脚本工具 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a></div></div></header>
+<section class="skillset" id="catalog" aria-label="创作工作流">
+<div class="skbar" hidden><div role="group" aria-label="筛选工作流"><button type="button" data-scope="all" aria-pressed="true">全部 <small>24</small></button><button type="button" data-scope="film" aria-pressed="false">视频 <small>6</small></button><button type="button" data-scope="pod" aria-pressed="false">播客 <small>10</small></button><button type="button" data-scope="photo" aria-pressed="false">摄影 <small>3</small></button><button type="button" data-scope="desk" aria-pressed="false">工作 <small>5</small></button></div>
+<label class="sksearch"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="skill-query" aria-label="搜索 Skill" placeholder="搜名称或任务" autocomplete="off"></label></div>
+<div class="skfeedback" role="status" aria-live="polite"></div>
+<details class="recipe" id="xm-zaikan-yiyan" data-kind="film">
+<summary><span class="sknum">01</span><span class="skcategory">视频</span><strong>再看一眼</strong><span class="skwhat">从一件每天都用的东西里，找到值得拍的设计细节。</span><i aria-hidden="true"></i></summary>
+<div class="skdetail"><div><h3>准备材料</h3><p>物件照片、一次真实的使用经历</p><h3>你会得到</h3><p>四镜分镜表，逐镜标注画面、声音、字幕和待补素材。</p></div>
+<div class="skask"><h3>可以这样问</h3><p>请从这两块表里找一个能用动作讲清楚的差别。先拍读时间的那一眼，再决定哪一句需要旁白。</p><div class="skactions"><button type="button" class="jump" data-copy hidden>复制提问</button><a class="jump" href="/skill-store/downloads/xm-zaikan-yiyan.zip">下载 Skill <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v13m-6-6 6 6 6-6M3 16v5h18v-5"/></svg></a><a class="jump" href="/video/#watch">看双表短片 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a></div></div></div>
+</details>
+<details class="recipe" id="xm-short-clip-studio" data-kind="film">
+<summary><span class="sknum">02</span><span class="skcategory">视频</span><strong>课程切片</strong><span class="skwhat">从一段长课里剪出一个能独立讲明白的方法。</span><i aria-hidden="true"></i></summary>
+<div class="skdetail"><div><h3>准备材料</h3><p>带时间码的讲课转录、发布时长</p><h3>你会得到</h3><p>一张竖屏剪辑单和两种开场，附总时长与所缺镜头。</p></div>
+<div class="skask"><h3>可以这样问</h3><p>把这节合影课做成一条 45 秒短片。前三秒让人看见有人闭眼，然后教一个下次就能用的办法。</p><div class="skactions"><button type="button" class="jump" data-copy hidden>复制提问</button><a class="jump" href="/skill-store/downloads/xm-short-clip-studio.zip">下载 Skill <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v13m-6-6 6 6 6-6M3 16v5h18v-5"/></svg></a><a class="jump" href="/field/#editing">试一次图编课 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a></div></div></div>
+</details>
+<details class="recipe" id="xm-bilibili-charging-video" data-kind="film">
+<summary><span class="sknum">03</span><span class="skcategory">视频</span><strong>B 站充电节目</strong><span class="skwhat">把一段口播拆成连续镜头，标清哪些动画需要重做。</span><i aria-hidden="true"></i></summary>
+<div class="skdetail"><div><h3>准备材料</h3><p>逐字稿、已有片段清单、目标画幅</p><h3>你会得到</h3><p>按秒排列的分镜表、一份修改清单和一段优先试做的短样说明。</p></div>
+<div class="skask"><h3>可以这样问</h3><p>用晶圆切出不同尺寸传感器的例子写一段分镜。让同一块晶圆贯穿三句话，并标出哪些参数还需要查证。</p><div class="skactions"><button type="button" class="jump" data-copy hidden>复制提问</button><a class="jump" href="/skill-store/downloads/xm-bilibili-charging-video.zip">下载 Skill <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v13m-6-6 6 6 6-6M3 16v5h18v-5"/></svg></a><a class="jump" href="/video/#sensor">看晶圆动画 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a></div></div></div>
+</details>
+<details class="recipe" id="xm-bilibili-research-episode" data-kind="film">
+<summary><span class="sknum">04</span><span class="skcategory">视频</span><strong>摄影研究节目</strong><span class="skwhat">从一张代表作进入摄影师的创作历程。</span><i aria-hidden="true"></i></summary>
+<div class="skdetail"><div><h3>准备材料</h3><p>作品清单、图录页码、采访及出处</p><h3>你会得到</h3><p>节目大纲、证据与画面对照表、仍需补证的内容。</p></div>
+<div class="skask"><h3>可以这样问</h3><p>以我附的三张照片开场，重排这期摄影师故事。哪处可以用照片证明，哪处仍然只是推测？</p><div class="skactions"><button type="button" class="jump" data-copy hidden>复制提问</button><a class="jump" href="/skill-store/downloads/xm-bilibili-research-episode.zip">下载 Skill <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v13m-6-6 6 6 6-6M3 16v5h18v-5"/></svg></a></div></div></div>
+</details>
+<details class="recipe" id="xm-video-cover-titlecard" data-kind="film">
+<summary><span class="sknum">05</span><span class="skcategory">视频</span><strong>封面与标题卡</strong><span class="skwhat">同一张照片，试排横屏、竖屏和方形标题。</span><i aria-hidden="true"></i></summary>
+<div class="skdetail"><div><h3>准备材料</h3><p>封面原图、标题、发布平台</p><h3>你会得到</h3><p>三个画幅的排版单，每个给出标题断行和最可能被挡住的位置。</p></div>
+<div class="skask"><h3>可以这样问</h3><p>把这一张人物照分别排成 16 比 9、3 比 4 和方形封面。保住眼神与手上的相机，给我两种标题断行。</p><div class="skactions"><button type="button" class="jump" data-copy hidden>复制提问</button><a class="jump" href="/skill-store/downloads/xm-video-cover-titlecard.zip">下载 Skill <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v13m-6-6 6 6 6-6M3 16v5h18v-5"/></svg></a></div></div></div>
+</details>
+<details class="recipe" id="xm-minimax-broll-video" data-kind="film">
+<summary><span class="sknum">06</span><span class="skcategory">视频</span><strong>空镜清单</strong><span class="skwhat">在拍摄或生成前算清楚，还缺哪几个过场。</span><i aria-hidden="true"></i></summary>
+<div class="skdetail"><div><h3>准备材料</h3><p>旁白、素材目录、目标时长</p><h3>你会得到</h3><p>可复用片段表、待拍清单和供评估的镜头描述。</p></div>
+<div class="skask"><h3>可以这样问</h3><p>我已有窗边、街口和翻书三个镜头。请看这段旁白，优先复用素材，只列确实缺的空镜。</p><div class="skactions"><button type="button" class="jump" data-copy hidden>复制提问</button><a class="jump" href="/skill-store/downloads/xm-minimax-broll-video.zip">下载 Skill <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v13m-6-6 6 6 6-6M3 16v5h18v-5"/></svg></a></div></div></div>
+</details>
+<details class="recipe" id="xm-content-engine" data-kind="desk">
+<summary><span class="sknum">07</span><span class="skcategory">工作</span><strong>内容引擎</strong><span class="skwhat">从读过的资料里找新选题，保留每条判断的出处。</span><i aria-hidden="true"></i></summary>
+<div class="skdetail"><div><h3>准备材料</h3><p>已获授权的笔记、旧选题清单</p><h3>你会得到</h3><p>候选题、重复题及缺口清单，每条附原始编号和可核对出处。</p></div>
+<div class="skask"><h3>可以这样问</h3><p>把这组读书笔记和我做过的题目对照，挑三个值得继续追问的摄影问题。每个问题都给一个可以拍的例子。</p><div class="skactions"><button type="button" class="jump" data-copy hidden>复制提问</button><a class="jump" href="/skill-store/downloads/xm-content-engine.zip">下载 Skill <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v13m-6-6 6 6 6-6M3 16v5h18v-5"/></svg></a><a class="jump" href="/quantum-speed-reading/">试用量子速读 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a></div></div></div>
+</details>
+<details class="recipe" id="xm-mac-backup-recovery" data-kind="desk">
+<summary><span class="sknum">08</span><span class="skcategory">工作</span><strong>创作资料备份检查</strong><span class="skwhat">用一个小项目验证备份，到底能不能找回来。</span><i aria-hidden="true"></i></summary>
+<div class="skdetail"><div><h3>准备材料</h3><p>脱敏后的文件清单、备份时间和已有校验记录</p><h3>你会得到</h3><p>依赖缺口表和一次恢复演练计划。计划与已经验证的结果分开写。</p></div>
+<div class="skask"><h3>可以这样问</h3><p>请帮我给这本样书写一份只读核对单。挑几种最怕丢的文件，说明怎样在独立目录里做恢复演练。</p><div class="skactions"><button type="button" class="jump" data-copy hidden>复制提问</button><a class="jump" href="/skill-store/downloads/xm-mac-backup-recovery.zip">下载 Skill <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v13m-6-6 6 6 6-6M3 16v5h18v-5"/></svg></a></div></div></div>
+</details>
+<details class="recipe" id="xm-fix-mac-controls-mac" data-kind="desk">
+<summary><span class="sknum">09</span><span class="skcategory">工作</span><strong>Mac 远程连接排查</strong><span class="skwhat">分清电脑离线、连接中断和应用状态不同步。</span><i aria-hidden="true"></i></summary>
+<div class="skdetail"><div><h3>准备材料</h3><p>本人设备的系统版本、故障提示、发生顺序</p><h3>你会得到</h3><p>按优先级排列的检查表和一段可脱敏提交给官方支持的故障描述。</p></div>
+<div class="skask"><h3>可以这样问</h3><p>手机显示我的 Mac 离线。请照我给出的提示，列出能在本机界面确认的三件事，按最容易排除的顺序来。</p><div class="skactions"><button type="button" class="jump" data-copy hidden>复制提问</button><a class="jump" href="/skill-store/downloads/xm-fix-mac-controls-mac.zip">下载 Skill <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v13m-6-6 6 6 6-6M3 16v5h18v-5"/></svg></a></div></div></div>
+</details>
+<details class="recipe" id="xm-ppt-craft-guard" data-kind="desk">
+<summary><span class="sknum">10</span><span class="skcategory">工作</span><strong>课件放映检查</strong><span class="skwhat">找出投影时读不清、看不全和讲不顺的页面。</span><i aria-hidden="true"></i></summary>
+<div class="skdetail"><div><h3>准备材料</h3><p>课件截图、授课对象、教室环境</p><h3>你会得到</h3><p>按页码排列的检查单，每条包含位置、影响、修改办法和复查动作。</p></div>
+<div class="skask"><h3>可以这样问</h3><p>请按最后一排学生的观看距离检查这组课件。找出最难读的三页，保留原图和讲课顺序，给出具体改法。</p><div class="skactions"><button type="button" class="jump" data-copy hidden>复制提问</button><a class="jump" href="/skill-store/downloads/xm-ppt-craft-guard.zip">下载 Skill <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v13m-6-6 6 6 6-6M3 16v5h18v-5"/></svg></a></div></div></div>
+</details>
+<details class="recipe" id="xm-program-risk-audit" data-kind="desk">
+<summary><span class="sknum">11</span><span class="skcategory">工作</span><strong>节目发布前审读</strong><span class="skwhat">检查画面、字幕和引述里容易遗漏的公开边界。</span><i aria-hidden="true"></i></summary>
+<div class="skdetail"><div><h3>准备材料</h3><p>待发文稿、画面说明及已确认的授权范围</p><h3>你会得到</h3><p>按时间码或段落定位的修改清单。未经核实的内容不得标为已获授权。</p></div>
+<div class="skask"><h3>可以这样问</h3><p>检查这篇访谈稿，找出缺出处的事实、未经确认的引述和应该遮住的个人信息。用概括代替复述隐私。</p><div class="skactions"><button type="button" class="jump" data-copy hidden>复制提问</button><a class="jump" href="/skill-store/downloads/xm-program-risk-audit.zip">下载 Skill <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v13m-6-6 6 6 6-6M3 16v5h18v-5"/></svg></a></div></div></div>
+</details>
+<details class="recipe" id="xm-photography-topic-radar" data-kind="photo">
+<summary><span class="sknum">12</span><span class="skcategory">摄影</span><strong>摄影选题雷达</strong><span class="skwhat">把反复出现的摄影问题变成能动手拍的题目。</span><i aria-hidden="true"></i></summary>
+<div class="skdetail"><div><h3>准备材料</h3><p>匿名评论、旧节目目录和拍摄条件</p><h3>你会得到</h3><p>三张选题卡，列出原始问题、拍摄方案、反例与出处。</p></div>
+<div class="skask"><h3>可以这样问</h3><p>这些评论都在聊老相机。请区分怀旧、预算和实际拍摄困难，设计一个能在街上完成的小实验。</p><div class="skactions"><button type="button" class="jump" data-copy hidden>复制提问</button><a class="jump" href="/skill-store/downloads/xm-photography-topic-radar.zip">下载 Skill <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v13m-6-6 6 6 6-6M3 16v5h18v-5"/></svg></a><a class="jump" href="/creator/">看摄影项目 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a></div></div></div>
+</details>
+<details class="recipe" id="xm-photo-exhibition-xhs" data-kind="photo">
+<summary><span class="sknum">13</span><span class="skcategory">摄影</span><strong>半月摄影展讯</strong><span class="skwhat">把零散的开幕信息整理成可用的看展日历。</span><i aria-hidden="true"></i></summary>
+<div class="skdetail"><div><h3>准备材料</h3><p>城市、起止日期、官方展讯链接或文字</p><h3>你会得到</h3><p>两周日历、三比四展讯卡文案及逐展来源链接。</p></div>
+<div class="skask"><h3>可以这样问</h3><p>把这些展览按周末能不能去来排。先提醒即将闭展和需要预约的，留一份适合竖版海报的文字。</p><div class="skactions"><button type="button" class="jump" data-copy hidden>复制提问</button><a class="jump" href="/skill-store/downloads/xm-photo-exhibition-xhs.zip">下载 Skill <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v13m-6-6 6 6 6-6M3 16v5h18v-5"/></svg></a></div></div></div>
+</details>
+<details class="recipe" id="xm-spektralab-batch-film" data-kind="photo">
+<summary><span class="sknum">14</span><span class="skcategory">摄影</span><strong>胶片风格批量校样</strong><span class="skwhat">让一组照片的纸色和边框一致，同时保留每张的光线差别。</span><i aria-hidden="true"></i></summary>
+<div class="skdetail"><div><h3>准备材料</h3><p>联系表、参考样片和可用的拍摄信息</p><h3>你会得到</h3><p>公共设置单、逐张校样表和另存导出的命名建议。</p></div>
+<div class="skask"><h3>可以这样问</h3><p>这一组有阴天街道和室内窗光。请先挑三张代表片，写出共同的纸面设置和各自需要检查的曝光问题。</p><div class="skactions"><button type="button" class="jump" data-copy hidden>复制提问</button><a class="jump" href="/skill-store/downloads/xm-spektralab-batch-film.zip">下载 Skill <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v13m-6-6 6 6 6-6M3 16v5h18v-5"/></svg></a></div></div></div>
+</details>
+<details class="recipe" id="xm-podcast-draft-polish" data-kind="pod">
+<summary><span class="sknum">15</span><span class="skcategory">播客</span><strong>旧稿重编</strong><span class="skwhat">让反复改过的几版大纲重新变成一场对话。</span><i aria-hidden="true"></i></summary>
+<div class="skdetail"><div><h3>准备材料</h3><p>多版提纲、确定保留的话题与嘉宾信息</p><h3>你会得到</h3><p>主持提纲、嘉宾简版和一张版本分歧表。</p></div>
+<div class="skask"><h3>可以这样问</h3><p>合并这三版旧稿，把争议最大的地方留成一个能追问的问题。主持人版留追问，嘉宾版只留谈话方向。</p><div class="skactions"><button type="button" class="jump" data-copy hidden>复制提问</button><a class="jump" href="/skill-store/downloads/xm-podcast-draft-polish.zip">下载 Skill <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v13m-6-6 6 6 6-6M3 16v5h18v-5"/></svg></a><a class="jump" href="/podcast/en/">读英文专题 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a></div></div></div>
+</details>
+<details class="recipe" id="xm-podcast-host-script" data-kind="pod">
+<summary><span class="sknum">16</span><span class="skcategory">播客</span><strong>双人主持提词稿</strong><span class="skwhat">把大纲写成两个人能自然交接的话。</span><i aria-hidden="true"></i></summary>
+<div class="skdetail"><div><h3>准备材料</h3><p>本期主题、两位主播的分工、录音时长</p><h3>你会得到</h3><p>按顺序排列的双人提词页，附超时时可以跳过的问题。</p></div>
+<div class="skask"><h3>可以这样问</h3><p>用这份摄影书访谈提纲做一张双人提词页。每段只留一个主问题和一句可以把话交给搭档的提示。</p><div class="skactions"><button type="button" class="jump" data-copy hidden>复制提问</button><a class="jump" href="/skill-store/downloads/xm-podcast-host-script.zip">下载 Skill <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v13m-6-6 6 6 6-6M3 16v5h18v-5"/></svg></a><a class="jump" href="/podcast/#hosts">认识三位主播 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a></div></div></div>
+</details>
+<details class="recipe" id="xm-podcast-remote-multitrack-roughcut" data-kind="pod">
+<summary><span class="sknum">17</span><span class="skcategory">播客</span><strong>远程多轨对齐</strong><span class="skwhat">用会议参考轨定位每位说话人本地录音的偏移。</span><i aria-hidden="true"></i></summary>
+<div class="skdetail"><div><h3>准备材料</h3><p>参考录音、分轨信息、可核对的共同声音</p><h3>你会得到</h3><p>逐轨同步表、异常区间和复听计划。未读取音频时只交检查方案。</p></div>
+<div class="skask"><h3>可以这样问</h3><p>请用三处大家都听得到的声音检查同步。说明开头差了多少，结尾有没有越走越远，无法测量就写明原因。</p><div class="skactions"><button type="button" class="jump" data-copy hidden>复制提问</button><a class="jump" href="/skill-store/downloads/xm-podcast-remote-multitrack-roughcut.zip">下载 Skill <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v13m-6-6 6 6 6-6M3 16v5h18v-5"/></svg></a></div></div></div>
+</details>
+<details class="recipe" id="xm-offline-podcast-track-mixing" data-kind="pod">
+<summary><span class="sknum">18</span><span class="skcategory">播客</span><strong>现场录音混音检查</strong><span class="skwhat">处理录音机自动分段、串音和忽大忽小的人声。</span><i aria-hidden="true"></i></summary>
+<div class="skdetail"><div><h3>准备材料</h3><p>分轨清单、参考成片与试听记录</p><h3>你会得到</h3><p>轨道分工表、分段接缝表和带理由的试听清单。</p></div>
+<div class="skask"><h3>可以这样问</h3><p>两台录音机都自动切过文件。先列接缝和需要复听的位置，再判断哪些地方应保留发言人的主麦。</p><div class="skactions"><button type="button" class="jump" data-copy hidden>复制提问</button><a class="jump" href="/skill-store/downloads/xm-offline-podcast-track-mixing.zip">下载 Skill <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v13m-6-6 6 6 6-6M3 16v5h18v-5"/></svg></a></div></div></div>
+</details>
+<details class="recipe" id="xm-podcast-rough-cut" data-kind="pod">
+<summary><span class="sknum">19</span><span class="skcategory">播客</span><strong>播客粗剪</strong><span class="skwhat">在逐字稿里找重录、空白和剪掉会改变原意的句子。</span><i aria-hidden="true"></i></summary>
+<div class="skdetail"><div><h3>准备材料</h3><p>有时间码和说话人标记的转录</p><h3>你会得到</h3><p>按时间码排序的候选剪辑表，区分建议保留、可剪和需要复听。</p></div>
+<div class="skask"><h3>可以这样问</h3><p>找出倒数重录和明显重复的段落。每个剪点给我剪前和剪后各一句，把犹豫但有意义的停顿单列。</p><div class="skactions"><button type="button" class="jump" data-copy hidden>复制提问</button><a class="jump" href="/skill-store/downloads/xm-podcast-rough-cut.zip">下载 Skill <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v13m-6-6 6 6 6-6M3 16v5h18v-5"/></svg></a></div></div></div>
+</details>
+<details class="recipe" id="xm-shownotes" data-kind="pod">
+<summary><span class="sknum">20</span><span class="skcategory">播客</span><strong>单集 Show Notes</strong><span class="skwhat">把谈话里的书、人物和关键段落整理成听众能回查的页面。</span><i aria-hidden="true"></i></summary>
+<div class="skdetail"><div><h3>准备材料</h3><p>定版转录、时间码和已核过的资料</p><h3>你会得到</h3><p>标题备选、简介、时间轴、提及作品和待确认项。</p></div>
+<div class="skask"><h3>可以这样问</h3><p>帮我写这集的节目简介，给没听过节目的读者一个入口。时间轴用具体问题做标题，书名和链接另列。</p><div class="skactions"><button type="button" class="jump" data-copy hidden>复制提问</button><a class="jump" href="/skill-store/downloads/xm-shownotes.zip">下载 Skill <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v13m-6-6 6 6 6-6M3 16v5h18v-5"/></svg></a><a class="jump" href="/podcast/#episodes">看播客目录 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a></div></div></div>
+</details>
+<details class="recipe" id="xm-podcast-post-production" data-kind="pod">
+<summary><span class="sknum">21</span><span class="skcategory">播客</span><strong>播客成片交付</strong><span class="skwhat">让音频、视频、简介和平台文案指向同一版节目。</span><i aria-hidden="true"></i></summary>
+<div class="skdetail"><div><h3>准备材料</h3><p>成片清单、节目简介、封面和发布平台</p><h3>你会得到</h3><p>平台交付清单、版本差异和待验收项。</p></div>
+<div class="skask"><h3>可以这样问</h3><p>帮我把这期节目的交付物分成音频版、视频版和归档版，找出还在引用旧剪辑时间轴的文案。</p><div class="skactions"><button type="button" class="jump" data-copy hidden>复制提问</button><a class="jump" href="/skill-store/downloads/xm-podcast-post-production.zip">下载 Skill <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v13m-6-6 6 6 6-6M3 16v5h18v-5"/></svg></a></div></div></div>
+</details>
+<details class="recipe" id="xm-podcast-xhs-clip-editor" data-kind="pod">
+<summary><span class="sknum">22</span><span class="skcategory">播客</span><strong>播客竖屏切片</strong><span class="skwhat">保住一句精彩回答所需要的上下文。</span><i aria-hidden="true"></i></summary>
+<div class="skdetail"><div><h3>准备材料</h3><p>单集转录、嘉宾称呼和可用画面</p><h3>你会得到</h3><p>三份竖屏剪辑单，每份附原话、标题、字幕和画面建议。</p></div>
+<div class="skask"><h3>可以这样问</h3><p>从这一集挑三段可以单独听懂的回答，每段先给我原问题，再说明竖屏时画面和字幕放哪里。</p><div class="skactions"><button type="button" class="jump" data-copy hidden>复制提问</button><a class="jump" href="/skill-store/downloads/xm-podcast-xhs-clip-editor.zip">下载 Skill <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v13m-6-6 6 6 6-6M3 16v5h18v-5"/></svg></a></div></div></div>
+</details>
+<details class="recipe" id="xm-podcast-host-reflection" data-kind="pod">
+<summary><span class="sknum">23</span><span class="skcategory">播客</span><strong>主持复盘</strong><span class="skwhat">回到原话，判断哪次追问让谈话往前走了一步。</span><i aria-hidden="true"></i></summary>
+<div class="skdetail"><div><h3>准备材料</h3><p>原提纲、说话人转录和主持人想复盘的问题</p><h3>你会得到</h3><p>带原话证据的复盘和下一次录音的提醒卡。</p></div>
+<div class="skask"><h3>可以这样问</h3><p>请挑一次有效追问和一次太早转场。把嘉宾之前刚说完的那句话放回来，再写一句当时可以怎么接。</p><div class="skactions"><button type="button" class="jump" data-copy hidden>复制提问</button><a class="jump" href="/skill-store/downloads/xm-podcast-host-reflection.zip">下载 Skill <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v13m-6-6 6 6 6-6M3 16v5h18v-5"/></svg></a></div></div></div>
+</details>
+<details class="recipe" id="xm-podcast-promise-audit" data-kind="pod">
+<summary><span class="sknum">24</span><span class="skcategory">播客</span><strong>节目承诺回查</strong><span class="skwhat">从往期口播里找出说过要做、还没确认做完的事。</span><i aria-hidden="true"></i></summary>
+<div class="skdetail"><div><h3>准备材料</h3><p>往期逐字稿与后续节目目录</p><h3>你会得到</h3><p>按时间排序的承诺清单，含原话、后续证据与待核问题。</p></div>
+<div class="skask"><h3>可以这样问</h3><p>找出我们说过“下次单讲”的题目。对照后来的节目，把已经回应和还查不到证据的分开。</p><div class="skactions"><button type="button" class="jump" data-copy hidden>复制提问</button><a class="jump" href="/skill-store/downloads/xm-podcast-promise-audit.zip">下载 Skill <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v13m-6-6 6 6 6-6M3 16v5h18v-5"/></svg></a></div></div></div>
+</details>
+<div class="skempty" hidden>没有找到匹配的 Skill。<button class="jump" type="button" data-reset>清空筛选</button></div>
 </section>
-<section class="chapter" id="reading">
-<div><span class="over">02 / 内容处理</span>
-<h2>量子速读</h2></div>
-<div class="prose">
-<p>把一批视频、播客和课程录音转成可追溯到原文的笔记。保留离线校验与转录基准脚本，转录服务的费用和数据去向需在运行前核对。</p><a class="textlink" href="/quantum-speed-reading/">查看工作流 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a></div>
-</section>
-<p class="fine">完整目录暂停推广，仅列出已独立审核的项目。</p>
-</main>
+<section class="slice" id="free-skills"><div class="secthead"><h2>带脚本的工具 <small>Toolkits</small></h2><a class="jump" href="/tools/">全部工具 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a></div>
+<div class="columns skkits"><article id="reading"><span class="over">01　/　阅读与转录</span><h3>量子速读</h3><p>把同一份核过的底稿排成网页、手机 PDF 和 Markdown。先用示例试排，转录音频时再选择是否启用外部服务。</p><div class="skactions"><a class="jump" href="/quantum-speed-reading/">使用说明 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a><a class="jump" href="/skill-store/downloads/quantum-speed-reading-20261215.zip">下载新版 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v13m-6-6 6 6 6-6M3 16v5h18v-5"/></svg></a></div></article>
+<article><span class="over">02　/　Codex</span><h3>额度尾注 Skill</h3><p>把本次会话和本周剩余额度写在回复末尾。脚本会使用本机登录信息查询用量，安装前请先阅读说明。</p><div class="skactions"><a class="jump" href="/quota-footer-skill/">使用说明 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a><a class="jump" href="/skill-store/downloads/quota-footer.zip">下载 ZIP <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v13m-6-6 6 6 6-6M3 16v5h18v-5"/></svg></a></div></article></div></section>
+<section class="chapter" id="install"><div><span class="over">Getting started</span><h2>怎么用</h2></div>
+<div class="prose"><h3>先试一句</h3><p>展开一个任务，复制示例提问，把里面的对象换成你手头的材料。也可以直接读压缩包里的 SKILL.md，照着三步做。</p>
+<h3>放进常用的助手</h3><p>解压后，挑出需要的 <code>xm-</code> 文件夹。把整个文件夹放进支持 Agent Skills 的客户端技能目录，新开会话，按名称调用。遇到同名文件夹时保留原版。</p>
+<h3>两个版本的区别</h3><p>轻量版只提供文字流程，交付分镜、提纲或核对单。要运行程序，另选上面的工具包，先看依赖和数据说明。</p>
+<p class="fine">个人完整目录暂停推广。这里单独整理了公开版，下载包不含私有素材与账号配置。</p></div></section></main>
 <footer class="foot wrap">
-<div><a class="brand" href="/" aria-label="小明工作台首页"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 34" fill="#191915"><path d="M1 0h11v4H5v7H1zm38 0H28v4h7v7h4zM1 34h11v-4H5v-7H1zM39 34H28v-4h7v-7h4z"/><circle cx="20" cy="17" r="10.7" fill="#ef4526"/></svg><span>小明工作台</span></a><nav aria-label="站外主页"><a class="social" href="https://space.bilibili.com/14987">哔哩哔哩 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="social" href="https://www.xiaohongshu.com/user/profile/5ca42c54000000001603c81a">小红书 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="social" href="https://www.xiaoyuzhoufm.com/podcast/6106db87d8dd6e8d8f872427">小宇宙 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="social" href="https://github.com/smwswk">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+<div><a class="brand" href="/" aria-label="小明工作台首页"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 34" fill="#191915"><path d="M1 0h11v4H5v7H1zm38 0H28v4h7v7h4zM1 34h11v-4H5v-7H1zM39 34H28v-4h7v-7h4z"/><path d="M8 8h10v18H8zm3 3v4h4v-4zm0 7v5h4v-5z" fill-rule="evenodd"/><path fill="#e24320" d="M21 7h11v20h-5v-3h2v-4h-5l-1 7h-4l2-9zm3 3v2h5v-2zm0 5v2h5v-2z" fill-rule="evenodd"/></svg><span>小明工作台</span></a><nav aria-label="站外主页"><a class="social" href="https://space.bilibili.com/14987">哔哩哔哩 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="social" href="https://www.xiaohongshu.com/user/profile/5ca42c54000000001603c81a">小红书 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="social" href="https://www.xiaoyuzhoufm.com/podcast/6106db87d8dd6e8d8f872427">小宇宙 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="social" href="https://github.com/smwswk">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
 </nav><a class="backtop" href="#top">回顶部 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22V3M4 11l8-8 8 8"/></svg></a></div>
 <div class="legal"><span>© 2026 搞艺术的小明</span><span>常熟，中国 &nbsp; / &nbsp; 更新于 2026.12.15</span></div>
 </footer>
