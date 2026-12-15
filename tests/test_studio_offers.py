@@ -21,7 +21,7 @@ class StudioOffers(unittest.TestCase):
         self.assertNotIn("带人看一座城", home)
         self.assertIn('id="city"', page('field'))
         self.assertIn("摄影与人生选择", page('about'))
-        self.assertIn("自然滚动开关", home)
+        self.assertNotIn("自然滚动开关", home)
 
     def test_orders_are_drafted_locally_and_do_not_take_payment(self):
         sales = page("shop")

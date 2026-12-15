@@ -10,11 +10,11 @@ SRC_ZIP = PROJECT / "downloads" / "movie-recommender-source.zip"
 
 
 class MovieRecommenderOpenSourceTest(unittest.TestCase):
-    def test_homepage_and_page_links(self):
-        homepage = (ROOT / "index.html").read_text(encoding="utf-8")
+    def test_archive_and_page_links(self):
+        archive = (ROOT / "tools/index.html").read_text(encoding="utf-8").split('id="archive"')[1].split("</details>")[0]
         page = (PROJECT / "index.html").read_text(encoding="utf-8")
-        self.assertIn("/movie-recommender/", homepage)
-        self.assertIn("本地电影推荐器", homepage)
+        self.assertIn("/movie-recommender/", archive)
+        self.assertIn("本地电影推荐器", archive)
         self.assertIn("movie-recommender-source.zip", page)
         self.assertIn("豆瓣 Cookie", page)
         self.assertIn("https://github.com/smwswk/smwswk.github.io/tree/master/movie-recommender/source", page)

@@ -16,10 +16,10 @@ SRC_ZIP = ROOT / "mac-scroll-switcher" / "downloads" / "natural-scroll-toggle-so
 
 
 class MacScrollSwitcherOpenSourceTest(unittest.TestCase):
-    def test_homepage_links_to_natural_scroll_toggle(self):
-        html = (ROOT / "index.html").read_text(encoding="utf-8")
+    def test_archive_links_to_natural_scroll_toggle(self):
+        html = (ROOT / "tools/index.html").read_text(encoding="utf-8").split('id="archive"')[1].split("</details>")[0]
         self.assertIn("/mac-scroll-switcher/", html)
-        self.assertIn("自然滚动开关", html)
+        self.assertIn("自然滚动设置", html)
 
     def test_project_page_has_downloads_and_source_link(self):
         html = PAGE.read_text(encoding="utf-8")

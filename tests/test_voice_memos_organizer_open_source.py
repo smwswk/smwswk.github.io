@@ -10,11 +10,11 @@ SRC_ZIP = PROJECT / "downloads" / "voice-memos-organizer-source.zip"
 
 
 class VoiceMemosOrganizerOpenSourceTest(unittest.TestCase):
-    def test_homepage_and_page_links(self):
-        homepage = (ROOT / "index.html").read_text(encoding="utf-8")
+    def test_archive_and_page_links(self):
+        archive = (ROOT / "tools/index.html").read_text(encoding="utf-8").split('id="archive"')[1].split("</details>")[0]
         page = (PROJECT / "index.html").read_text(encoding="utf-8")
-        self.assertIn("/voice-memos-organizer/", homepage)
-        self.assertIn("Voice Memos Organizer", homepage)
+        self.assertIn("/voice-memos-organizer/", archive)
+        self.assertIn("语音备忘录整理器", archive)
         self.assertIn("voice-memos-organizer-source.zip", page)
         self.assertIn("--confirm-live-write", page)
         self.assertIn("https://github.com/smwswk/smwswk.github.io/tree/master/voice-memos-organizer/source", page)

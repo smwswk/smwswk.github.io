@@ -58,11 +58,18 @@ class HomepagePlainLanguageTest(unittest.TestCase):
         self.assertIn('id="folio"', html)
 
     def test_homepage_has_current_tool_links(self):
-        html = HOME.read_text()
-        for path in ("/mac-scroll-switcher/", "/display-switch/", "/movie-recommender/",
-                     "/voice-memos-organizer/", "/quota-footer-skill/", "/skill-store/"):
-            self.assertIn(path, html)
-        self.assertEqual(html.count('class="tool-card'), 5)
+        archive = (ROOT / "tools/index.html").read_text().split('id="archive"')[1].split("</details>")[0]
+        old = ["/mac-scroll-switcher/", "/display-switch/", "/movie-recommender/",
+               "/voice-memos-organizer/", "/quota-footer-skill/"]
+        for path in old:
+            self.assertIn(path, archive)
+            self.assertNotIn(path, HOME.read_text())
+        for route in (HOME, ROOT / "tools/index.html"):
+            html = route.read_text()
+            self.assertEqual(html.count('class="tool-card'), 5)
+            for name in ("motion", "podcast", "shorts", "photobook", "desk"):
+                self.assertIn(f'class="tool-card case-link" href="/tools/{name}/"', html)
+            self.assertIn('/skill-store/', html)
 
     def test_photo_sync_keeps_editorial_pages(self):
         self.assertEqual(HOME.read_bytes(), (ROOT / "themes/hyde/layouts/index.html").read_bytes())

@@ -10,11 +10,11 @@ SRC_ZIP = PROJECT / "downloads" / "display-switch-source.zip"
 
 
 class DisplaySwitchOpenSourceTest(unittest.TestCase):
-    def test_homepage_and_page_links(self):
-        homepage = (ROOT / "index.html").read_text(encoding="utf-8")
+    def test_archive_and_page_links(self):
+        archive = (ROOT / "tools/index.html").read_text(encoding="utf-8").split('id="archive"')[1].split("</details>")[0]
         page = (PROJECT / "index.html").read_text(encoding="utf-8")
-        self.assertIn("/display-switch/", homepage)
-        self.assertIn("双机显示器切换包", homepage)
+        self.assertIn("/display-switch/", archive)
+        self.assertIn("双机显示器切换包", archive)
         self.assertIn("display-switch-source.zip", page)
         self.assertIn("display-switch-win7-kit.zip", page)
         self.assertIn("https://github.com/smwswk/smwswk.github.io/tree/master/display-switch/source", page)
