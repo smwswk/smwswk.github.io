@@ -1,167 +1,60 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="失败美学 · 凝视被遗弃的空间、没有人的城市、沉默的物体，在阈限空间中看见美">
-<title>失败美学 · Lit-Visual</title>
-<style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
-  background: linear-gradient(180deg, #f8f5f0 0%, #faf7f2 100%);
-  color: #2c1810;
-  line-height: 1.6;
-  min-height: 100vh;
-}
-.container { max-width: 1300px; margin: 0 auto; padding: 40px 5% 80px; }
-.back-link { display: inline-block; color: #b8773d; text-decoration: none; font-size: 14px; letter-spacing: 2px; margin-bottom: 32px; transition: color 0.2s; }
-.back-link:hover { color: #9e6330; }
-header { text-align: center; margin-bottom: 48px; padding-bottom: 32px; border-bottom: 1px solid #d4a574; }
-header h1 { font-size: 38px; letter-spacing: 5px; font-weight: 500; margin-bottom: 8px; }
-header .subtitle { color: #b8773d; font-size: 15px; letter-spacing: 3px; font-weight: 400; }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>失败美学 · 小明工作台</title>
+<meta name="description" content="Failure Aesthetics　本组为 AI 生成的视觉实验。">
+<meta name="theme-color" content="#f8f8f5">
+<link rel="icon" href="/studio/mark.svg" type="image/svg+xml">
+<link rel="canonical" href="https://ai-xiaomin.onrender.com/lit-visual/failure-aesthetics/">
+<meta property="og:url" content="https://ai-xiaomin.onrender.com/lit-visual/failure-aesthetics/">
+<meta property="og:title" content="失败美学 · 小明工作台">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Failure Aesthetics　本组为 AI 生成的视觉实验。">
+<meta property="og:image" content="https://ai-xiaomin.onrender.com/studio/sea-1560.webp">
 
-.inspiration {
-  max-width: 800px; margin: 0 auto 48px;
-  background: white; border-radius: 14px; padding: 32px 36px;
-  box-shadow: 0 4px 22px rgba(76, 48, 24, 0.06); border: 1px solid rgba(212, 165, 116, 0.2);
-}
-.inspiration h2 { font-size: 20px; letter-spacing: 3px; margin-bottom: 20px; font-weight: 500; }
-.inspiration-section { margin-bottom: 22px; }
-.inspiration-section:last-child { margin-bottom: 0; }
-.inspiration-section .label { font-size: 11px; color: #b8773d; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 6px; }
-.inspiration-section .content { font-size: 14px; color: #5a4636; line-height: 1.8; }
-.inspiration-section .content em { color: #b8773d; font-style: normal; }
-
-.prompt-section { max-width: 800px; margin: 0 auto 48px; }
-.prompt-toggle { display: inline-block; font-size: 13px; color: #886f5c; letter-spacing: 2px; cursor: pointer; padding: 10px 20px; background: #f7f2ea; border-radius: 8px; border: 1px solid rgba(212, 165, 116, 0.2); transition: all 0.2s; }
-.prompt-toggle:hover { background: #ede3d5; }
-.prompt-body { display: none; margin-top: 16px; background: white; border-radius: 14px; padding: 24px 28px; box-shadow: 0 4px 22px rgba(76, 48, 24, 0.06); border: 1px solid rgba(212, 165, 116, 0.2); }
-.prompt-body.visible { display: block; }
-.prompt-item { margin-bottom: 20px; }
-.prompt-item:last-child { margin-bottom: 0; }
-.prompt-item .p-name { font-size: 13px; font-weight: 600; color: #2c1810; letter-spacing: 2px; margin-bottom: 8px; }
-.prompt-item .p-text { font-size: 12px; color: #5a4636; line-height: 1.8; font-style: italic; background: #faf7f2; padding: 14px 18px; border-radius: 8px; border-left: 3px solid #d4a574; }
-
-.section-title {
-  max-width: 800px; margin: 52px auto 28px; text-align: center;
-  font-size: 18px; color: #2c1810; letter-spacing: 3px; font-weight: 500;
-  padding-top: 20px; border-top: 1px solid #e5d6c2;
-}
-.section-title:first-of-type { margin-top: 0; border-top: none; padding-top: 0; }
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
-  margin-bottom: 20px;
-}
-@media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
-.card {
-  background: white; border-radius: 14px; overflow: hidden;
-  box-shadow: 0 4px 22px rgba(76, 48, 24, 0.08); border: 1px solid rgba(212, 165, 116, 0.18);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-.card:hover { transform: translateY(-4px); box-shadow: 0 10px 32px rgba(76, 48, 24, 0.16); }
-.card img { width: 100%; height: 320px; object-fit: cover; display: block; }
-.card-body { padding: 14px 18px; }
-.card-title { font-size: 14px; font-weight: 600; color: #2c1810; letter-spacing: 1px; }
-.card-desc { font-size: 12px; color: #886f5c; margin-top: 4px; letter-spacing: 1px; }
-
-footer { text-align: center; margin-top: 60px; padding-top: 30px; border-top: 1px solid #e5d6c2; color: #886f5c; font-size: 12px; letter-spacing: 2px; }
-</style>
+<link rel="stylesheet" href="/studio/studio.css?v=20261215">
+<script src="/studio/index-data.js?v=20261215" defer></script>
+<script src="/studio/studio.js?v=20261215" defer></script>
 </head>
-<body>
-<div class="container">
-
-<a href="../" class="back-link">← 返回作品主页</a>
-
-<header>
-  <h1>失败美学</h1>
-  <div class="subtitle">Failure Aesthetics</div>
-</header>
-
-<div class="inspiration">
-  <h2>灵感来源</h2>
-  <div class="inspiration-section">
-    <div class="label">视觉传统</div>
-    <div class="content">Gregory Crewdson 的阈限空间（Liminal Space）——在日常与陌生之间的缝隙中制造不安；Tarkovsky / Bela Tarr 的慢电影时间——长镜头凝视让观众感受到时间的重量；Todd Hido 的夜摄美学——孤立光源在黑暗中制造孤独。</div>
-  </div>
-  <div class="inspiration-section">
-    <div class="label">创作理念</div>
-    <div class="content">不做叙事，只做物的凝视。三个子系列：<em>被遗弃的空间</em>——剧院、教堂、工厂、图书馆等曾经承载人类活动的建筑在废弃后的寂静；<em>没有人的城市</em>——空地铁、空机场、空高速公路，城市基础设施减去人等于什么；<em>沉默的物体</em>——生锈玩具、停摆时钟、褪色照片、丢弃行李箱，物在被遗弃后才开始说话。</div>
-  </div>
-  <div class="inspiration-section">
-    <div class="label">技术路线</div>
-    <div class="content">gpt-image-2 · 35mm/16mm胶片质感 · 低饱和 · 自然光与荧光灯混合 · 广角镜头</div>
-  </div>
-</div>
-
-<div class="prompt-section">
-  <span class="prompt-toggle" onclick="document.getElementById('prompts').classList.toggle('visible'); this.textContent = document.getElementById('prompts').classList.contains('visible') ? '收起 Prompt ▲' : '查看代表性 Prompt ▼'">查看代表性 Prompt ▼</span>
-  <div class="prompt-body" id="prompts">
-    <div class="prompt-item">
-      <div class="p-name">abandoned_theater · 废弃剧院</div>
-      <div class="p-text">An empty theater with red velvet seats covered in dust, a single spotlight illuminating the stage where nothing is happening, heavy curtains slightly parted, abandoned grandeur, desaturated warm tones, long stillness, Gregory Crewdson aesthetic, 35mm film</div>
-    </div>
-    <div class="prompt-item">
-      <div class="p-name">empty_subway_train · 空地铁</div>
-      <div class="p-text">An empty subway train car at night, fluorescent lights humming, seats empty, advertisements still lit, the train moving through dark tunnels with no passengers, reflections in the windows showing empty seats, urban solitude, cool artificial light, symmetrical composition</div>
-    </div>
-  </div>
-</div>
-
-<div class="section-title">被遗弃的空间</div>
-<div class="grid" id="gridAbandoned"></div>
-
-<div class="section-title">没有人的城市</div>
-<div class="grid" id="gridEmpty"></div>
-
-<div class="section-title">沉默的物体</div>
-<div class="grid" id="gridSilent"></div>
-
-<footer><p>所有图片由 AI 生成 · 灵感来源为阈限空间与慢电影传统</p></footer>
-
-</div>
-
-<script>
-const prefix = "images/";
-const abandoned = [
-  {f:"abandoned_pool_162218.webp", t:"废弃泳池", d:"被遗弃的空间"},
-  {f:"abandoned_theater_162314.webp", t:"废弃剧院", d:"被遗弃的空间"},
-  {f:"abandoned_hospital_162402.webp", t:"废弃医院", d:"被遗弃的空间"},
-  {f:"abandoned_church_162436.webp", t:"废弃教堂", d:"被遗弃的空间"},
-  {f:"abandoned_factory_162520.webp", t:"废弃工厂", d:"被遗弃的空间"},
-  {f:"abandoned_amusement_park_162603.webp", t:"废弃游乐园", d:"被遗弃的空间"},
-  {f:"abandoned_library_162647.webp", t:"废弃图书馆", d:"被遗弃的空间"},
-  {f:"abandoned_greenhouse_162726.webp", t:"废弃温室", d:"被遗弃的空间"},
-  {f:"abandoned_train_station_162814.webp", t:"废弃火车站", d:"被遗弃的空间"},
-  {f:"abandoned_ballroom_162859.webp", t:"废弃舞厅", d:"被遗弃的空间"},
-  {f:"abandoned_observatory_162938.webp", t:"废弃天文台", d:"被遗弃的空间"},
-];
-const empty = [
-  {f:"empty_subway_train_163029.webp", t:"空地铁车厢", d:"没有人的城市"},
-  {f:"empty_highway_dawn_163112.webp", t:"空高速公路", d:"没有人的城市"},
-  {f:"empty_airport_gate_163145.webp", t:"空机场登机口", d:"没有人的城市"},
-  {f:"empty_stadium_163227.webp", t:"空体育场", d:"没有人的城市"},
-  {f:"empty_parking_garage_163312.webp", t:"空停车场", d:"没有人的城市"},
-];
-const silent = [
-  {f:"city_veins_155951.webp", t:"城市脉络", d:"沉默的物体"},
-  {f:"empty_escalator_155907.webp", t:"空扶手梯", d:"沉默的物体"},
-  {f:"mirror_wasteland_160142.webp", t:"镜中废墟", d:"沉默的物体"},
-  {f:"piano_forest_160104.webp", t:"钢琴森林", d:"沉默的物体"},
-  {f:"vending_machine_beach_160029.webp", t:"沙滩贩卖机", d:"沉默的物体"},
-];
-function render(data, id) {
-  document.getElementById(id).innerHTML = data.map(n =>
-    `<div class="card"><img src="${prefix}${n.f}" alt="${n.t}" loading="lazy"><div class="card-body"><div class="card-title">${n.t}</div><div class="card-desc">${n.d}</div></div></div>`
-  ).join('');
-}
-render(abandoned, 'gridAbandoned');
-render(empty, 'gridEmpty');
-render(silent, 'gridSilent');
-</script>
+<body class="editorial">
+<a class="skip" href="#content">跳到正文</a>
+<header class="topbar wrap" id="top">
+<a class="brand" href="/" aria-label="小明工作台首页"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 34" fill="#191915"><path d="M1 0h11v4H5v7H1zm38 0H28v4h7v7h4zM1 34h11v-4H5v-7H1zM39 34H28v-4h7v-7h4z"/><circle cx="20" cy="17" r="10.7" fill="#ef4526"/></svg><span>小明工作台</span></a>
+<nav id="nav" aria-label="主导航"><a href="/" >首页</a><a href="/projects/" aria-current="page">项目索引</a><a href="/creator/" >摄影</a><a href="/podcast/" >播客</a><a href="/field/" >教学与在地</a><a href="/tools/" >工具</a><a href="/about/" >关于</a>
+</nav>
+<div class="util"><span class="city"><span class="dial" aria-hidden="true"></span>常熟 <time id="time"></time></span>
+<button type="button" class="find" aria-label="搜索全站" title="搜索 ⌘ K" data-search><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="7.2"/><path d="m15.5 15.5 6 6"/></svg></button>
+<button type="button" class="burger" aria-label="菜单" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 8h22M1 16h22"/></svg><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5l14 14m0-14L5 19"/></svg></button></div></header>
+<main id="content" class="wrap"><header class="intro">
+<div><span class="over">Visual lab / AI 影像</span>
+<h1>失败美学</h1></div>
+<div>
+<p>Failure Aesthetics　本组为 AI 生成的视觉实验。</p><a class="textlink" href="/lit-visual/">返回系列 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a></div></header>
+<div class="inspo">
+<details><summary>视觉传统</summary>
+<p>Gregory Crewdson 的阈限空间（Liminal Space）——在日常与陌生之间的缝隙中制造不安；Tarkovsky / Bela Tarr 的慢电影时间——长镜头凝视让观众感受到时间的重量；Todd Hido 的夜摄美学——孤立光源在黑暗中制造孤独。</p></details>
+<details><summary>创作理念</summary>
+<p>不做叙事，只做物的凝视。三个子系列：<em>被遗弃的空间</em>——剧院、教堂、工厂、图书馆等曾经承载人类活动的建筑在废弃后的寂静；<em>没有人的城市</em>——空地铁、空机场、空高速公路，城市基础设施减去人等于什么；<em>沉默的物体</em>——生锈玩具、停摆时钟、褪色照片、丢弃行李箱，物在被遗弃后才开始说话。</p></details>
+<details><summary>技术路线</summary>
+<p>gpt-image-2 · 35mm/16mm胶片质感 · 低饱和 · 自然光与荧光灯混合 · 广角镜头</p></details></div>
+<details class="prompt"><summary>查看图像提示词</summary>
+<p><b>abandoned_theater · 废弃剧院</b><br>An empty theater with red velvet seats covered in dust, a single spotlight illuminating the stage where nothing is happening, heavy curtains slightly parted, abandoned grandeur, desaturated warm tones, long stillness, Gregory Crewdson aesthetic, 35mm film</p>
+<p><b>empty_subway_train · 空地铁</b><br>An empty subway train car at night, fluorescent lights humming, seats empty, advertisements still lit, the train moving through dark tunnels with no passengers, reflections in the windows showing empty seats, urban solitude, cool artificial light, symmetrical composition</p></details>
+<div class="gallery artWall"><a class="artframe" data-photo href="images/abandoned_pool_162218.webp"><img src="images/abandoned_pool_162218.webp" alt="废弃泳池" loading="lazy" decoding="async" class=""><b>废弃泳池</b><small>被遗弃的空间</small></a><a class="artframe" data-photo href="images/abandoned_theater_162314.webp"><img src="images/abandoned_theater_162314.webp" alt="废弃剧院" loading="lazy" decoding="async" class=""><b>废弃剧院</b><small>被遗弃的空间</small></a><a class="artframe" data-photo href="images/abandoned_hospital_162402.webp"><img src="images/abandoned_hospital_162402.webp" alt="废弃医院" loading="lazy" decoding="async" class=""><b>废弃医院</b><small>被遗弃的空间</small></a><a class="artframe" data-photo href="images/abandoned_church_162436.webp"><img src="images/abandoned_church_162436.webp" alt="废弃教堂" loading="lazy" decoding="async" class=""><b>废弃教堂</b><small>被遗弃的空间</small></a><a class="artframe" data-photo href="images/abandoned_factory_162520.webp"><img src="images/abandoned_factory_162520.webp" alt="废弃工厂" loading="lazy" decoding="async" class=""><b>废弃工厂</b><small>被遗弃的空间</small></a><a class="artframe" data-photo href="images/abandoned_amusement_park_162603.webp"><img src="images/abandoned_amusement_park_162603.webp" alt="废弃游乐园" loading="lazy" decoding="async" class=""><b>废弃游乐园</b><small>被遗弃的空间</small></a><a class="artframe" data-photo href="images/abandoned_library_162647.webp"><img src="images/abandoned_library_162647.webp" alt="废弃图书馆" loading="lazy" decoding="async" class=""><b>废弃图书馆</b><small>被遗弃的空间</small></a><a class="artframe" data-photo href="images/abandoned_greenhouse_162726.webp"><img src="images/abandoned_greenhouse_162726.webp" alt="废弃温室" loading="lazy" decoding="async" class=""><b>废弃温室</b><small>被遗弃的空间</small></a><a class="artframe" data-photo href="images/abandoned_train_station_162814.webp"><img src="images/abandoned_train_station_162814.webp" alt="废弃火车站" loading="lazy" decoding="async" class=""><b>废弃火车站</b><small>被遗弃的空间</small></a><a class="artframe" data-photo href="images/abandoned_ballroom_162859.webp"><img src="images/abandoned_ballroom_162859.webp" alt="废弃舞厅" loading="lazy" decoding="async" class=""><b>废弃舞厅</b><small>被遗弃的空间</small></a><a class="artframe" data-photo href="images/abandoned_observatory_162938.webp"><img src="images/abandoned_observatory_162938.webp" alt="废弃天文台" loading="lazy" decoding="async" class=""><b>废弃天文台</b><small>被遗弃的空间</small></a><a class="artframe" data-photo href="images/empty_subway_train_163029.webp"><img src="images/empty_subway_train_163029.webp" alt="空地铁车厢" loading="lazy" decoding="async" class=""><b>空地铁车厢</b><small>没有人的城市</small></a><a class="artframe" data-photo href="images/empty_highway_dawn_163112.webp"><img src="images/empty_highway_dawn_163112.webp" alt="空高速公路" loading="lazy" decoding="async" class=""><b>空高速公路</b><small>没有人的城市</small></a><a class="artframe" data-photo href="images/empty_airport_gate_163145.webp"><img src="images/empty_airport_gate_163145.webp" alt="空机场登机口" loading="lazy" decoding="async" class=""><b>空机场登机口</b><small>没有人的城市</small></a><a class="artframe" data-photo href="images/empty_stadium_163227.webp"><img src="images/empty_stadium_163227.webp" alt="空体育场" loading="lazy" decoding="async" class=""><b>空体育场</b><small>没有人的城市</small></a><a class="artframe" data-photo href="images/empty_parking_garage_163312.webp"><img src="images/empty_parking_garage_163312.webp" alt="空停车场" loading="lazy" decoding="async" class=""><b>空停车场</b><small>没有人的城市</small></a><a class="artframe" data-photo href="images/city_veins_155951.webp"><img src="images/city_veins_155951.webp" alt="城市脉络" loading="lazy" decoding="async" class=""><b>城市脉络</b><small>沉默的物体</small></a><a class="artframe" data-photo href="images/empty_escalator_155907.webp"><img src="images/empty_escalator_155907.webp" alt="空扶手梯" loading="lazy" decoding="async" class=""><b>空扶手梯</b><small>沉默的物体</small></a><a class="artframe" data-photo href="images/mirror_wasteland_160142.webp"><img src="images/mirror_wasteland_160142.webp" alt="镜中废墟" loading="lazy" decoding="async" class=""><b>镜中废墟</b><small>沉默的物体</small></a><a class="artframe" data-photo href="images/piano_forest_160104.webp"><img src="images/piano_forest_160104.webp" alt="钢琴森林" loading="lazy" decoding="async" class=""><b>钢琴森林</b><small>沉默的物体</small></a><a class="artframe" data-photo href="images/vending_machine_beach_160029.webp"><img src="images/vending_machine_beach_160029.webp" alt="沙滩贩卖机" loading="lazy" decoding="async" class=""><b>沙滩贩卖机</b><small>沉默的物体</small></a></div>
+<div class="turnpage"><a class="jump" href="/lit-visual/">全部视觉实验 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a><a class="jump" href="/projects/">项目索引 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a></div>
+</main>
+<footer class="foot wrap">
+<div><a class="brand" href="/" aria-label="小明工作台首页"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 34" fill="#191915"><path d="M1 0h11v4H5v7H1zm38 0H28v4h7v7h4zM1 34h11v-4H5v-7H1zM39 34H28v-4h7v-7h4z"/><circle cx="20" cy="17" r="10.7" fill="#ef4526"/></svg><span>小明工作台</span></a><nav aria-label="站外主页"><a class="social" href="https://space.bilibili.com/14987">哔哩哔哩 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="social" href="https://www.xiaohongshu.com/user/profile/5ca42c54000000001603c81a">小红书 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="social" href="https://www.xiaoyuzhoufm.com/podcast/6106db87d8dd6e8d8f872427">小宇宙 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="social" href="https://github.com/smwswk">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+</nav><a class="backtop" href="#top">回顶部 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22V3M4 11l8-8 8 8"/></svg></a></div>
+<div class="legal"><span>© 2026 搞艺术的小明</span><span>常熟，中国 &nbsp; / &nbsp; 更新于 2026.12.15</span></div>
+</footer>
+<dialog id="lookup" aria-label="搜索小明工作台">
+<div class="qline"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="7.2"/><path d="m15.5 15.5 6 6"/></svg><input id="query" type="search" placeholder="搜索项目、单集、视频、工具…" aria-label="搜索关键词" autocomplete="off"><button data-close aria-label="关闭搜索"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5l14 14m0-14L5 19"/></svg></button></div>
+<div id="found" aria-live="polite"></div>
+<div id="hits"></div></dialog>
+<dialog id="loupe" aria-label="大图查看器"><button data-close aria-label="关闭大图"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+<figure><img alt=""><figcaption></figcaption></figure><button data-turn="-1" aria-label="上一张"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 12H3m8-8-8 8 8 8"/></svg></button><button data-turn="1" aria-label="下一张"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></button></dialog>
 </body>
 </html>

@@ -12,11 +12,11 @@ SRC_ZIP = PROJECT / "downloads" / "gaode-satellite-kanjing-source.zip"
 
 
 class GaodeSatelliteKanjingOpenSourceTest(unittest.TestCase):
-    def test_homepage_and_page_links(self):
+    def test_archived_project_is_not_promoted_on_homepage(self):
         homepage = (ROOT / "index.html").read_text(encoding="utf-8")
         page = (PROJECT / "index.html").read_text(encoding="utf-8")
-        self.assertIn("/gaode-satellite-kanjing/", homepage)
-        self.assertIn("卫星堪景 Skill", homepage)
+        self.assertNotIn("/gaode-satellite-kanjing/", homepage)
+        self.assertNotIn("卫星堪景 Skill", homepage)
         self.assertIn("gaode-satellite-kanjing-source.zip", page)
         self.assertIn("--confirm-api-fetch", page)
         self.assertIn("https://github.com/smwswk/smwswk.github.io/tree/master/gaode-satellite-kanjing/source", page)

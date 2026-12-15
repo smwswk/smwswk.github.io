@@ -1,507 +1,130 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>搞艺术的小明</title>
-  <meta name="description" content="AI 时代当代创作者。B站2.8万粉，接触印相 Contact Sheets 联合主播。摄影、播客、AI 工作流。">
-  <meta name="keywords" content="搞艺术的小明,AI创作,摄影,播客,接触印相,B站,小红书">
-  <meta property="og:title" content="搞艺术的小明">
-  <meta property="og:description" content="AI 时代当代创作者 — 在技术与感知的交界处，建立新的创作语言。">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://ai-xiaomin.onrender.com/about/">
-  <meta name="twitter:card" content="summary">
-  <link rel="canonical" href="https://ai-xiaomin.onrender.com/about/">
-  <style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>关于小明 · 小明工作台</title>
+<meta name="description" content="我在常熟拍照、教摄影，和朋友一起做播客《接触印相》。">
+<meta name="theme-color" content="#f8f8f5">
+<link rel="icon" href="/studio/mark.svg" type="image/svg+xml">
+<link rel="canonical" href="https://ai-xiaomin.onrender.com/about/">
+<meta property="og:url" content="https://ai-xiaomin.onrender.com/about/">
+<meta property="og:title" content="关于小明 · 小明工作台">
+<meta property="og:type" content="website">
+<meta property="og:description" content="我在常熟拍照、教摄影，和朋友一起做播客《接触印相》。">
+<meta property="og:image" content="https://ai-xiaomin.onrender.com/studio/tree-1560.webp">
 
-  :root {
-    --bg: #0a0a0a;
-    --card: #111111;
-    --text: #e8e4df;
-    --text-secondary: #999;
-    --text-muted: #777;
-    --accent: #c9a96e;
-    --accent-subtle: rgba(201, 169, 110, 0.08);
-    --border: #222;
-    --border-light: #1a1a1a;
-    --shadow: 0 1px 3px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.3);
-    --radius: 10px;
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  body {
-    font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.7;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  .page {
-    max-width: 780px;
-    margin: 40px auto;
-    padding: 0 20px;
-  }
-
-  /* ---------- Masthead ---------- */
-  .masthead {
-    text-align: center;
-    padding: 48px 36px 40px;
-    background: var(--card);
-    color: var(--text);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    margin-bottom: 24px;
-    border: 1px solid var(--border-light);
-  }
-
-  .masthead .subtitle {
-    font-size: 14px;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    color: var(--accent);
-    text-transform: uppercase;
-    margin-bottom: 8px;
-  }
-
-  .masthead .name {
-    font-family: 'Noto Serif SC', serif;
-    font-size: 34px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    color: var(--text);
-    margin-bottom: 6px;
-  }
-
-  .masthead .handle {
-    font-size: 17px;
-    font-weight: 400;
-    color: var(--text-secondary);
-    letter-spacing: 0.04em;
-    margin-bottom: 18px;
-  }
-
-  .masthead .tagline {
-    display: inline-block;
-    font-size: 16px;
-    color: var(--accent);
-    background: var(--accent-subtle);
-    padding: 8px 24px;
-    border-radius: 20px;
-    letter-spacing: 0.04em;
-    margin-bottom: 26px;
-    border: 1px solid rgba(201, 169, 110, 0.15);
-  }
-
-  .masthead .stats-row {
-    display: flex;
-    justify-content: center;
-    gap: 40px;
-    flex-wrap: wrap;
-  }
-
-  .masthead .stat { text-align: center; }
-  .masthead .stat .num {
-    font-family: 'Noto Serif SC', serif;
-    font-size: 30px;
-    font-weight: 700;
-    color: var(--text);
-    line-height: 1.2;
-  }
-  .masthead .stat .num .unit {
-    font-size: 16px;
-    font-weight: 500;
-    color: var(--accent);
-  }
-  .masthead .stat .lbl {
-    font-size: 13px;
-    color: var(--text-muted);
-    margin-top: 2px;
-  }
-
-  /* ---------- Section ---------- */
-  .section {
-    background: var(--card);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    padding: 32px 36px;
-    margin-bottom: 16px;
-    border: 1px solid var(--border-light);
-  }
-
-  .section-label {
-    font-family: 'Noto Serif SC', serif;
-    font-size: 20px;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    color: var(--text);
-    margin-bottom: 20px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .section-label::before {
-    content: '';
-    display: inline-block;
-    width: 4px;
-    height: 20px;
-    background: var(--accent);
-    border-radius: 2px;
-  }
-
-  /* ---------- Identity Grid ---------- */
-  .identity-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-  }
-
-  .identity-card {
-    padding: 18px 16px;
-    background: #161616;
-    border: 1px solid var(--border-light);
-    border-radius: var(--radius);
-    text-align: center;
-  }
-
-  .identity-card .icon {
-    font-size: 26px;
-    margin-bottom: 6px;
-  }
-
-  .identity-card .role {
-    font-size: 16px;
-    font-weight: 600;
-    color: var(--text);
-    margin-bottom: 4px;
-  }
-
-  .identity-card .detail {
-    font-size: 14px;
-    color: var(--text-muted);
-    line-height: 1.7;
-  }
-
-  /* ---------- Timeline ---------- */
-  .timeline-list {
-    list-style: none;
-  }
-
-  .timeline-item {
-    display: flex;
-    gap: 14px;
-    margin-bottom: 14px;
-    align-items: flex-start;
-  }
-
-  .timeline-item:last-child { margin-bottom: 0; }
-
-  .timeline-dot {
-    flex-shrink: 0;
-    width: 8px;
-    height: 8px;
-    background: var(--accent);
-    border-radius: 50%;
-    margin-top: 9px;
-  }
-
-  .timeline-content .milestone {
-    font-size: 16px;
-    font-weight: 600;
-    color: var(--text);
-    margin-bottom: 2px;
-  }
-
-  .timeline-content .context {
-    font-size: 15px;
-    color: var(--text-secondary);
-    line-height: 1.7;
-  }
-
-  .timeline-content .context em {
-    font-style: normal;
-    color: var(--accent);
-  }
-
-  /* ---------- Exhibition List ---------- */
-  .exhibition-list {
-    list-style: none;
-    font-size: 15px;
-    color: var(--text-secondary);
-    line-height: 2.1;
-    columns: 2;
-    column-gap: 24px;
-  }
-
-  .exhibition-list li::before {
-    content: '— ';
-    color: var(--accent);
-  }
-
-  /* ---------- Links ---------- */
-  .links-row {
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-
-  .link-card {
-    flex: 1;
-    min-width: 130px;
-    padding: 16px 18px;
-    background: #161616;
-    border: 1px solid var(--border-light);
-    border-radius: var(--radius);
-    text-align: center;
-    text-decoration: none;
-    color: var(--text);
-    font-size: 16px;
-    transition: all 0.15s;
-  }
-
-  .link-card:hover {
-    border-color: var(--accent);
-  }
-
-  .link-card .platform {
-    font-weight: 600;
-    font-size: 16px;
-  }
-
-  .link-card .id {
-    font-size: 14px;
-    color: var(--text-muted);
-    margin-top: 2px;
-    word-break: break-all;
-  }
-
-  /* ---------- Footer ---------- */
-  .footer {
-    text-align: center;
-    padding: 20px;
-    font-size: 14px;
-    color: var(--text-muted);
-    letter-spacing: 0.04em;
-  }
-
-  /* ---------- Mobile ---------- */
-  @media (max-width: 600px) {
-    .page { padding: 0 12px; margin: 20px auto; }
-    .masthead { padding: 32px 20px 28px; }
-    .masthead .name { font-size: 26px; }
-    .masthead .handle { font-size: 15px; }
-    .masthead .stats-row { gap: 20px; }
-    .masthead .stat .num { font-size: 24px; }
-    .section { padding: 24px 18px; }
-    .section-label { font-size: 18px; }
-    .identity-grid { grid-template-columns: repeat(2, 1fr); }
-    .identity-card .icon { font-size: 22px; }
-    .identity-card .role { font-size: 14px; }
-    .identity-card .detail { font-size: 12px; }
-    .exhibition-list { columns: 1; }
-    .links-row { flex-direction: column; }
-  }
-
-  /* ---------- Print ---------- */
-  @media print {
-    body { background: white; color: #2c2c2c; }
-    .page { max-width: 100%; margin: 0; padding: 0; }
-    .masthead {
-      box-shadow: none;
-      border-radius: 0;
-      background: white;
-      border: 1px solid #e0e0e0;
-    }
-    .section {
-      box-shadow: none;
-      border-radius: 0;
-      break-inside: avoid;
-      margin-bottom: 12px;
-      border: 1px solid #e0e0e0;
-      background: white;
-    }
-    .masthead .tagline {
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
-    }
-    .masthead .name, .masthead .stat .num,
-    .section-label, .identity-card .role,
-    .timeline-content .milestone, .link-card { color: #2c2c2c; }
-    .masthead .subtitle { color: #c7512e; }
-    .masthead .stat .num .unit,
-    .timeline-content .context em,
-    .exhibition-list li::before { color: #c7512e; }
-    .masthead .handle,
-    .identity-card .detail,
-    .link-card .id,
-    .footer { color: #999; }
-    .identity-card, .link-card { background: #fafaf9; border-color: #f2eeea; }
-    @page { margin: 12mm; size: A4; }
-  }
-</style>
+<link rel="stylesheet" href="/studio/studio.css?v=20261215">
+<script src="/studio/index-data.js?v=20261215" defer></script>
+<script src="/studio/studio.js?v=20261215" defer></script>
 </head>
-<body>
-
-<div class="page">
-
-  <!-- ========== MASTHEAD ========== -->
-  <header class="masthead">
-    <div class="subtitle">Contemporary Creator · Podcaster · AI Practitioner</div>
-    <h1 class="name">小明</h1>
-    <p class="handle">搞艺术的小明 · xiaoming</p>
-    <p class="tagline">在技术与感知的交界处，建立新的创作语言</p>
-
-    <div class="stats-row">
-      <div class="stat">
-        <div class="num">B站 <span class="unit">2.8w</span></div>
-        <div class="lbl">搞艺术的小明</div>
-      </div>
-      <div class="stat">
-        <div class="num">小红书 <span class="unit">8.7k</span></div>
-        <div class="lbl">搞艺术的小明</div>
-      </div>
-      <div class="stat">
-        <div class="num">播客 <span class="unit">2.5w</span></div>
-        <div class="lbl">接触印相 Contact Sheets</div>
-      </div>
-    </div>
-  </header>
-
-  <!-- ========== IDENTITY ========== -->
-  <section class="section">
-    <div class="section-label">身份</div>
-    <div class="identity-grid">
-      <div class="identity-card">
-        <div class="icon">📷</div>
-        <div class="role">哈苏创作者</div>
-        <div class="detail">OPPO 影像合作<br>中国国家地理供稿人<br>图虫/Shutterstock签约</div>
-      </div>
-      <div class="identity-card">
-        <div class="icon">🎙️</div>
-        <div class="role">播客主播</div>
-        <div class="detail">接触印相 Contact Sheets<br>联合主播 & 策划<br>2.5万订阅 · 访谈/杂谈</div>
-      </div>
-      <div class="identity-card">
-        <div class="icon">🎬</div>
-        <div class="role">自媒体人</div>
-        <div class="detail">B站 2.8万 · 小红书 8.7k<br>哈苏/器材/摄影文化<br>充电栏目 · 捡垃圾系列</div>
-      </div>
-      <div class="identity-card">
-        <div class="icon">🤖</div>
-        <div class="role">AI 创作者</div>
-        <div class="detail">Claude Code 重度用户<br>AI 工作流自动化搭建<br>视觉模型集成 · 提示工程</div>
-      </div>
-      <div class="identity-card">
-        <div class="icon">🏛️</div>
-        <div class="role">策展 & 教学</div>
-        <div class="detail">地方叙事摄影策展顾问<br>常熟/上海陆家嘴<br>在地摄影工作坊</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== 2025 HIGHLIGHTS ========== -->
-  <section class="section">
-    <div class="section-label">2025 关键节点</div>
-    <div class="timeline-list">
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="timeline-content">
-          <div class="milestone">采访马格南摄影师 Alec Soth</div>
-          <div class="context">以播客主播身份，联合 Photo Reason 共同采访。话题从创作怀疑、停顿聊到"为什么'玩'比技巧更重要"。</div>
-        </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="timeline-content">
-          <div class="milestone">首届中文摄影播客节</div>
-          <div class="context">以主办播客身份发起话题"拍得越多越像，审美趋同怎么破？"，联合小米影像、单向空间、Photo Reason 共同举办。</div>
-        </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="timeline-content">
-          <div class="milestone">策展：上海《此地此刻》地方叙事摄影展</div>
-          <div class="context">担任小美艺术空间 × 摊美术馆联合策展顾问；主持陆家嘴街道地方叙事摄影调查工作坊。</div>
-        </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="timeline-content">
-          <div class="milestone">常熟线下摄影工作坊</div>
-          <div class="context">以主办方角色搭建从扫街到展览的极限 48 小时工作坊，带领听友完成创作闭环。</div>
-        </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="timeline-content">
-          <div class="milestone">自媒体增长与爆款</div>
-          <div class="context">B站/小红书/播客合计增长近万粉丝。爆款内容：<em>哈苏后背</em>、<em>徕卡M1</em>、<em>CCD专题</em>、<em>苹果体验</em>。听友群扩展至 5 个。</div>
-        </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="timeline-content">
-          <div class="milestone">品牌合作</div>
-          <div class="context">合作品牌：<em>OPPO</em>、<em>理想国出版社</em>、<em>后浪出版社</em>、<em>明基</em> 等。</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== EXHIBITIONS ========== -->
-  <section class="section">
-    <div class="section-label">展览与发表</div>
-    <ul class="exhibition-list">
-      <li>2018 《表面》— 平遥国际摄影节</li>
-      <li>2022 《生活趣味》《色彩几何》— 第十届常熟摄影艺术展 <strong>铜奖</strong></li>
-      <li>2023 《生活小事》—《白相》常熟七人摄影联展</li>
-      <li>2024 《豫园雨景》— 小米上海《探寻城市文脉》摄影展</li>
-      <li>2024 《时间的墙》— 大屋顶Space × 银盐空间《迷墙》主题展</li>
-      <li>2024 《背影》— 富士 X Space《肖像力》征集展</li>
-      <li>2024 《马孔多》— 富士 X Space《历历万乡》主题展</li>
-      <li>2025 策展顾问 — 上海小美艺术空间 × 摊美术馆《此地此刻》</li>
-    </ul>
-  </section>
-
-  <!-- ========== LINKS ========== -->
-  <section class="section">
-    <div class="section-label">找到我</div>
-    <div class="links-row">
-      <a href="https://space.bilibili.com/14987" class="link-card" target="_blank">
-        <div class="platform">B站</div>
-        <div class="id">@搞艺术的小明 · 2.8w粉</div>
-      </a>
-      <a href="https://www.xiaohongshu.com/user/profile/5ca42c54000000001603c81a" class="link-card" target="_blank">
-        <div class="platform">小红书</div>
-        <div class="id">@搞艺术的小明 · 8.7k粉</div>
-      </a>
-      <a href="https://www.xiaoyuzhoufm.com/podcast/6106db87d8dd6e8d8f872427" class="link-card" target="_blank">
-        <div class="platform">小宇宙</div>
-        <div class="id">接触印相 Contact Sheets · 2.5w订阅</div>
-      </a>
-      <a href="https://github.com/smwswk" class="link-card" target="_blank">
-        <div class="platform">GitHub</div>
-        <div class="id">@smwswk</div>
-      </a>
-    </div>
-  </section>
-
-  <!-- ========== FOOTER ========== -->
-  <div class="footer">
-    独立 AI 探索者<br>
-    摄影 / 播客 / 策展 / 开源工具
-  </div>
-
-</div>
-
+<body class="editorial">
+<a class="skip" href="#content">跳到正文</a>
+<header class="topbar wrap" id="top">
+<a class="brand" href="/" aria-label="小明工作台首页"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 34" fill="#191915"><path d="M1 0h11v4H5v7H1zm38 0H28v4h7v7h4zM1 34h11v-4H5v-7H1zM39 34H28v-4h7v-7h4z"/><circle cx="20" cy="17" r="10.7" fill="#ef4526"/></svg><span>小明工作台</span></a>
+<nav id="nav" aria-label="主导航"><a href="/" >首页</a><a href="/projects/" >项目索引</a><a href="/creator/" >摄影</a><a href="/podcast/" >播客</a><a href="/field/" >教学与在地</a><a href="/tools/" >工具</a><a href="/about/" aria-current="page">关于</a>
+</nav>
+<div class="util"><span class="city"><span class="dial" aria-hidden="true"></span>常熟 <time id="time"></time></span>
+<button type="button" class="find" aria-label="搜索全站" title="搜索 ⌘ K" data-search><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="7.2"/><path d="m15.5 15.5 6 6"/></svg></button>
+<button type="button" class="burger" aria-label="菜单" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 8h22M1 16h22"/></svg><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5l14 14m0-14L5 19"/></svg></button></div></header>
+<main id="content" class="wrap"><header class="intro">
+<div><span class="over">About</span>
+<h1>搞艺术的小明</h1></div>
+<div>
+<p>我在常熟拍照、教摄影，和朋友一起做播客《接触印相》。</p></div></header>
+<div class="profile">
+<figure><img src="/studio/tree-1560.webp" alt="绿色墙面上重叠的树影" fetchpriority="high" srcset="/studio/tree-760.webp 760w, /studio/tree-1560.webp 1560w" sizes="(max-width:740px) 94vw, 56vw" decoding="async" class=""><figcaption>《2077》选页</figcaption></figure>
+<div>
+ <h2>从摄影说起</h2>
+<p>讲解一座城的时候，要知道什么时候该停下来，让大家自己看。后来上摄影课，我也会把两张照片并排放着，先等一等。</p>
+<p>现在我和吴晓隆、于花盆一起做摄影播客《接触印相》。我参与主持、选题策划和节目制作，也负责把一些线上话题带回街头和展场。</p>
+<p>一个人做视频时，我用 AI 整理资料，自己对照原文、排镜头，写代码把相机和手表里的细节画出来。</p>
+ <a class="textlink" href="/projects/">项目索引 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a></div></div>
+ <div class="dateline">
+<div class="stats">
+<div><b>28,502</b><span>B 站关注</span></div>
+<div><b>9,091</b><span>小红书关注</span></div>
+<div><b>27,678</b><span>小宇宙节目订阅</span></div></div><small>按平台分别统计 · 2026.12.15</small></div>
+<section class="chapter" id="experience">
+<div><span class="over">Experience</span>
+<h2>工作与创作</h2></div>
+<div class="prose"><dl class="cv">
+<div>
+<dt>2026.12</dt>
+<dd>为高校教师开展 AI 实操培训。四天驻点，完成一场专题培训和 17 人个别指导。<a class="jump" href="/field/#residency">看课堂练习 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a></dd></div>
+<div>
+<dt>2026.12</dt>
+<dd>推出日常设计系列《再看一眼》，用两块卡西欧讨论读时间的习惯。《旧时代的物理奢侈》从利图数码后背讲到中画幅传感器。<a class="jump" href="/video/">看视频 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a></dd></div>
+<div>
+<dt>2026.11</dt>
+<dd>整理人像、活动拍摄、摄影与人生选择、AI 协作四门课，完成《图编不是挑照片》讲义和学员练习册。<a class="jump" href="/field/">看课程 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a></dd></div>
+<div>
+<dt>2026.05</dt>
+<dd>在宁波假杂志开春集看展，和于花盆录制展览观察。<a class="jump" href="https://www.xiaoyuzhoufm.com/episode/6a0be365e1eb34a939abf6fe">听现场回顾 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a></dd></div>
+<div>
+<dt>2026.02</dt>
+<dd>《接触印相》与 Photo Reason 联合发布 Alec Soth 访谈，我参与主持和制作。<a class="jump" href="https://www.xiaoyuzhoufm.com/episode/697f62f12fc7f49d09443c25">听访谈 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a></dd></div>
+<div>
+<dt>2025.12</dt>
+<dd>随《接触印相》参与首届中文摄影播客节，讨论“拍得越多越像，审美趋同怎么破？”</dd></div>
+<div>
+<dt>2025.11</dt>
+<dd>主办方成员，参与策划、组织和执行《接触印相》常熟摄影创作营，和听友在 48 小时内完成扫街、图编、布展。<a class="jump" href="https://www.xiaoyuzhoufm.com/episode/692025d36018cc2c98ed89be">回看常熟站 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a></dd></div>
+<div>
+<dt>2025</dt>
+<dd>上海陆家嘴地方叙事摄影调查工作坊主持，《此地此刻》展览策展顾问。</dd></div>
+<div>
+<dt>2024 — 至今</dt>
+<dd>《接触印相》联合主播、策划。参与嘉宾访谈、月度摄影新闻、器材话题、社群与在地活动。</dd></div>
+<div>
+<dt>2020 — 至今</dt>
+<dd>在常熟的餐厅、学校、上海陆家嘴和 B 站充电频道开展摄影教学。</dd></div>
+<div>
+<dt>2011 起</dt>
+<dd>持续拍摄日常生活与身边的城市。后来以“搞艺术的小明”发布老器材、摄影书和影像文化内容。</dd></div></dl></div>
+</section>
+<section class="chapter" id="exhibitions">
+<div><span class="over">Exhibitions</span>
+<h2>展览与发表</h2></div>
+<div class="prose"><dl class="cv">
+<div>
+<dt>2025</dt>
+<dd>上海小美艺术空间 × 摊美术馆，《此地此刻》地方叙事摄影展，策展顾问。</dd></div>
+<div>
+<dt>2024</dt>
+<dd>《马孔多》入选富士 X Space《历历万乡》主题展。<a class="jump" href="/creator/macondo/">看展览原版 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a></dd></div>
+<div>
+<dt>2024</dt>
+<dd>《背影》入选富士 X Space《肖像力》征集展。《时间的墙》参展大屋顶 Space × 银盐空间《迷墙》主题展。《豫园雨景》参展小米上海《探寻城市文脉》摄影展。</dd></div>
+<div>
+<dt>2023</dt>
+<dd>《生活小事》，《白相》常熟七人摄影联展。</dd></div>
+<div>
+<dt>2022</dt>
+<dd>《生活趣味》《色彩几何》，第十届常熟摄影艺术展铜奖。</dd></div>
+<div>
+<dt>2018</dt>
+<dd>《表面》，第十八届平遥国际摄影大展。<a class="jump" href="/creator/surface/">看作品 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a></dd></div></dl></div>
+</section>
+<section class="chapter" id="platforms">
+<div><span class="over">Publications & collaborations</span>
+<h2>供稿与合作</h2></div>
+<div class="prose">
+<p>哈苏创作者，中国国家地理供稿人，图虫、Shutterstock 签约摄影师。曾与 OPPO、理想国、后浪、明基等合作。</p>
+<p>B 站的「捡垃圾」和「捡器材」聊旧机器和新用法，「当代摄影 Pro」读摄影师与摄影书。最近也把短篇放到小红书和抖音。</p>
+<div class="morelinks"><a class="jump" href="https://space.bilibili.com/14987">B 站 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="jump" href="https://www.xiaohongshu.com/user/profile/5ca42c54000000001603c81a">小红书 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="jump" href="https://www.douyin.com/video/7719338274027818290">抖音短片 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="jump" href="https://github.com/smwswk">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div></div>
+</section>
+</main>
+<footer class="foot wrap">
+<div><a class="brand" href="/" aria-label="小明工作台首页"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 34" fill="#191915"><path d="M1 0h11v4H5v7H1zm38 0H28v4h7v7h4zM1 34h11v-4H5v-7H1zM39 34H28v-4h7v-7h4z"/><circle cx="20" cy="17" r="10.7" fill="#ef4526"/></svg><span>小明工作台</span></a><nav aria-label="站外主页"><a class="social" href="https://space.bilibili.com/14987">哔哩哔哩 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="social" href="https://www.xiaohongshu.com/user/profile/5ca42c54000000001603c81a">小红书 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="social" href="https://www.xiaoyuzhoufm.com/podcast/6106db87d8dd6e8d8f872427">小宇宙 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="social" href="https://github.com/smwswk">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+</nav><a class="backtop" href="#top">回顶部 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22V3M4 11l8-8 8 8"/></svg></a></div>
+<div class="legal"><span>© 2026 搞艺术的小明</span><span>常熟，中国 &nbsp; / &nbsp; 更新于 2026.12.15</span></div>
+</footer>
+<dialog id="lookup" aria-label="搜索小明工作台">
+<div class="qline"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="7.2"/><path d="m15.5 15.5 6 6"/></svg><input id="query" type="search" placeholder="搜索项目、单集、视频、工具…" aria-label="搜索关键词" autocomplete="off"><button data-close aria-label="关闭搜索"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5l14 14m0-14L5 19"/></svg></button></div>
+<div id="found" aria-live="polite"></div>
+<div id="hits"></div></dialog>
+<dialog id="loupe" aria-label="大图查看器"><button data-close aria-label="关闭大图"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+<figure><img alt=""><figcaption></figcaption></figure><button data-turn="-1" aria-label="上一张"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 12H3m8-8-8 8 8 8"/></svg></button><button data-turn="1" aria-label="下一张"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></button></dialog>
 </body>
 </html>

@@ -1,340 +1,106 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="一个开源的本地电影推荐器，基于问卷、片库和可选豆瓣已看记录做规则推荐。">
-  <title>电影推荐器 · 小明工作台</title>
-  <link rel="stylesheet" href="/css/poole.css">
-  <link rel="stylesheet" href="/css/syntax.css">
-  <link rel="stylesheet" href="/css/hyde.css">
-  <style>
-    :root {
-      --paper: #f4f6f4;
-      --ink: #17201c;
-      --muted: #5c675f;
-      --panel: #ffffff;
-      --line: rgba(23, 32, 28, 0.14);
-      --green: #0a6d54;
-      --red: #a43d46;
-      --gold: #9b6b1d;
-      --dark: #0d1317;
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>本地电影推荐器 · 小明工作台</title>
+<meta name="description" content="从今晚有多少时间、想和谁看开始，在本地片库里挑电影。">
+<meta name="theme-color" content="#f8f8f5">
+<link rel="icon" href="/studio/mark.svg" type="image/svg+xml">
+<link rel="canonical" href="https://ai-xiaomin.onrender.com/movie-recommender/">
+<meta property="og:url" content="https://ai-xiaomin.onrender.com/movie-recommender/">
+<meta property="og:title" content="本地电影推荐器 · 小明工作台">
+<meta property="og:type" content="website">
+<meta property="og:description" content="从今晚有多少时间、想和谁看开始，在本地片库里挑电影。">
+<meta property="og:image" content="https://ai-xiaomin.onrender.com/studio/sea-1560.webp">
 
-    body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-    }
-
-    .movie-page {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 1.25rem 4rem;
-    }
-
-    .movie-hero {
-      min-height: 68vh;
-      margin: 0 -1.25rem;
-      padding: 3rem 1.25rem 2rem;
-      display: grid;
-      align-items: end;
-      color: #fff;
-      background:
-        linear-gradient(90deg, rgba(9, 13, 16, 0.96), rgba(9, 13, 16, 0.82) 48%, rgba(9, 13, 16, 0.22) 86%),
-        url("/movie-recommender/assets/movie-recommender-ui.png") center right / cover no-repeat;
-      overflow: hidden;
-    }
-
-    .hero-inner {
-      width: 100%;
-      max-width: 920px;
-      margin: 0 auto;
-    }
-
-    .eyebrow {
-      margin: 0 0 0.75rem;
-      color: #91e1c4;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      max-width: 730px;
-      margin: 0;
-      color: #fff;
-      font-size: 4.5rem;
-      line-height: 0.98;
-      letter-spacing: 0;
-      text-shadow: 0 5px 24px rgba(0, 0, 0, 0.48);
-    }
-
-    .lead {
-      max-width: 720px;
-      margin: 1rem 0 0;
-      color: rgba(255, 255, 255, 0.84);
-      font-size: 1.04rem;
-      line-height: 1.72;
-    }
-
-    .actions,
-    .download-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.65rem;
-      margin-top: 1.25rem;
-    }
-
-    .button,
-    .source-link {
-      min-height: 44px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 8px;
-      padding: 0 0.95rem;
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    .actions .button {
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      background: rgba(255, 255, 255, 0.94);
-      color: var(--ink);
-    }
-
-    .actions .button.secondary {
-      color: #fff;
-      background: rgba(255, 255, 255, 0.08);
-    }
-
-    .split {
-      display: grid;
-      grid-template-columns: minmax(0, 1.04fr) minmax(320px, 0.96fr);
-      gap: 1rem;
-      margin-top: 1.2rem;
-    }
-
-    .panel,
-    .open-source {
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: var(--panel);
-      padding: 1.1rem;
-      box-shadow: 0 16px 34px rgba(23, 32, 28, 0.06);
-    }
-
-    h2 {
-      margin: 0;
-      color: var(--ink);
-      font-size: 1.45rem;
-      letter-spacing: 0;
-    }
-
-    .panel p,
-    .open-source p,
-    .note {
-      margin: 0.85rem 0 0;
-      color: var(--muted);
-      line-height: 1.65;
-    }
-
-    .steps {
-      margin: 1rem 0 0;
-      padding: 0;
-      list-style: none;
-      display: grid;
-      gap: 0.65rem;
-    }
-
-    .steps li {
-      display: grid;
-      grid-template-columns: 2.35rem minmax(0, 1fr);
-      gap: 0.65rem;
-      align-items: start;
-      color: var(--muted);
-      line-height: 1.55;
-    }
-
-    .steps b {
-      display: inline-flex;
-      width: 2.35rem;
-      height: 2.35rem;
-      align-items: center;
-      justify-content: center;
-      border-radius: 8px;
-      background: #e2f1eb;
-      color: var(--green);
-    }
-
-    .tag-row,
-    .source-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-top: 0.85rem;
-    }
-
-    .tag {
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      padding: 0.25rem 0.55rem;
-      color: var(--muted);
-      background: #fff;
-      font-size: 0.84rem;
-    }
-
-    .source-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.75rem;
-      margin-top: 1rem;
-    }
-
-    .source-item {
-      border-left: 4px solid var(--green);
-      border-radius: 0 8px 8px 0;
-      background: #f8fbf9;
-      padding: 0.75rem;
-      color: var(--muted);
-      line-height: 1.55;
-    }
-
-    .source-item strong {
-      display: block;
-      margin-bottom: 0.25rem;
-      color: var(--ink);
-    }
-
-    .privacy {
-      border-left-color: var(--red);
-      background: #fff7f7;
-    }
-
-    .download-row a,
-    .source-link {
-      border: 1px solid var(--line);
-      background: #fff;
-      color: var(--ink);
-    }
-
-    .download-row a.primary {
-      border-color: var(--green);
-      background: var(--green);
-      color: #fff;
-    }
-
-    @media (max-width: 820px) {
-      .split,
-      .source-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .movie-hero {
-        min-height: 62vh;
-        background:
-          linear-gradient(180deg, rgba(9, 13, 16, 0.96), rgba(9, 13, 16, 0.82)),
-          url("/movie-recommender/assets/movie-recommender-ui.png") center / cover no-repeat;
-      }
-
-      h1 {
-        font-size: 3.1rem;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .movie-page {
-        padding: 0 1rem 3rem;
-      }
-
-      .movie-hero {
-        margin: 0 -1rem;
-        padding: 2.2rem 1rem 1.75rem;
-      }
-
-      h1 {
-        font-size: 2.55rem;
-      }
-
-      .actions,
-      .download-row {
-        flex-direction: column;
-        align-items: stretch;
-      }
-
-      .button,
-      .source-link,
-      .download-row a {
-        width: 100%;
-      }
-    }
-  </style>
+<link rel="stylesheet" href="/studio/studio.css?v=20261215">
+<script src="/studio/index-data.js?v=20261215" defer></script>
+<script src="/studio/studio.js?v=20261215" defer></script>
 </head>
-<body>
-<main class="movie-page">
-  <section class="movie-hero">
-    <div class="hero-inner">
-      <p class="eyebrow">Open Source Tool</p>
-      <h1>电影推荐器</h1>
-      <p class="lead">
+<body class="editorial">
+<a class="skip" href="#content">跳到正文</a>
+<header class="topbar wrap" id="top">
+<a class="brand" href="/" aria-label="小明工作台首页"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 34" fill="#191915"><path d="M1 0h11v4H5v7H1zm38 0H28v4h7v7h4zM1 34h11v-4H5v-7H1zM39 34H28v-4h7v-7h4z"/><circle cx="20" cy="17" r="10.7" fill="#ef4526"/></svg><span>小明工作台</span></a>
+<nav id="nav" aria-label="主导航"><a href="/" >首页</a><a href="/projects/" >项目索引</a><a href="/creator/" >摄影</a><a href="/podcast/" >播客</a><a href="/field/" >教学与在地</a><a href="/tools/" aria-current="page">工具</a><a href="/about/" >关于</a>
+</nav>
+<div class="util"><span class="city"><span class="dial" aria-hidden="true"></span>常熟 <time id="time"></time></span>
+<button type="button" class="find" aria-label="搜索全站" title="搜索 ⌘ K" data-search><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="7.2"/><path d="m15.5 15.5 6 6"/></svg></button>
+<button type="button" class="burger" aria-label="菜单" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 8h22M1 16h22"/></svg><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5l14 14m0-14L5 19"/></svg></button></div></header>
+<main id="content" class="wrap">
+<div class="utility">
+<div class="movie-page">
+<section class="movie-hero">
+<div class="hero-inner">
+<p class="over">Open Source Tool</p>
+<h1>电影推荐器</h1>
+<p class="lead">
         一个本地运行的 Python 小工具：先问观看场景、心情、类型、时长和评分偏好，再从 257 部片库里给出可解释推荐；豆瓣已看记录是可选项。
       </p>
-      <div class="actions">
-        <a class="button" href="/movie-recommender/downloads/movie-recommender-source.zip" download>下载源码包</a>
-        <a class="button secondary" href="https://github.com/smwswk/smwswk.github.io/tree/master/movie-recommender/source" target="_blank" rel="noopener">GitHub 源码</a>
-        <a class="button secondary" href="/">返回首页</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="split">
-    <article class="panel">
-      <h2>适合什么场景</h2>
-      <p>不是流媒体平台那种“继续刷”的推荐，而是当你今晚真的要选一部电影时，快速把当前状态转成筛选条件。</p>
-      <ul class="steps">
-        <li><b>1</b><span>回答观影时间、设备、注意力、同看对象和心情。</span></li>
-        <li><b>2</b><span>选择类型、时长、年代和最低豆瓣评分。</span></li>
-        <li><b>3</b><span>可选接入豆瓣已看记录，自动排除已经看过的片。</span></li>
-      </ul>
-    </article>
-
-    <article class="panel">
-      <h2>公开版包含</h2>
-      <div class="tag-row">
-        <span class="tag">Python 3</span>
-        <span class="tag">rich 终端 UI</span>
-        <span class="tag">本地 JSON 片库</span>
-        <span class="tag">规则评分</span>
-        <span class="tag">macOS / Windows 启动脚本</span>
-      </div>
-      <p class="note">源码包排除了 `.venv`、`run.log`、`__pycache__` 和本地豆瓣缓存，只保留可审计代码、片库和启动脚本。</p>
-    </article>
-  </section>
-
-  <section class="open-source">
-    <h2>开源与隐私</h2>
-    <p>豆瓣 Cookie 只用于你本机向豆瓣页面发起请求，不发送给作者服务器。不想碰 Cookie 时，直接在问卷里跳过豆瓣抓取。</p>
-    <div class="source-grid">
-      <div class="source-item">
-        <strong>源码</strong>
+<div class="actions">
+<a class="button" download="" href="/movie-recommender/downloads/movie-recommender-source.zip">下载源码包</a>
+<a class="button secondary" href="https://github.com/smwswk/smwswk.github.io/tree/master/movie-recommender/source" rel="noopener" target="_blank">GitHub 源码</a>
+<a class="button secondary" href="/tools/">返回工具目录</a>
+</div>
+</div>
+</section>
+<section class="split">
+<article class="panel">
+<h2>适合什么场景</h2>
+<p>不是流媒体平台那种“继续刷”的推荐，而是当你今晚真的要选一部电影时，快速把当前状态转成筛选条件。</p>
+<ul class="steps">
+<li><b>1</b><span>回答观影时间、设备、注意力、同看对象和心情。</span></li>
+<li><b>2</b><span>选择类型、时长、年代和最低豆瓣评分。</span></li>
+<li><b>3</b><span>可选接入豆瓣已看记录，自动排除已经看过的片。</span></li>
+</ul>
+</article>
+<article class="panel">
+<h2>公开版包含</h2>
+<div class="tag-row">
+<span class="tag">Python 3</span>
+<span class="tag">rich 终端 UI</span>
+<span class="tag">本地 JSON 片库</span>
+<span class="tag">规则评分</span>
+<span class="tag">macOS / Windows 启动脚本</span>
+</div>
+<p class="note">源码包排除了 `.venv`、`run.log`、`__pycache__` 和本地豆瓣缓存，只保留可审计代码、片库和启动脚本。</p>
+</article>
+</section>
+<section class="open-source">
+<h2>开源与隐私</h2>
+<p>豆瓣 Cookie 只用于你本机向豆瓣页面发起请求，不发送给作者服务器。不想碰 Cookie 时，直接在问卷里跳过豆瓣抓取。</p>
+<div class="source-grid">
+<div class="source-item">
+<strong>源码</strong>
         `main.py`、问卷、推荐器、片库管理和豆瓣抓取模块都在源码包里。
       </div>
-      <div class="source-item privacy">
-        <strong>缓存</strong>
+<div class="source-item privacy">
+<strong>缓存</strong>
         `data/douban_*.json` 是本地缓存，已被 `.gitignore` 排除，可随时删除。
       </div>
-      <div class="source-item">
-        <strong>许可</strong>
+<div class="source-item">
+<strong>许可</strong>
         MIT License，适合 fork、改片库、改问卷或嵌入自己的终端工具。
       </div>
-    </div>
-    <div class="download-row">
-      <a class="primary" href="/movie-recommender/downloads/movie-recommender-source.zip" download>下载 movie-recommender-source.zip</a>
-      <a href="https://github.com/smwswk/smwswk.github.io/tree/master/movie-recommender/source" target="_blank" rel="noopener">查看 GitHub source</a>
-    </div>
-  </section>
+</div>
+<div class="download-row">
+<a class="primary" download="" href="/movie-recommender/downloads/movie-recommender-source.zip">下载 movie-recommender-source.zip</a>
+<a href="https://github.com/smwswk/smwswk.github.io/tree/master/movie-recommender/source" rel="noopener" target="_blank">查看 GitHub source</a>
+</div>
+</section>
+</div>
+</div>
 </main>
+<footer class="foot wrap">
+<div><a class="brand" href="/" aria-label="小明工作台首页"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 34" fill="#191915"><path d="M1 0h11v4H5v7H1zm38 0H28v4h7v7h4zM1 34h11v-4H5v-7H1zM39 34H28v-4h7v-7h4z"/><circle cx="20" cy="17" r="10.7" fill="#ef4526"/></svg><span>小明工作台</span></a><nav aria-label="站外主页"><a class="social" href="https://space.bilibili.com/14987">哔哩哔哩 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="social" href="https://www.xiaohongshu.com/user/profile/5ca42c54000000001603c81a">小红书 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="social" href="https://www.xiaoyuzhoufm.com/podcast/6106db87d8dd6e8d8f872427">小宇宙 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="social" href="https://github.com/smwswk">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+</nav><a class="backtop" href="#top">回顶部 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22V3M4 11l8-8 8 8"/></svg></a></div>
+<div class="legal"><span>© 2026 搞艺术的小明</span><span>常熟，中国 &nbsp; / &nbsp; 更新于 2026.12.15</span></div>
+</footer>
+<dialog id="lookup" aria-label="搜索小明工作台">
+<div class="qline"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="7.2"/><path d="m15.5 15.5 6 6"/></svg><input id="query" type="search" placeholder="搜索项目、单集、视频、工具…" aria-label="搜索关键词" autocomplete="off"><button data-close aria-label="关闭搜索"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5l14 14m0-14L5 19"/></svg></button></div>
+<div id="found" aria-live="polite"></div>
+<div id="hits"></div></dialog>
+<dialog id="loupe" aria-label="大图查看器"><button data-close aria-label="关闭大图"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+<figure><img alt=""><figcaption></figcaption></figure><button data-turn="-1" aria-label="上一张"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 12H3m8-8-8 8 8 8"/></svg></button><button data-turn="1" aria-label="下一张"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></button></dialog>
 </body>
 </html>

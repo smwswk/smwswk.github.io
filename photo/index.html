@@ -1,120 +1,92 @@
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en-us" lang="en-us">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-  <link href="http://gmpg.org/xfn/11" rel="profile">
-  <meta http-equiv="content-type" content="text/html; charset=utf-8">
-  <meta name="generator" content="hugo">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>单幅图集 · 小明工作台</title>
+<meta name="description" content="单幅拍摄和视觉实验分开编排。点开任意一张，可用左右方向键或在手机上滑动翻看。">
+<meta name="theme-color" content="#f8f8f5">
+<link rel="icon" href="/studio/mark.svg" type="image/svg+xml">
+<link rel="canonical" href="https://ai-xiaomin.onrender.com/photo/">
+<meta property="og:url" content="https://ai-xiaomin.onrender.com/photo/">
+<meta property="og:title" content="单幅图集 · 小明工作台">
+<meta property="og:type" content="website">
+<meta property="og:description" content="单幅拍摄和视觉实验分开编排。点开任意一张，可用左右方向键或在手机上滑动翻看。">
+<meta property="og:image" content="https://ai-xiaomin.onrender.com/studio/sea-1560.webp">
 
-  
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
-
-  
-  <title>Gallery &middot; SMWSWK</title>
-  
-
-  
-  <link rel="stylesheet" href="/css/poole.css">
-  <link rel="stylesheet" href="/css/syntax.css">
-  <link rel="stylesheet" href="/css/hyde.css">
-
-  
-  <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/apple-touch-icon-144-precomposed.png">
-  <link rel="shortcut icon" href="/favicon.png">
-
-  
-  <link href="/photo/index.xml" rel="alternate" type="application/rss+xml" title="SMWSWK" />
+<link rel="stylesheet" href="/studio/studio.css?v=20261215">
+<script src="/studio/index-data.js?v=20261215" defer></script>
+<script src="/studio/studio.js?v=20261215" defer></script>
 </head>
-
-
-<body class="">
-
-<div class="sidebar">
-  <div class="container sidebar-sticky">
-    <div class="sidebar-about">
-      <a href="https://ai-xiaomin.onrender.com/"><h1>SMWSWK</h1></a>
-      <p class="subtitle">AI × Contemporary Creation</p>
-    </div>
-
-    <ul class="sidebar-nav">
-      <li><a href="/" class="">Home</a></li>
-      <li><a href="/photo" class="active">Gallery</a></li>
-      <li><a href="/about">About</a></li>
-      <li><a href="/podcast">Podcast</a></li>
-      <li><a href="/lit-visual">Lit-Visual</a></li>
-    </ul>
-
-    <div class="sidebar-footer">
-      <p>© 2026 SMWSWK</p>
-      <p style="margin-top:0.3rem;"><a href="https://github.com/smwswk" target="_blank">GitHub</a></p>
-    </div>
-  </div>
-</div>
-
-
-
-<div id="lightbox">
-  <span id="lightbox-close" onclick="closeLightbox()">×</span>
-  <img id="lightbox-img" src="" alt="" onclick="closeLightbox()">
-  <div id="lightbox-meta"></div>
-</div>
-
-<div class="content container">
-  <div class="gallery-header">
-    <h1>Gallery</h1>
-    <p id="photo-count">加载中…</p>
-  </div>
-
-  
-  <div class="gallery-grid" id="gallery"></div>
-
-</div>
-
-<script>
-(function() {
-  
-  var photos = [{ name: "04_B0004P0110_portra400_v2.png", thumb: "/photo/thumbs/04_B0004P0110_portra400_v2.jpg", full: "/photo/web/04_B0004P0110_portra400_v2.jpg", date: "2026-05-15T13:57" },{ name: "03_B0004P0099_portra400_v2.png", thumb: "/photo/thumbs/03_B0004P0099_portra400_v2.jpg", full: "/photo/web/03_B0004P0099_portra400_v2.jpg", date: "2026-05-15T13:57" },{ name: "06_B0006P0189_portra400.png", thumb: "/photo/thumbs/06_B0006P0189_portra400.jpg", full: "/photo/web/06_B0006P0189_portra400.jpg", date: "2026-05-15T13:57" },{ name: "01_B0002P0130_portra400.png", thumb: "/photo/thumbs/01_B0002P0130_portra400.jpg", full: "/photo/web/01_B0002P0130_portra400.jpg", date: "2026-05-15T13:57" },{ name: "07_B0006P0208_portra400.png", thumb: "/photo/thumbs/07_B0006P0208_portra400.jpg", full: "/photo/web/07_B0006P0208_portra400.jpg", date: "2026-05-15T13:57" },{ name: "06_B0006P0204_portra400_v2.png", thumb: "/photo/thumbs/06_B0006P0204_portra400_v2.jpg", full: "/photo/web/06_B0006P0204_portra400_v2.jpg", date: "2026-05-15T13:57" },{ name: "05_B0006P0179_portra400_v2.png", thumb: "/photo/thumbs/05_B0006P0179_portra400_v2.jpg", full: "/photo/web/05_B0006P0179_portra400_v2.jpg", date: "2026-05-15T13:57" },{ name: "05_B0004P0176_portra400.png", thumb: "/photo/thumbs/05_B0004P0176_portra400.jpg", full: "/photo/web/05_B0004P0176_portra400.jpg", date: "2026-05-15T13:57" },{ name: "02_B0002P0598_portra400.png", thumb: "/photo/thumbs/02_B0002P0598_portra400.jpg", full: "/photo/web/02_B0002P0598_portra400.jpg", date: "2026-05-15T13:57" },{ name: "03_B0002P0629_portra400.png", thumb: "/photo/thumbs/03_B0002P0629_portra400.jpg", full: "/photo/web/03_B0002P0629_portra400.jpg", date: "2026-05-15T13:57" },{ name: "pinterest_sanctuary_09_negative_strips.png", thumb: "/photo/thumbs/pinterest_sanctuary_09_negative_strips.jpg", full: "/photo/web/pinterest_sanctuary_09_negative_strips.jpg", date: "2026-04-24T10:47" },{ name: "pinterest_sanctuary_08_light_meter.png", thumb: "/photo/thumbs/pinterest_sanctuary_08_light_meter.jpg", full: "/photo/web/pinterest_sanctuary_08_light_meter.jpg", date: "2026-04-24T10:46" },{ name: "pinterest_sanctuary_07_camera_bag.png", thumb: "/photo/thumbs/pinterest_sanctuary_07_camera_bag.jpg", full: "/photo/web/pinterest_sanctuary_07_camera_bag.jpg", date: "2026-04-24T10:46" },{ name: "pinterest_sanctuary_06_contact_sheets.png", thumb: "/photo/thumbs/pinterest_sanctuary_06_contact_sheets.jpg", full: "/photo/web/pinterest_sanctuary_06_contact_sheets.jpg", date: "2026-04-24T10:45" },{ name: "pinterest_sanctuary_05_darkroom_corner.png", thumb: "/photo/thumbs/pinterest_sanctuary_05_darkroom_corner.jpg", full: "/photo/web/pinterest_sanctuary_05_darkroom_corner.jpg", date: "2026-04-24T10:45" },{ name: "pinterest_sanctuary_04_lens_collection.png", thumb: "/photo/thumbs/pinterest_sanctuary_04_lens_collection.jpg", full: "/photo/web/pinterest_sanctuary_04_lens_collection.jpg", date: "2026-04-24T10:44" },{ name: "pinterest_sanctuary_03_camera_detail.png", thumb: "/photo/thumbs/pinterest_sanctuary_03_camera_detail.jpg", full: "/photo/web/pinterest_sanctuary_03_camera_detail.jpg", date: "2026-04-24T10:35" },{ name: "pinterest_sanctuary_02_film_shelf.png", thumb: "/photo/thumbs/pinterest_sanctuary_02_film_shelf.jpg", full: "/photo/web/pinterest_sanctuary_02_film_shelf.jpg", date: "2026-04-24T10:12" },{ name: "pinterest_sanctuary_01_desk.png", thumb: "/photo/thumbs/pinterest_sanctuary_01_desk.jpg", full: "/photo/web/pinterest_sanctuary_01_desk.jpg", date: "2026-04-24T10:11" },{ name: "CF167269.jpg", thumb: "/photo/thumbs/CF167269.jpg", full: "/photo/web/CF167269.jpg", date: "2026-04-20T11:57:37" },{ name: "CF167264.jpg", thumb: "/photo/thumbs/CF167264.jpg", full: "/photo/web/CF167264.jpg", date: "2026-04-20T11:53:00" },{ name: "CF167235.jpg", thumb: "/photo/thumbs/CF167235.jpg", full: "/photo/web/CF167235.jpg", date: "2026-04-18T17:23:04" },{ name: "CF167078.jpg", thumb: "/photo/thumbs/CF167078.jpg", full: "/photo/web/CF167078.jpg", date: "2026-04-18T12:45:37" },{ name: "CF167011.jpg", thumb: "/photo/thumbs/CF167011.jpg", full: "/photo/web/CF167011.jpg", date: "2026-04-17T12:42:07" },{ name: "CF166932.jpg", thumb: "/photo/thumbs/CF166932.jpg", full: "/photo/web/CF166932.jpg", date: "2026-04-15T11:46:06" },{ name: "CF166917.jpg", thumb: "/photo/thumbs/CF166917.jpg", full: "/photo/web/CF166917.jpg", date: "2026-04-15T11:36:20" },{ name: "CF166789.jpg", thumb: "/photo/thumbs/CF166789.jpg", full: "/photo/web/CF166789.jpg", date: "2026-04-07T12:21:44" },{ name: "CF166775.jpg", thumb: "/photo/thumbs/CF166775.jpg", full: "/photo/web/CF166775.jpg", date: "2026-04-07T12:02:56" },{ name: "CF166760.jpg", thumb: "/photo/thumbs/CF166760.jpg", full: "/photo/web/CF166760.jpg", date: "2026-04-07T11:39:15" },{ name: "CF166729.jpg", thumb: "/photo/thumbs/CF166729.jpg", full: "/photo/web/CF166729.jpg", date: "2026-04-05T14:40:06" },{ name: "CF165965.jpg", thumb: "/photo/thumbs/CF165965.jpg", full: "/photo/web/CF165965.jpg", date: "2026-03-22T15:39:56" },{ name: "CF165953.jpg", thumb: "/photo/thumbs/CF165953.jpg", full: "/photo/web/CF165953.jpg", date: "2026-03-22T07:54:55" },{ name: "CF165855.jpg", thumb: "/photo/thumbs/CF165855.jpg", full: "/photo/web/CF165855.jpg", date: "2026-03-21T10:51:33" },{ name: "B0002P0679.jpg", thumb: "/photo/thumbs/B0002P0679.jpg", full: "/photo/web/B0002P0679.jpg", date: "2025-02-01T13:37:37" },{ name: "B0002P0624.jpg", thumb: "/photo/thumbs/B0002P0624.jpg", full: "/photo/web/B0002P0624.jpg", date: "2025-02-01T11:27:54" },{ name: "B0007P0045.jpg", thumb: "/photo/thumbs/B0007P0045.jpg", full: "/photo/web/B0007P0045.jpg", date: "2025-01-04T20:03:21" },{ name: "B0006P0219.jpg", thumb: "/photo/thumbs/B0006P0219.jpg", full: "/photo/web/B0006P0219.jpg", date: "2025-01-04T16:49:09" },{ name: "B0006P0208.jpg", thumb: "/photo/thumbs/B0006P0208.jpg", full: "/photo/web/B0006P0208.jpg", date: "2025-01-04T16:41:20" },{ name: "B0006P0189.jpg", thumb: "/photo/thumbs/B0006P0189.jpg", full: "/photo/web/B0006P0189.jpg", date: "2025-01-04T16:22:04" },{ name: "B0006P0179.jpg", thumb: "/photo/thumbs/B0006P0179.jpg", full: "/photo/web/B0006P0179.jpg", date: "2025-01-04T16:14:32" },{ name: "B0004P0110.jpg", thumb: "/photo/thumbs/B0004P0110.jpg", full: "/photo/web/B0004P0110.jpg", date: "2025-01-01T14:12:02" },{ name: "B0004P0099.jpg", thumb: "/photo/thumbs/B0004P0099.jpg", full: "/photo/web/B0004P0099.jpg", date: "2025-01-01T14:03:48" }];
-
-  var gallery = document.getElementById('gallery');
-
-  
-  var countEl = document.getElementById('photo-count');
-  if (photos.length > 0) {
-    countEl.textContent = photos.length + ' 张照片 · 点击查看大图';
-  } else {
-    countEl.textContent = '暂无照片';
-    gallery.innerHTML = '<p style="color:#777;font-size:0.85rem;grid-column:1/-1;padding:2rem 0;">暂无照片。将照片放入 photo/ 文件夹后运行 sync_photos.sh。</p>';
-    return;
-  }
-
-  photos.forEach(function(p) {
-    var item = document.createElement('div');
-    item.className = 'gallery-item';
-    item.innerHTML =
-      '<img src="' + p.thumb + '" alt="' + p.name + '" decoding="async" width="600" height="450">' +
-      '<div class="overlay"><span>' + p.name.replace(/\.[^.]+$/, '') + '</span></div>';
-    item.addEventListener('click', function() { openLightbox(p); });
-    gallery.appendChild(item);
-  });
-
-  
-  function openLightbox(p) {
-    var lb = document.getElementById('lightbox');
-    document.getElementById('lightbox-img').src = p.full;
-    document.getElementById('lightbox-meta').textContent = p.name + ' · ' + p.date;
-    lb.classList.add('active');
-    document.body.style.overflow = 'hidden';
-  }
-
-  window.closeLightbox = function() {
-    document.getElementById('lightbox').classList.remove('active');
-    document.body.style.overflow = '';
-  };
-
-  document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape') closeLightbox();
-  });
-})();
-</script>
-
+<body class="editorial">
+<a class="skip" href="#content">跳到正文</a>
+<header class="topbar wrap" id="top">
+<a class="brand" href="/" aria-label="小明工作台首页"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 34" fill="#191915"><path d="M1 0h11v4H5v7H1zm38 0H28v4h7v7h4zM1 34h11v-4H5v-7H1zM39 34H28v-4h7v-7h4z"/><circle cx="20" cy="17" r="10.7" fill="#ef4526"/></svg><span>小明工作台</span></a>
+<nav id="nav" aria-label="主导航"><a href="/" >首页</a><a href="/projects/" >项目索引</a><a href="/creator/" aria-current="page">摄影</a><a href="/podcast/" >播客</a><a href="/field/" >教学与在地</a><a href="/tools/" >工具</a><a href="/about/" >关于</a>
+</nav>
+<div class="util"><span class="city"><span class="dial" aria-hidden="true"></span>常熟 <time id="time"></time></span>
+<button type="button" class="find" aria-label="搜索全站" title="搜索 ⌘ K" data-search><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="7.2"/><path d="m15.5 15.5 6 6"/></svg></button>
+<button type="button" class="burger" aria-label="菜单" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 8h22M1 16h22"/></svg><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5l14 14m0-14L5 19"/></svg></button></div></header>
+<main id="content" class="wrap"><header class="intro">
+<div><span class="over">Image archive</span>
+<h1>单幅图集</h1></div>
+<div>
+<p>单幅拍摄和视觉实验分开编排。点开任意一张，可用左右方向键或在手机上滑动翻看。</p><a class="textlink" href="/creator/">摄影项目 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a></div></header>
+<div class="facets"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="street" aria-pressed="false">日常观察</button><button data-filter="portrait" aria-pressed="false">人像</button><button data-filter="study" aria-pressed="false">色彩与静物实验</button><span class="count">42 项</span></div>
+<div class="gallery portfolio" data-gallery>
+<a data-photo data-category="street" href="/photo/web/CF167269.jpg"><img src="/photo/thumbs/CF167269.jpg" alt="日常观察 · 01" loading="lazy" decoding="async" class=""><span>01</span></a>
+<a data-photo data-category="street" href="/photo/web/CF167264.jpg"><img src="/photo/thumbs/CF167264.jpg" alt="日常观察 · 02" loading="lazy" decoding="async" class=""><span>02</span></a>
+<a data-photo data-category="street" href="/photo/web/CF167235.jpg"><img src="/photo/thumbs/CF167235.jpg" alt="日常观察 · 03" loading="lazy" decoding="async" class=""><span>03</span></a>
+<a data-photo data-category="street" href="/photo/web/CF167078.jpg"><img src="/photo/thumbs/CF167078.jpg" alt="日常观察 · 04" loading="lazy" decoding="async" class=""><span>04</span></a>
+<a data-photo data-category="street" href="/photo/web/CF167011.jpg"><img src="/photo/thumbs/CF167011.jpg" alt="日常观察 · 05" loading="lazy" decoding="async" class=""><span>05</span></a>
+<a data-photo data-category="street" href="/photo/web/CF166932.jpg"><img src="/photo/thumbs/CF166932.jpg" alt="日常观察 · 06" loading="lazy" decoding="async" class=""><span>06</span></a>
+<a data-photo data-category="street" href="/photo/web/CF166917.jpg"><img src="/photo/thumbs/CF166917.jpg" alt="日常观察 · 07" loading="lazy" decoding="async" class=""><span>07</span></a>
+<a data-photo data-category="street" href="/photo/web/CF166789.jpg"><img src="/photo/thumbs/CF166789.jpg" alt="日常观察 · 08" loading="lazy" decoding="async" class=""><span>08</span></a>
+<a data-photo data-category="street" href="/photo/web/CF166775.jpg"><img src="/photo/thumbs/CF166775.jpg" alt="日常观察 · 09" loading="lazy" decoding="async" class=""><span>09</span></a>
+<a data-photo data-category="street" href="/photo/web/CF166760.jpg"><img src="/photo/thumbs/CF166760.jpg" alt="日常观察 · 10" loading="lazy" decoding="async" class=""><span>10</span></a>
+<a data-photo data-category="street" href="/photo/web/CF166729.jpg"><img src="/photo/thumbs/CF166729.jpg" alt="日常观察 · 11" loading="lazy" decoding="async" class=""><span>11</span></a>
+<a data-photo data-category="street" href="/photo/web/CF165965.jpg"><img src="/photo/thumbs/CF165965.jpg" alt="日常观察 · 12" loading="lazy" decoding="async" class=""><span>12</span></a>
+<a data-photo data-category="street" href="/photo/web/CF165953.jpg"><img src="/photo/thumbs/CF165953.jpg" alt="日常观察 · 13" loading="lazy" decoding="async" class=""><span>13</span></a>
+<a data-photo data-category="street" href="/photo/web/CF165855.jpg"><img src="/photo/thumbs/CF165855.jpg" alt="日常观察 · 14" loading="lazy" decoding="async" class=""><span>14</span></a>
+<a data-photo data-category="portrait" href="/photo/web/B0002P0679.jpg"><img src="/photo/thumbs/B0002P0679.jpg" alt="人像 · 15" loading="lazy" decoding="async" class=""><span>15</span></a>
+<a data-photo data-category="portrait" href="/photo/web/B0002P0624.jpg"><img src="/photo/thumbs/B0002P0624.jpg" alt="人像 · 16" loading="lazy" decoding="async" class=""><span>16</span></a>
+<a data-photo data-category="portrait" href="/photo/web/B0007P0045.jpg"><img src="/photo/thumbs/B0007P0045.jpg" alt="人像 · 17" loading="lazy" decoding="async" class=""><span>17</span></a>
+<a data-photo data-category="portrait" href="/photo/web/B0006P0219.jpg"><img src="/photo/thumbs/B0006P0219.jpg" alt="人像 · 18" loading="lazy" decoding="async" class=""><span>18</span></a>
+<a data-photo data-category="portrait" href="/photo/web/B0006P0208.jpg"><img src="/photo/thumbs/B0006P0208.jpg" alt="人像 · 19" loading="lazy" decoding="async" class=""><span>19</span></a>
+<a data-photo data-category="portrait" href="/photo/web/B0006P0189.jpg"><img src="/photo/thumbs/B0006P0189.jpg" alt="人像 · 20" loading="lazy" decoding="async" class=""><span>20</span></a>
+<a data-photo data-category="portrait" href="/photo/web/B0006P0179.jpg"><img src="/photo/thumbs/B0006P0179.jpg" alt="人像 · 21" loading="lazy" decoding="async" class=""><span>21</span></a>
+<a data-photo data-category="portrait" href="/photo/web/B0004P0110.jpg"><img src="/photo/thumbs/B0004P0110.jpg" alt="人像 · 22" loading="lazy" decoding="async" class=""><span>22</span></a>
+<a data-photo data-category="portrait" href="/photo/web/B0004P0099.jpg"><img src="/photo/thumbs/B0004P0099.jpg" alt="人像 · 23" loading="lazy" decoding="async" class=""><span>23</span></a>
+<a data-photo data-category="study" href="/photo/web/04_B0004P0110_portra400_v2.jpg"><img src="/photo/thumbs/04_B0004P0110_portra400_v2.jpg" alt="色彩与静物实验 · 24" loading="lazy" decoding="async" class=""><span>24</span></a>
+<a data-photo data-category="study" href="/photo/web/03_B0004P0099_portra400_v2.jpg"><img src="/photo/thumbs/03_B0004P0099_portra400_v2.jpg" alt="色彩与静物实验 · 25" loading="lazy" decoding="async" class=""><span>25</span></a>
+<a data-photo data-category="study" href="/photo/web/06_B0006P0189_portra400.jpg"><img src="/photo/thumbs/06_B0006P0189_portra400.jpg" alt="色彩与静物实验 · 26" loading="lazy" decoding="async" class=""><span>26</span></a>
+<a data-photo data-category="study" href="/photo/web/01_B0002P0130_portra400.jpg"><img src="/photo/thumbs/01_B0002P0130_portra400.jpg" alt="色彩与静物实验 · 27" loading="lazy" decoding="async" class=""><span>27</span></a>
+<a data-photo data-category="study" href="/photo/web/07_B0006P0208_portra400.jpg"><img src="/photo/thumbs/07_B0006P0208_portra400.jpg" alt="色彩与静物实验 · 28" loading="lazy" decoding="async" class=""><span>28</span></a>
+<a data-photo data-category="study" href="/photo/web/06_B0006P0204_portra400_v2.jpg"><img src="/photo/thumbs/06_B0006P0204_portra400_v2.jpg" alt="色彩与静物实验 · 29" loading="lazy" decoding="async" class=""><span>29</span></a>
+<a data-photo data-category="study" href="/photo/web/05_B0006P0179_portra400_v2.jpg"><img src="/photo/thumbs/05_B0006P0179_portra400_v2.jpg" alt="色彩与静物实验 · 30" loading="lazy" decoding="async" class=""><span>30</span></a>
+<a data-photo data-category="study" href="/photo/web/05_B0004P0176_portra400.jpg"><img src="/photo/thumbs/05_B0004P0176_portra400.jpg" alt="色彩与静物实验 · 31" loading="lazy" decoding="async" class=""><span>31</span></a>
+<a data-photo data-category="study" href="/photo/web/02_B0002P0598_portra400.jpg"><img src="/photo/thumbs/02_B0002P0598_portra400.jpg" alt="色彩与静物实验 · 32" loading="lazy" decoding="async" class=""><span>32</span></a>
+<a data-photo data-category="study" href="/photo/web/03_B0002P0629_portra400.jpg"><img src="/photo/thumbs/03_B0002P0629_portra400.jpg" alt="色彩与静物实验 · 33" loading="lazy" decoding="async" class=""><span>33</span></a>
+<a data-photo data-category="study" href="/photo/web/pinterest_sanctuary_09_negative_strips.jpg"><img src="/photo/thumbs/pinterest_sanctuary_09_negative_strips.jpg" alt="色彩与静物实验 · 34" loading="lazy" decoding="async" class=""><span>34</span></a>
+<a data-photo data-category="study" href="/photo/web/pinterest_sanctuary_08_light_meter.jpg"><img src="/photo/thumbs/pinterest_sanctuary_08_light_meter.jpg" alt="色彩与静物实验 · 35" loading="lazy" decoding="async" class=""><span>35</span></a>
+<a data-photo data-category="study" href="/photo/web/pinterest_sanctuary_07_camera_bag.jpg"><img src="/photo/thumbs/pinterest_sanctuary_07_camera_bag.jpg" alt="色彩与静物实验 · 36" loading="lazy" decoding="async" class=""><span>36</span></a>
+<a data-photo data-category="study" href="/photo/web/pinterest_sanctuary_06_contact_sheets.jpg"><img src="/photo/thumbs/pinterest_sanctuary_06_contact_sheets.jpg" alt="色彩与静物实验 · 37" loading="lazy" decoding="async" class=""><span>37</span></a>
+<a data-photo data-category="study" href="/photo/web/pinterest_sanctuary_05_darkroom_corner.jpg"><img src="/photo/thumbs/pinterest_sanctuary_05_darkroom_corner.jpg" alt="色彩与静物实验 · 38" loading="lazy" decoding="async" class=""><span>38</span></a>
+<a data-photo data-category="study" href="/photo/web/pinterest_sanctuary_04_lens_collection.jpg"><img src="/photo/thumbs/pinterest_sanctuary_04_lens_collection.jpg" alt="色彩与静物实验 · 39" loading="lazy" decoding="async" class=""><span>39</span></a>
+<a data-photo data-category="study" href="/photo/web/pinterest_sanctuary_03_camera_detail.jpg"><img src="/photo/thumbs/pinterest_sanctuary_03_camera_detail.jpg" alt="色彩与静物实验 · 40" loading="lazy" decoding="async" class=""><span>40</span></a>
+<a data-photo data-category="study" href="/photo/web/pinterest_sanctuary_02_film_shelf.jpg"><img src="/photo/thumbs/pinterest_sanctuary_02_film_shelf.jpg" alt="色彩与静物实验 · 41" loading="lazy" decoding="async" class=""><span>41</span></a>
+<a data-photo data-category="study" href="/photo/web/pinterest_sanctuary_01_desk.jpg"><img src="/photo/thumbs/pinterest_sanctuary_01_desk.jpg" alt="色彩与静物实验 · 42" loading="lazy" decoding="async" class=""><span>42</span></a></div>
+</main>
+<footer class="foot wrap">
+<div><a class="brand" href="/" aria-label="小明工作台首页"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 34" fill="#191915"><path d="M1 0h11v4H5v7H1zm38 0H28v4h7v7h4zM1 34h11v-4H5v-7H1zM39 34H28v-4h7v-7h4z"/><circle cx="20" cy="17" r="10.7" fill="#ef4526"/></svg><span>小明工作台</span></a><nav aria-label="站外主页"><a class="social" href="https://space.bilibili.com/14987">哔哩哔哩 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="social" href="https://www.xiaohongshu.com/user/profile/5ca42c54000000001603c81a">小红书 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="social" href="https://www.xiaoyuzhoufm.com/podcast/6106db87d8dd6e8d8f872427">小宇宙 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="social" href="https://github.com/smwswk">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+</nav><a class="backtop" href="#top">回顶部 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22V3M4 11l8-8 8 8"/></svg></a></div>
+<div class="legal"><span>© 2026 搞艺术的小明</span><span>常熟，中国 &nbsp; / &nbsp; 更新于 2026.12.15</span></div>
+</footer>
+<dialog id="lookup" aria-label="搜索小明工作台">
+<div class="qline"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="7.2"/><path d="m15.5 15.5 6 6"/></svg><input id="query" type="search" placeholder="搜索项目、单集、视频、工具…" aria-label="搜索关键词" autocomplete="off"><button data-close aria-label="关闭搜索"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5l14 14m0-14L5 19"/></svg></button></div>
+<div id="found" aria-live="polite"></div>
+<div id="hits"></div></dialog>
+<dialog id="loupe" aria-label="大图查看器"><button data-close aria-label="关闭大图"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+<figure><img alt=""><figcaption></figcaption></figure><button data-turn="-1" aria-label="上一张"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 12H3m8-8-8 8 8 8"/></svg></button><button data-turn="1" aria-label="下一张"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></button></dialog>
 </body>
 </html>

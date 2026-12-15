@@ -1,87 +1,28 @@
-# 小明工作台 · 一个人 + AI
+# 小明工作台 · 搞艺术的小明
 
-一个持续更新的个人工作台索引：AI 自动化、接触印相播客、摄影与影像创作，以及一批为真实问题做出来的工具和 Agent Skills。
+搞艺术的小明的个人站。收录摄影、视频、接触印相播客、教学与在地活动、工具与实验。
 
-Live demo: https://ai-xiaomin.onrender.com/
+[主站](https://ai-xiaomin.onrender.com/) · [镜像](https://smwswk.github.io/)
 
-Legacy mirror: https://smwswk.github.io/
+## 页面与维护
 
-## 公开范围
+Render 与 GitHub Pages 都从 master 根目录发布静态文件。浏览器无需构建工具。
 
-公开：
+- 首页在 `index.html`。同步照片时 Hugo 会生成首页，请同时更新 `themes/hyde/layouts/index.html`。图库使用 `layouts/_default/photo.html` 和 `data/photos.json`。
+- `projects/` 是可筛选的项目目录，`creator/` 是摄影系列，`photo/` 是单幅图库，`lit-visual/` 单列生成式图像。
+- `video/` 和 `podcast/` 保存选集与原平台链接。节目署名以单集为准，项目统计需注明日期。
+- `field/` 记录教学和线下项目。练习仅用已公开影像或虚构材料。履历与展览见 `about/`。
+- `tools/` 是工具目录，`ai-diagnostic/` 只在当前浏览器保存填写内容，`skill-store/` 只展示单独审核过的项目。
+- `studio/` 是共享样式、行为、搜索目录与网页预览图。添加页面时同步 `studio/index-data.js` 和 `sitemap.xml`，更新资源时也更新页面引用的版本参数。全站搜索只读取静态目录。
+- 保留各工具原有下载路径。不要将未审核的技能、私人材料、联系方式、收款信息、账号数据、密钥、内部路径、详细位置或操作环境写入站点。本站不提供个人咨询、代部署或定制服务。
 
-- 个人身份、履历、展览记录和作品集；
-- 可独立复用的工具和 Agent Skills；
-- 交互、视觉和桌面工具实验；
-- 播客项目的公开数据页。
+## 本地检查
 
-不公开：
-
-- 联系方式、报价和个人服务入口；
-- 真实工作数据、账号凭据、密钥、内部地址、精确位置和生产环境；
-- 可直接聚合敏感空间信息的操作层；
-- 客户、案件与业务相关的具体材料。
-
-本站不承接个人 AI 咨询、代部署或定制开发。
-
-## 主要入口
-
-| 页面 | 说明 |
-| --- | --- |
-| `/` | 个人 AI 工作台索引 |
-| `/ai-diagnostic/` | 只在浏览器本地保存内容的自动化自测 |
-| `/skill-store/` | 脱敏开源 Skills 目录 |
-| `/podcast/` | 保留的播客公开数据页 |
-| `/photo/` | 不附带作者履历和账号的影像页 |
-| `/system-entry-automation-case/` | 脱敏系统录入自动化案例 |
-| `/billing-reconciliation-case/` | 脱敏账单整理案例 |
-
-## 本地预览
+在仓库根目录运行
 
 ```sh
-python3 -m http.server 8027
+python3 -m unittest discover -s tests -p 'test_*.py'
+python3 -m http.server 8027 --bind 127.0.0.1
 ```
 
-然后打开 `http://localhost:8027/`。
-
-## 发布
-
-主站由 Render Static Site 从仓库根目录发布，GitHub Pages 保留为镜像。发布前只暂存本次修改的明确文件，不要把并行项目的未完成改动混入提交。
-
-```sh
-git status --short
-git add <changed files>
-git commit -m "Reduce public identity exposure"
-git push origin master
-```
-
-发布后需要同时验证：
-
-- Render 与 GitHub Pages 已出现新版本标记；
-- 390px 视口没有横向溢出；
-- 首页、自动化自测、开源目录、公开边界页可访问；
-- 除 `/podcast/` 明确保留的内容外，公开页面不再出现个人姓名、社交账号、微信、报价或接单入口。
-
-## 仓库结构
-
-```text
-.
-├── index.html                     # 工作台首页
-├── about/                         # 公开边界说明
-├── ai-diagnostic/                 # 浏览器本地自动化自测
-├── skill-store/                   # 开源 Skills 目录
-├── podcast/                       # 播客公开数据页
-├── photo/                         # 匿名影像页
-├── system-entry-automation-case/  # 脱敏流程案例
-├── billing-reconciliation-case/   # 脱敏流程案例
-├── lit-visual/                    # 视觉实验
-└── css/                           # 共享样式
-```
-
-## 维护规则
-
-- 新页面默认不写真实姓名、单位、地区、个人社交账号和联系方式。
-- 不把真实数据、账号、Cookie、Token、内部 URL、精确位置或生产配置放进页面、源码、截图、压缩包和 Git 历史。
-- 对外只写已经验证的能力与边界，不写咨询、报价、客户或定制交付话术。
-- 播客数据页是当前唯一明确保留的身份关联例外。
-- 修改共享 CSS 后更新 query version，发布前做本地与线上移动端验收。
+打开 [本机首页](http://127.0.0.1:8027/)。同时检查小屏布局、键盘与触控翻页、分类、搜索、自测、下载、直达锚点。核对站内路径、公开署名与图像权利。只提交本次明确改动。经批准推送后，分别回读主站和镜像的 HTML、资源与移动端页面。

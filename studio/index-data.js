@@ -1,0 +1,416 @@
+window.studioIndex = [
+ [
+  "摄影",
+  "表面",
+  "/creator/surface/",
+  "海边 游泳 平遥 2018 表面 平遥 平遥国际摄影大展 2018"
+ ],
+ [
+  "视频",
+  "再看一眼 01 · 刚才，几点了？",
+  "/video/#watch",
+  "卡西欧 代码 动画 设计 手表 再看一眼 电影 日常设计 · 卡西欧双表 2026.12"
+ ],
+ [
+  "播客",
+  "接触印相 Contact Sheets",
+  "/podcast/",
+  "吴晓隆 于花盆 联合主播 接触印相 Contact Sheets 联合主播 访谈与冲卷时间 2024 — 播客 "
+ ],
+ [
+  "教学",
+  "图编不是挑照片",
+  "/field/#editing",
+  "排序 练习 摄影课 图编不是挑照片 课程 三张照片的排序练习 2026.11"
+ ],
+ [
+  "专题",
+  "旧时代的物理奢侈",
+  "/video/#sensor",
+  "晶圆 传感器 中画幅 CCD 代码 旧时代的物理奢侈 代码 利图、CCD 与晶圆 2026.12"
+ ],
+ [
+  "实践",
+  "高校 AI 驻点",
+  "/field/#residency",
+  "教学 教师 17 培训 高校 AI 驻点 课堂 教师培训与一对一辅导 2026.12"
+ ],
+ [
+  "关于",
+  "搞艺术的小明",
+  "/about/",
+  "展览 平遥 创作 教学 播客 个人简介 关于"
+ ],
+ [
+  "工具",
+  "工具和 Skill",
+  "/tools/",
+  "下载 AI 自动化 工具 "
+ ],
+ [
+  "教学与在地",
+  "四门课，四个起点",
+  "/field/#courses",
+  "课堂 人像、活动、人生选择、AI 2026.12 人像与活动摄影、人生选择、AI 协作实务 四门课"
+ ],
+ [
+  "摄影",
+  "两本正在排版的摄影书",
+  "/creator/#books",
+  "图片 街头与成长 · 样书 2026.12"
+ ],
+ [
+  "工具与实验",
+  "一个人的创作工作台",
+  "/tools/#workflow",
+  "自用 选题、粗剪和课堂短片 2026.12"
+ ],
+ [
+  "视频",
+  "捡垃圾",
+  "https://www.bilibili.com/video/BV1qHCkzgEH9",
+  "老器材 利图 Aptus-II 7 2026.12 捡垃圾 · 利图 Aptus-II 7，拼缝老底到底能买吗？ 2026.12.13 B站"
+ ],
+ [
+  "视频",
+  "保时捷杂谈",
+  "https://www.bilibili.com/video/BV1cCkrzVEUX",
+  "汽车 997.2 与徕卡 M4 2026.12 保时捷杂谈 · 老车迷的 997.2，胶片党的徕卡 M4 2026.12.06 B站"
+ ],
+ [
+  "视频",
+  "当代摄影 Pro",
+  "/video/#catalog",
+  "摄影书 摄影师与摄影书 2026.12"
+ ],
+ [
+  "写作与影像",
+  "无名号列车 / 陌生女人",
+  "/creator/#writing",
+  "小说 短篇重写 2026.11"
+ ],
+ [
+  "播客",
+  "辞职之后，人要怎么活？",
+  "https://www.xiaoyuzhoufm.com/episode/6aec10bae93f6662833c2b42",
+  "讲解 冲卷时间 2026.11 辞职之后，人要怎么活？ 2026.11.13 69:20"
+ ],
+ [
+  "视频",
+  "捡器材",
+  "https://www.bilibili.com/video/BV1LHyZzJE7o",
+  "相机 用 AR 眼镜回看照片 2026.11 捡器材 · 用 AR 眼镜回看照片 2026.11.24 B站"
+ ],
+ [
+  "播客",
+  "假杂志开春集",
+  "https://www.xiaoyuzhoufm.com/episode/6a0be365e1eb34a939abf6fe",
+  "访谈 宁波看展 2026.05 假杂志开春集，摄影展览正在“破壁” 2026.05.19 宁波现场"
+ ],
+ [
+  "播客",
+  "接触 Alec Soth",
+  "https://www.xiaoyuzhoufm.com/episode/697f62f12fc7f49d09443c25",
+  "访谈 与 Photo Reason 联合发布 2026.02 失去对摄影的信念，说明你还不是机器人 2026.02.02 Alec Soth"
+ ],
+ [
+  "教学与在地",
+  "从扫街到展览的 48 小时",
+  "/field/#camp",
+  "常熟 常熟摄影创作营 2025.11"
+ ],
+ [
+  "教学与在地",
+  "此地此刻",
+  "/field/#shanghai",
+  "策展 陆家嘴工作坊与策展 2025"
+ ],
+ [
+  "摄影",
+  "马孔多",
+  "/creator/macondo/",
+  "家庭 三代人的地方记忆 2024"
+ ],
+ [
+  "摄影",
+  "2077",
+  "/creator/2077/",
+  "红白伞 城市边缘的色彩 系列"
+ ],
+ [
+  "摄影",
+  "光",
+  "/creator/light/",
+  "暗部 镜子、墙和缝隙 系列"
+ ],
+ [
+  "摄影",
+  "单幅图集",
+  "/photo/",
+  "单张 日常观察、人像与实验 图集"
+ ],
+ [
+  "写作与影像",
+  "小说影像化",
+  "/lit-visual/",
+  "生成式 七组 AI 图像 实验"
+ ],
+ [
+  "工具与实验",
+  "空间错误",
+  "/backrooms-space-error-ios/",
+  "沉浸 浏览器空间实验 互动"
+ ],
+ [
+  "工具与实验",
+  "桌面工具与 Agent Skills",
+  "/tools/#downloads",
+  "开源 下载与使用说明 工具"
+ ],
+ [
+  "工具与实验",
+  "AI 自动化自测",
+  "/ai-diagnostic/",
+  "本地 用六个问题梳理流程 工具"
+ ],
+ [
+  "视频",
+  "再看一眼 01 · 三十多年了，为什么这两块卡西欧还这么好看？",
+  "https://www.bilibili.com/video/BV1giC9z8Eb7",
+  "2026.12.14 B站"
+ ],
+ [
+  "视频",
+  "旧时代的物理奢侈 02 · 为什么新中画幅的底反而更小？",
+  "https://www.bilibili.com/video/BV1JVCQzqEic",
+  "2026.12.14 B站"
+ ],
+ [
+  "视频",
+  "当代摄影 Pro · 志贺理江子，从噪音剧场到青森",
+  "https://www.bilibili.com/video/BV1AHkkz7EB2",
+  "2026.12.05 B站"
+ ],
+ [
+  "视频",
+  "当代摄影 Pro · 三本绝版摄影书，怎么让人停下来？",
+  "https://www.bilibili.com/video/BV1UukkzsEXH",
+  "2026.12.04 B站"
+ ],
+ [
+  "视频",
+  "当代摄影 Pro · 150 年人像摄影观念的变化",
+  "https://www.bilibili.com/video/BV1Fu1rz7EXL",
+  "2026.12.02 B站"
+ ],
+ [
+  "视频",
+  "捡垃圾 · 哈苏 CFV-39，末代柯达 CCD 后背",
+  "https://www.bilibili.com/video/BV1PSyUzgE5j",
+  "2026.11.26 B站"
+ ],
+ [
+  "视频",
+  "当代摄影 Pro · 旅行类艺术书怎么拍？",
+  "https://www.bilibili.com/video/BV1DRsc6DEtf",
+  "2026.11.16 B站"
+ ],
+ [
+  "视频",
+  "捡垃圾 · 500 元开保时捷敞篷跑车？",
+  "https://www.bilibili.com/video/BV1hMWs67EGi",
+  "2026.11.09 B站"
+ ],
+ [
+  "视频",
+  "捡垃圾 · 用 AI 模拟胶片色",
+  "https://www.bilibili.com/video/BV13tx46FEQS",
+  "2026.11.01 B站"
+ ],
+ [
+  "视频",
+  "捡垃圾 · 用 AI 重新看佳能 5D 初代",
+  "https://www.bilibili.com/video/BV1xunR67Ew3",
+  "2026.10.26 B站"
+ ],
+ [
+  "视频",
+  "当代摄影 Pro · 2026 年光圈摄影书奖入围解析",
+  "https://www.bilibili.com/video/BV1QgJe6AEpi",
+  "2026.10.17 B站"
+ ],
+ [
+  "播客",
+  "聊聊谢娜港风写真的 AI 抄袭争议",
+  "https://www.xiaoyuzhoufm.com/episode/6b1565411cf81347ed84794c",
+  "2026.12.07 48:03"
+ ],
+ [
+  "播客",
+  "普通人还要买第一台相机吗？",
+  "https://www.xiaoyuzhoufm.com/episode/6b10c26b8b841ef58e51daaa",
+  "2026.12.03 81:09"
+ ],
+ [
+  "播客",
+  "不买相机，也要逛逛相机店！",
+  "https://www.xiaoyuzhoufm.com/episode/6afbf95ca4a79edf137a9315",
+  "2026.11.17 106:02"
+ ],
+ [
+  "播客",
+  "从荷赛到小米影像大赛，摄影比赛在奖励谁？",
+  "https://www.xiaoyuzhoufm.com/episode/6aec67835b7c4709bfe19ac3",
+  "2026.11.05 71:12"
+ ],
+ [
+  "播客",
+  "AI 大破解相机时代，摄影还剩什么？",
+  "https://www.xiaoyuzhoufm.com/episode/6ae1afa3c96c8942ec139c2b",
+  "2026.10.28 72:58"
+ ],
+ [
+  "播客",
+  "落地之前，快门之后，滑板如何被看见？",
+  "https://www.xiaoyuzhoufm.com/episode/6acf9e83195d838e2af1f163",
+  "2026.10.15 73:33"
+ ],
+ [
+  "播客",
+  "从好照片到好摄影书，还差什么？",
+  "https://www.xiaoyuzhoufm.com/episode/6ac5e9c4e742e36efcbf3524",
+  "2026.10.09 朱墨 & PAY2PLAY"
+ ],
+ [
+  "播客",
+  "用摄影穿梭于琐事、太空、记忆的「夜间思绪」",
+  "https://www.xiaoyuzhoufm.com/episode/6aaf32d00916f6f8b445f7ca",
+  "2026.09.20 谭英杰"
+ ],
+ [
+  "播客",
+  "小明变成了 AI 人，一个摄影师被人工智能入侵的 30 天",
+  "https://www.xiaoyuzhoufm.com/episode/6a140781e59ebca936402dcb",
+  "2026.05.25 冲卷时间"
+ ],
+ [
+  "播客",
+  "从扫街到展览的极限 48 小时！我们带听友做了什么？",
+  "https://www.xiaoyuzhoufm.com/episode/692025d36018cc2c98ed89be",
+  "2025.11 常熟创作营"
+ ],
+ [
+  "工具",
+  "自然滚动设置",
+  "/mac-scroll-switcher/",
+  "macOS找到鼠标或触控板对应的自然滚动开关，最后一步由你确认。"
+ ],
+ [
+  "工具",
+  "双机显示器切换包",
+  "/display-switch/",
+  "Windows / Mac让一台旧电脑和一台 Mac 共用显示器，按下快捷键就能换输入源。"
+ ],
+ [
+  "工具",
+  "本地电影推荐器",
+  "/movie-recommender/",
+  "Python从今晚有多少时间、想和谁看开始，在本地片库里挑电影。"
+ ],
+ [
+  "工具",
+  "语音备忘录整理器",
+  "/voice-memos-organizer/",
+  "Voice Memos Organizer从一堆录音里找到那句话，先预览转录和标题，再决定如何整理。"
+ ],
+ [
+  "工具",
+  "额度尾注 Skill",
+  "/quota-footer-skill/",
+  "Codex给回复末尾附上一行工具用量，省去来回切换窗口。"
+ ],
+ [
+  "主页",
+  "首页",
+  "/",
+  ""
+ ],
+ [
+  "主页",
+  "项目索引",
+  "/projects/",
+  ""
+ ],
+ [
+  "主页",
+  "摄影",
+  "/creator/",
+  ""
+ ],
+ [
+  "主页",
+  "教学与在地",
+  "/field/",
+  ""
+ ],
+ [
+  "工具",
+  "量子速读",
+  "/quantum-speed-reading/",
+  "转录 笔记"
+ ],
+ [
+  "工具",
+  "开源 Skills",
+  "/skill-store/",
+  "下载"
+ ],
+ [
+  "关于",
+  "展览与发表",
+  "/about/#exhibitions",
+  "白相 生活小事 富士 常熟"
+ ],
+ [
+  "AI 影像",
+  "蟑螂变形",
+  "/lit-visual/cockroach-transformation/",
+  "生成 小说 影像实验"
+ ],
+ [
+  "AI 影像",
+  "大裂",
+  "/lit-visual/dalie/",
+  "生成 小说 影像实验"
+ ],
+ [
+  "AI 影像",
+  "失败美学",
+  "/lit-visual/failure-aesthetics/",
+  "生成 小说 影像实验"
+ ],
+ [
+  "AI 影像",
+  "墓地消融",
+  "/lit-visual/grave-dissolve/",
+  "生成 小说 影像实验"
+ ],
+ [
+  "AI 影像",
+  "生命与灵魂",
+  "/lit-visual/life-and-soul/",
+  "生成 小说 影像实验"
+ ],
+ [
+  "AI 影像",
+  "苏联废墟",
+  "/lit-visual/soviet-ruins/",
+  "生成 小说 影像实验"
+ ],
+ [
+  "AI 影像",
+  "糖水摄影师的失业",
+  "/lit-visual/sweet-water-unemployment/",
+  "生成 小说 影像实验"
+ ]
+];

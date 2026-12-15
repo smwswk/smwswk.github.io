@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>单幅图集 · 小明工作台</title>
+<meta name="description" content="单幅拍摄和视觉实验分开编排。点开任意一张，可用左右方向键或在手机上滑动翻看。">
+<meta name="theme-color" content="#f8f8f5">
+<link rel="icon" href="/studio/mark.svg" type="image/svg+xml">
+<link rel="canonical" href="https://ai-xiaomin.onrender.com/photo/">
+<meta property="og:url" content="https://ai-xiaomin.onrender.com/photo/">
+<meta property="og:title" content="单幅图集 · 小明工作台">
+<meta property="og:type" content="website">
+<meta property="og:description" content="单幅拍摄和视觉实验分开编排。点开任意一张，可用左右方向键或在手机上滑动翻看。">
+<meta property="og:image" content="https://ai-xiaomin.onrender.com/studio/sea-1560.webp">
+
+<link rel="stylesheet" href="/studio/studio.css?v=20261215">
+<script src="/studio/index-data.js?v=20261215" defer></script>
+<script src="/studio/studio.js?v=20261215" defer></script>
+</head>
+<body class="editorial">
+<a class="skip" href="#content">跳到正文</a>
+<header class="topbar wrap" id="top">
+<a class="brand" href="/" aria-label="小明工作台首页"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 34" fill="#191915"><path d="M1 0h11v4H5v7H1zm38 0H28v4h7v7h4zM1 34h11v-4H5v-7H1zM39 34H28v-4h7v-7h4z"/><circle cx="20" cy="17" r="10.7" fill="#ef4526"/></svg><span>小明工作台</span></a>
+<nav id="nav" aria-label="主导航"><a href="/" >首页</a><a href="/projects/" >项目索引</a><a href="/creator/" aria-current="page">摄影</a><a href="/podcast/" >播客</a><a href="/field/" >教学与在地</a><a href="/tools/" >工具</a><a href="/about/" >关于</a>
+</nav>
+<div class="util"><span class="city"><span class="dial" aria-hidden="true"></span>常熟 <time id="time"></time></span>
+<button type="button" class="find" aria-label="搜索全站" title="搜索 ⌘ K" data-search><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="7.2"/><path d="m15.5 15.5 6 6"/></svg></button>
+<button type="button" class="burger" aria-label="菜单" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 8h22M1 16h22"/></svg><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5l14 14m0-14L5 19"/></svg></button></div></header>
+<main id="content" class="wrap"><header class="intro">
+<div><span class="over">Image archive</span>
+<h1>单幅图集</h1></div>
+<div>
+<p>单幅拍摄和视觉实验分开编排。点开任意一张，可用左右方向键或在手机上滑动翻看。</p><a class="textlink" href="/creator/">摄影项目 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a></div></header>
+<div class="facets"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="street" aria-pressed="false">日常观察</button><button data-filter="portrait" aria-pressed="false">人像</button><button data-filter="study" aria-pressed="false">色彩与静物实验</button><span class="count">{{ len hugo.Data.photos }} 项</span></div>
+<div class="gallery portfolio" data-gallery>
+{{ $items := hugo.Data.photos | default (slice) }}
+{{ range $i, $p := $items }}
+ {{ $key := "street" }}
+ {{ if or (in $p.name "portra400") (in $p.name "sanctuary") }}{{ $key = "study" }}{{ else if hasPrefix $p.name "B" }}{{ $key = "portrait" }}{{ end }}
+ {{ $file := replaceRE "[.][^.]+$" ".jpg" $p.name }}
+ {{ $url := $p.web | default (printf "/photo/web/%s" $file) }}
+ {{ $tn := $p.thumb | default (printf "/photo/thumbs/%s" $file) }}
+ <a data-photo data-category="{{ $key }}" href="{{ $url }}" data-note="单幅 {{ add $i 1 }}"><img loading="lazy" decoding="async" alt="单幅 {{ add $i 1 }}" src="{{ $tn }}"><span>{{ printf "%02d" (add $i 1) }}</span></a>
+{{ end }}</div>
+</main>
+<footer class="foot wrap">
+<div><a class="brand" href="/" aria-label="小明工作台首页"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 34" fill="#191915"><path d="M1 0h11v4H5v7H1zm38 0H28v4h7v7h4zM1 34h11v-4H5v-7H1zM39 34H28v-4h7v-7h4z"/><circle cx="20" cy="17" r="10.7" fill="#ef4526"/></svg><span>小明工作台</span></a><nav aria-label="站外主页"><a class="social" href="https://space.bilibili.com/14987">哔哩哔哩 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="social" href="https://www.xiaohongshu.com/user/profile/5ca42c54000000001603c81a">小红书 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="social" href="https://www.xiaoyuzhoufm.com/podcast/6106db87d8dd6e8d8f872427">小宇宙 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="social" href="https://github.com/smwswk">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+</nav><a class="backtop" href="#top">回顶部 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22V3M4 11l8-8 8 8"/></svg></a></div>
+<div class="legal"><span>© 2026 搞艺术的小明</span><span>常熟，中国 &nbsp; / &nbsp; 更新于 2026.12.15</span></div>
+</footer>
+<dialog id="lookup" aria-label="搜索小明工作台">
+<div class="qline"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="7.2"/><path d="m15.5 15.5 6 6"/></svg><input id="query" type="search" placeholder="搜索项目、单集、视频、工具…" aria-label="搜索关键词" autocomplete="off"><button data-close aria-label="关闭搜索"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5l14 14m0-14L5 19"/></svg></button></div>
+<div id="found" aria-live="polite"></div>
+<div id="hits"></div></dialog>
+<dialog id="loupe" aria-label="大图查看器"><button data-close aria-label="关闭大图"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+<figure><img alt=""><figcaption></figcaption></figure><button data-turn="-1" aria-label="上一张"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 12H3m8-8-8 8 8 8"/></svg></button><button data-turn="1" aria-label="下一张"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></button></dialog>
+</body>
+</html>

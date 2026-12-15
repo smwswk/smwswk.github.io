@@ -1,125 +1,124 @@
-{{ partial "head.html" . }}
-<body class="{{ .Site.Params.themeColor }} {{if .Site.Params.layoutReverse}}layout-reverse{{end}}">
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>小明工作台 · 搞艺术的小明</title>
+<meta name="description" content="搞艺术的小明。常熟的摄影创作者、《接触印相》联合主播与策划。摄影项目、视频、在地活动、教学和 AI 工具。">
+<meta name="theme-color" content="#f8f8f5">
+<link rel="icon" href="/studio/mark.svg" type="image/svg+xml">
+<link rel="canonical" href="https://ai-xiaomin.onrender.com/">
+<meta property="og:url" content="https://ai-xiaomin.onrender.com/">
+<meta property="og:title" content="小明工作台 · 搞艺术的小明">
+<meta property="og:type" content="website">
+<meta property="og:description" content="搞艺术的小明。常熟的摄影创作者、《接触印相》联合主播与策划。摄影项目、视频、在地活动、教学和 AI 工具。">
+<meta property="og:image" content="https://ai-xiaomin.onrender.com/studio/sea-1560.webp">
 
-{{ partial "sidebar.html" . }}
-
-<div class="content container">
-  <div class="home-hero">
-    <h1>AI 时代<br><em>创作者</em></h1>
-    <p class="lead">
-      摄影 · 播客 · AI 工作流 · 视觉叙事<br>
-      在技术与感知的交界处，建立新的创作语言
-    </p>
-    <div class="home-cta">
-      <a href="/photo" class="btn">Gallery</a>
-      <a href="/about" class="btn btn-outline">About</a>
-      <a href="/podcast" class="btn btn-outline">Podcast</a>
-    </div>
-  </div>
-
-  <div class="project-section">
-    <h2>AI <em>工作流</em> 搭建</h2>
-    <div class="project-grid">
-      <div class="project-card">
-        <div class="p-icon">🤖</div>
-        <div class="p-title">Claude Code 技能矩阵</div>
-        <div class="p-desc">几十个自建 skill 覆盖内容摄入、自动总结、记忆系统、数字日记，四步迭代法持续调教趋近稳定。</div>
-      </div>
-      <div class="project-card">
-        <div class="p-icon">👁️</div>
-        <div class="p-title">视觉模型集成</div>
-        <div class="p-desc">多模态视觉理解 API 与 Claude Code 自动集成，无视觉能力时智能切换模型完成图片分析。</div>
-      </div>
-      <div class="project-card">
-        <div class="p-icon">📝</div>
-        <div class="p-title">数字日记 + 备份系统</div>
-        <div class="p-desc">cron 定时自动生成日记，skills/scripts/memory 日备 iCloud 7天轮转。</div>
-      </div>
-      <div class="project-card">
-        <div class="p-icon">⏰</div>
-        <div class="p-title">提醒事项批量处理</div>
-        <div class="p-desc">连接 macOS Reminders.app，自动分类筛选 + 批量执行日常任务。</div>
-      </div>
-      <div class="project-card">
-        <div class="p-icon">🎬</div>
-        <div class="p-title">音视频总结技能矩阵</div>
-        <div class="p-desc">B站/小宇宙/小红书/公众号 四个独立 skill，下载→ASR转录→深度总结→记忆嵌入，平台全覆盖。</div>
-      </div>
-      <div class="project-card">
-        <div class="p-icon">🕷️</div>
-        <div class="p-title">知乎批量抓取</div>
-        <div class="p-desc">通过知乎 JSON API 批量抓取高赞回答，无需登录绕过反爬，按问题/答案 ID 精准提取。</div>
-      </div>
-    </div>
-
-    <h2>成果 <em>展示</em></h2>
-    <div class="project-grid">
-      <a href="https://ai-xiaomin.onrender.com/wedding-ai-studio/" class="project-card" target="_blank">
-        <div class="p-icon">👰</div>
-        <div class="p-title">婚纱样片 AI</div>
-        <div class="p-desc">11张可用样片，中式/西式/港风/治愈多风格覆盖，Portfolio HTML + PDF 已部署。</div>
-        <div class="p-link">wedding-ai-studio →</div>
-      </a>
-      <a href="https://ai-xiaomin.onrender.com/ai-survey/" class="project-card" target="_blank">
-        <div class="p-icon">📋</div>
-        <div class="p-title">AI 需求调研工具</div>
-        <div class="p-desc">5层渐进式交互问卷，4场景分支，微信可发，调查非技术用户 AI 痛点。</div>
-        <div class="p-link">ai-survey →</div>
-      </a>
-      <a href="/podcast/" class="project-card">
-        <div class="p-icon">🎙️</div>
-        <div class="p-title">播客商务名片</div>
-        <div class="p-desc">接触印相 Contact Sheets 品牌名片，3主播 + 报价体系，支持地推版分发。</div>
-        <div class="p-link">podcast →</div>
-      </a>
-      <a href="/lit-visual/" class="project-card">
-        <div class="p-icon">🖼️</div>
-        <div class="p-title">小说影像化工作流</div>
-        <div class="p-desc">文学文本 → AI 生图，3个视觉风格方向，首次免费，¥9.9 永久无限使用。</div>
-        <div class="p-link">lit-visual →</div>
-      </a>
-      <a href="https://ai-xiaomin.onrender.com/wedding-ai-studio/commercial/" class="project-card" target="_blank">
-        <div class="p-icon">🏪</div>
-        <div class="p-title">商业视觉 AI</div>
-        <div class="p-desc">5大品类 45+ 张商用图，菜品/电商/餐饮/饮品/空间全覆盖，AI 直出可用。</div>
-        <div class="p-link">commercial →</div>
-      </a>
-      <a href="https://ai-xiaomin.onrender.com/photo-diary/" class="project-card" target="_blank">
-        <div class="p-icon">📷</div>
-        <div class="p-title">照片日记 · AI 写日记</div>
-        <div class="p-desc">选照片 AI 自动生成日记，EXIF 时间戳解析，PWA 可安装到桌面，¥9.9 永久付费。</div>
-        <div class="p-link">photo-diary →</div>
-      </a>
-    </div>
-  </div>
-
-  <div class="skill-section">
-    <h2>自建 <em>Skill</em> 清单</h2>
-    <p class="skill-intro">二十余个 Claude Code Skill，覆盖内容摄入、创作生成、工作流自动化、分发维护全链路。每个 Skill 经历 AI 草案→人重写→对比差异→更新规则 四步迭代趋近稳定。</p>
-    <div class="skill-grid">
-      <div class="skill-cat">
-        <div class="sc-label">内容摄入</div>
-        <div class="sc-items">内容引擎 · B站视频总结 · 小宇宙总结 · 小红书总结 · 公众号解析 · 知乎抓取 · AI资讯日报</div>
-      </div>
-      <div class="skill-cat">
-        <div class="sc-label">创作生成</div>
-        <div class="sc-items">小说影像化 · 商业片出图 · 当代摄影生图 · 哈苏Portra复刻</div>
-      </div>
-      <div class="skill-cat">
-        <div class="sc-label">自动化</div>
-        <div class="sc-items">全自动总结迭代 · 提醒事项处理 · 数字日记 · 音视频总结</div>
-      </div>
-      <div class="skill-cat">
-        <div class="sc-label">分发与维护</div>
-        <div class="sc-items">小红书发布 · 主页维护 · print-pdf · ocr-and-documents</div>
-      </div>
-      <div class="skill-cat">
-        <div class="sc-label">决策辅助</div>
-        <div class="sc-items">选题拷问 · 直达根源 · 旅行攻略生成 · 电话听取意见</div>
-      </div>
-    </div>
-  </div>
-</div>
-
+<link rel="stylesheet" href="/studio/studio.css?v=20261215">
+<script src="/studio/index-data.js?v=20261215" defer></script>
+<script src="/studio/studio.js?v=20261215" defer></script>
+</head>
+<body class="home-page workbench-home">
+<a class="skip" href="#content">跳到正文</a>
+<header class="topbar wrap" id="top">
+<a class="brand" href="/" aria-label="小明工作台首页"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 34" fill="#191915"><path d="M1 0h11v4H5v7H1zm38 0H28v4h7v7h4zM1 34h11v-4H5v-7H1zM39 34H28v-4h7v-7h4z"/><circle cx="20" cy="17" r="10.7" fill="#ef4526"/></svg><span>小明工作台</span></a>
+<nav id="nav" aria-label="主导航"><a href="/" aria-current="page">首页</a><a href="/projects/" >项目索引</a><a href="/creator/" >摄影</a><a href="/podcast/" >播客</a><a href="/field/" >教学与在地</a><a href="/tools/" >工具</a><a href="/about/" >关于</a>
+</nav>
+<div class="util"><span class="city"><span class="dial" aria-hidden="true"></span>常熟 <time id="time"></time></span>
+<button type="button" class="find" aria-label="搜索全站" title="搜索 ⌘ K" data-search><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="7.2"/><path d="m15.5 15.5 6 6"/></svg></button>
+<button type="button" class="burger" aria-label="菜单" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 8h22M1 16h22"/></svg><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5l14 14m0-14L5 19"/></svg></button></div></header>
+<main id="content" class="wrap">
+<section id="entry-points" class="hero">
+ <div class="hello">
+<div class="over">摄影 <i></i> 播客 <i></i> 教学</div>
+ <h1>搞艺术的<br><span>小明<svg class="ring" aria-hidden="true" viewBox="0 0 239 118" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M215 14C165 -9 26 5 6 60C-13 114 90 125 165 105C232 88 256 26 187 13C157 7 120 9 97 13" stroke-width="3.3" stroke-linecap="round"/></svg></span></h1>
+ <p>我在常熟拍照、教摄影，也是《接触印相》的联合主播和策划。最近用代码画了两块手表和一整片晶圆。</p>
+ <a class="textlink" href="/about/">关于我 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a></div>
+ <figure id="folio" aria-label="摄影作品选页" tabindex="0">
+ <div class="slides"><a class="slide" href="/creator/surface/" data-name="表面" data-note="2018 · 平遥国际摄影大展"><img src="/studio/sea-1560.webp" alt="蓝色海面上，几个人在浮标围起的水域里游泳" fetchpriority="high" srcset="/studio/sea-760.webp 760w, /studio/sea-1560.webp 1560w" sizes="(max-width:740px) 94vw, 56vw" decoding="async" class=""></a><a class="slide" href="/creator/2077/" hidden data-name="2077" data-note="城市边缘系列"><img src="/studio/tree-1560.webp" alt="树影横过一面绿色的围墙" loading="lazy" srcset="/studio/tree-760.webp 760w, /studio/tree-1560.webp 1560w" sizes="(max-width:740px) 94vw, 56vw" decoding="async" class=""></a><a class="slide" href="/creator/light/" hidden data-name="光" data-note="日常观察系列"><img src="/studio/mirror-1560.webp" alt="室内圆镜反射出明暗两面" loading="lazy" srcset="/studio/mirror-760.webp 760w, /studio/mirror-1560.webp 1560w" sizes="(max-width:740px) 94vw, 56vw" decoding="async" class=""></a><a class="slide" href="/creator/surface/" hidden data-name="表面" data-note="2018 · 平遥国际摄影大展"><img src="/studio/shore-1560.webp" alt="海滩上，摄影师躺下拍摄一对新人" loading="lazy" srcset="/studio/shore-760.webp 760w, /studio/shore-1560.webp 1560w" sizes="(max-width:740px) 94vw, 56vw" decoding="async" class=""></a><a class="slide" href="/creator/light/" hidden data-name="光" data-note="日常观察系列"><img src="/studio/wall-1560.webp" alt="一条亮光从黑白巷子间穿过" loading="lazy" srcset="/studio/wall-760.webp 760w, /studio/wall-1560.webp 1560w" sizes="(max-width:740px) 94vw, 56vw" decoding="async" class=""></a></div>
+ <figcaption><a class="credit" href="/creator/surface/" aria-live="polite"><b>表面</b><span>2018 · 平遥国际摄影大展</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+ <div class="pager"><button aria-label="上一幅" data-turn="-1"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 12H3m8-8-8 8 8 8"/></svg></button><span><strong>01</strong> / 05</span><button aria-label="下一幅" data-turn="1"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></button></div></figcaption>
+ </figure>
+</section>
+<section class="slice" id="public-work">
+<div class="secthead">
+<h2>精选项目 <small>Selected works</small></h2><a class="jump" href="/projects/">全部项目 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a></div>
+<div class="pieces "><a class="piece watch" href="/video/#watch">
+<div class="picture"><img src="/studio/watch.webp" alt="" loading="lazy" decoding="async" class=""></div>
+<div class="meta"><span>设计短片</span><span>2026.12</span></div>
+<h3>再看一眼<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></h3>
+<p>圆的和方的，两块卡西欧。看清了表，你还记得刚才几点吗？</p></a>
+<a class="piece pod" href="/podcast/">
+<div class="picture">
+<div class="radioart" aria-hidden="true"><b>接触印相</b><span>Contact Sheets</span><svg class="grooves" aria-hidden="true" viewBox="0 0 420 270" fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="328.0" cy="144.0" rx="100.0" ry="128.0" transform="rotate(-22.0 328.0 144.0)" /><ellipse cx="324.8" cy="144.92" rx="99.31" ry="127.05" transform="rotate(-20.05 324.8 144.92)" /><ellipse cx="321.6" cy="145.84" rx="98.62" ry="126.1" transform="rotate(-18.1 321.6 145.84)" /><ellipse cx="318.4" cy="146.76" rx="97.93" ry="125.15" transform="rotate(-16.15 318.4 146.76)" /><ellipse cx="315.2" cy="147.68" rx="97.24" ry="124.2" transform="rotate(-14.2 315.2 147.68)" /><ellipse cx="312.0" cy="148.6" rx="96.55" ry="123.25" transform="rotate(-12.25 312.0 148.6)" /><ellipse cx="308.8" cy="149.52" rx="95.86" ry="122.3" transform="rotate(-10.3 308.8 149.52)" /><ellipse cx="305.6" cy="150.44" rx="95.17" ry="121.35" transform="rotate(-8.35 305.6 150.44)" /><ellipse cx="302.4" cy="151.36" rx="94.48" ry="120.4" transform="rotate(-6.4 302.4 151.36)" /><ellipse cx="299.2" cy="152.28" rx="93.79" ry="119.45" transform="rotate(-4.449999999999999 299.2 152.28)" /><ellipse cx="296.0" cy="153.2" rx="93.1" ry="118.5" transform="rotate(-2.5 296.0 153.2)" /><ellipse cx="292.8" cy="154.12" rx="92.41" ry="117.55" transform="rotate(-0.5500000000000007 292.8 154.12)" /><ellipse cx="289.6" cy="155.04" rx="91.72" ry="116.6" transform="rotate(1.3999999999999986 289.6 155.04)" /><ellipse cx="286.4" cy="155.96" rx="91.03" ry="115.65" transform="rotate(3.349999999999998 286.4 155.96)" /><ellipse cx="283.2" cy="156.88" rx="90.34" ry="114.7" transform="rotate(5.300000000000001 283.2 156.88)" /><ellipse cx="280.0" cy="157.8" rx="89.65" ry="113.75" transform="rotate(7.25 280.0 157.8)" /><ellipse cx="276.8" cy="158.72" rx="88.96000000000001" ry="112.8" transform="rotate(9.2 276.8 158.72)" /><ellipse cx="273.6" cy="159.64" rx="88.27" ry="111.85" transform="rotate(11.149999999999999 273.6 159.64)" /><ellipse cx="270.4" cy="160.56" rx="87.58" ry="110.9" transform="rotate(13.100000000000001 270.4 160.56)" /><ellipse cx="267.2" cy="161.48" rx="86.89" ry="109.95" transform="rotate(15.049999999999997 267.2 161.48)" /><ellipse cx="264.0" cy="162.4" rx="86.2" ry="109.0" transform="rotate(17.0 264.0 162.4)" /><ellipse cx="260.8" cy="163.32" rx="85.51" ry="108.05" transform="rotate(18.949999999999996 260.8 163.32)" /><ellipse cx="257.6" cy="164.24" rx="84.82" ry="107.1" transform="rotate(20.9 257.6 164.24)" /><ellipse cx="254.39999999999998" cy="165.16" rx="84.13" ry="106.15" transform="rotate(22.85 254.39999999999998 165.16)" /><ellipse cx="251.2" cy="166.08" rx="83.44" ry="105.2" transform="rotate(24.799999999999997 251.2 166.08)" /><ellipse cx="248.0" cy="167.0" rx="82.75" ry="104.25" transform="rotate(26.75 248.0 167.0)" /><ellipse cx="244.8" cy="167.92000000000002" rx="82.06" ry="103.3" transform="rotate(28.699999999999996 244.8 167.92000000000002)" /><ellipse cx="241.6" cy="168.84" rx="81.37" ry="102.35" transform="rotate(30.65 241.6 168.84)" /><ellipse cx="238.39999999999998" cy="169.76" rx="80.68" ry="101.4" transform="rotate(32.6 238.39999999999998 169.76)" /><ellipse cx="235.2" cy="170.68" rx="79.99000000000001" ry="100.45" transform="rotate(34.55 235.2 170.68)" /><ellipse cx="232.0" cy="171.6" rx="79.3" ry="99.5" transform="rotate(36.5 232.0 171.6)" /><ellipse cx="228.8" cy="172.52" rx="78.61" ry="98.55" transform="rotate(38.449999999999996 228.8 172.52)" /><ellipse cx="225.6" cy="173.44" rx="77.92" ry="97.6" transform="rotate(40.4 225.6 173.44)" /><ellipse cx="222.39999999999998" cy="174.36" rx="77.23" ry="96.65" transform="rotate(42.349999999999994 222.39999999999998 174.36)" /><ellipse cx="219.2" cy="175.28" rx="76.54" ry="95.7" transform="rotate(44.3 219.2 175.28)" /><ellipse cx="216.0" cy="176.2" rx="75.85" ry="94.75" transform="rotate(46.25 216.0 176.2)" /></svg><em>PHOTOGRAPHY PODCAST</em></div></div>
+<div class="meta"><span>摄影播客</span><span>2024 — 至今</span></div>
+<h3>接触印相<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></h3>
+<p>和吴晓隆、于花盆一起，聊拍照片的人，也聊照片怎样被人看见。</p></a>
+<a class="piece 2077" href="/creator/2077/">
+<div class="picture"><img src="/studio/umbrella-760.webp" alt="" loading="lazy" decoding="async" class=""></div>
+<div class="meta"><span>摄影系列</span><span>城市边缘</span></div>
+<h3>2077<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></h3>
+<p>路边的围挡、轮胎和一把红白伞。城市的一角，总像还没完工。</p></a>
+<a class="piece chip" href="/video/#sensor">
+<div class="picture"><img src="/studio/sensor.webp" alt="" loading="lazy" decoding="async" class=""></div>
+<div class="meta"><span>器材与动画</span><span>2026.12</span></div>
+<h3>旧时代的物理奢侈<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></h3>
+<p>从一块旧数码后背出发，追到传感器在晶圆上排布的那一刻。</p></a>
+<a class="piece edit" href="/field/#editing">
+<div class="picture">
+<div class="editart"><img src="/creator/2077/images/2077-25.jpg" alt="" loading="lazy" decoding="async" class=""><img src="/creator/2077/images/2077-26.jpg" alt="" loading="lazy" decoding="async" class=""><img src="/creator/2077/images/2077-40.jpg" alt="" loading="lazy" decoding="async" class=""></div></div>
+<div class="meta"><span>摄影教学</span><span>2026.11</span></div>
+<h3>图编不是挑照片<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></h3>
+<p>拿掉中间那张，前后两张的关系会变吗？用三张街头照片试一次。</p></a>
+<a class="piece ai" href="/field/#residency">
+<div class="picture">
+<div class="aidrawing"><span>01 / 备课</span><b>Aa</b><svg class="" aria-hidden="true" viewBox="0 0 440 260" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 120 C110 120 155 35 210 65S350 250 450 170"/><path d="M0 128 C110 128 155 43 210 73S350 242 450 162"/><path d="M0 136 C110 136 155 51 210 81S350 234 450 154"/><path d="M0 144 C110 144 155 59 210 89S350 226 450 146"/><path d="M0 152 C110 152 155 67 210 97S350 218 450 138"/><path d="M0 160 C110 160 155 75 210 105S350 210 450 130"/><path d="M0 168 C110 168 155 83 210 113S350 202 450 122"/><path d="M0 176 C110 176 155 91 210 121S350 194 450 114"/><path d="M0 184 C110 184 155 99 210 129S350 186 450 106"/><path d="M0 192 C110 192 155 107 210 137S350 178 450 98"/><path d="M0 200 C110 200 155 115 210 145S350 170 450 90"/><path d="M0 208 C110 208 155 123 210 153S350 162 450 82"/><path d="M0 216 C110 216 155 131 210 161S350 154 450 74"/></svg><small>AI &nbsp; / &nbsp; PRACTICE</small></div></div>
+<div class="meta"><span>教学实践</span><span>2026.12</span></div>
+<h3>高校 AI 驻点<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></h3>
+<p>带着老师手上的一道具体难题，一起试试 AI 能帮上什么忙。</p></a></div>
+</section>
+ <section class="slice">
+<div class="secthead">
+<h2>最近在做 <small>Journal</small></h2><a class="jump" href="/about/">完整履历 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a></div>
+ <div class="rows "><a class="row" href="/video/"><span class="when">2026.12.14</span><strong>从表盘到晶圆，两组关于尺寸的动画</strong><span class="type">视频手记</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a>
+<a class="row" href="/field/#residency"><span class="when">2026.12.11</span><strong>四天驻点，和 17 位老师一起用 AI 备课、核对材料</strong><span class="type">教学与在地</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a>
+<a class="row" href="https://www.xiaoyuzhoufm.com/episode/6b1565411cf81347ed84794c"><span class="when">2026.12.07</span><strong>当一张写真引发 AI 抄袭争议</strong><span class="type">冲卷时间</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+<a class="row" href="/field/#editing"><span class="when">2026.11.26</span><strong>在常熟的照片里，试着删掉一张</strong><span class="type">摄影课</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a>
+<a class="row" href="https://www.xiaoyuzhoufm.com/episode/6aec10bae93f6662833c2b42"><span class="when">2026.11.13</span><strong>辞职之后，人要怎么活？</strong><span class="type">接触印相</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+</section>
+ <section class="slice" id="tools">
+<div class="secthead">
+<h2>工具和 Skill <small>Toolbox</small></h2><a class="jump" href="/tools/">全部工具 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a></div>
+<div class="toolrows"><a class="tool-card" href="/mac-scroll-switcher/"><span>01</span>
+<h3>自然滚动设置</h3>
+<p>找到鼠标或触控板对应的自然滚动开关，最后一步由你确认。</p><small>macOS</small><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a><a class="tool-card" href="/display-switch/"><span>02</span>
+<h3>双机显示器切换包</h3>
+<p>让一台旧电脑和一台 Mac 共用显示器，按下快捷键就能换输入源。</p><small>Windows / Mac</small><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a><a class="tool-card" href="/movie-recommender/"><span>03</span>
+<h3>本地电影推荐器</h3>
+<p>从今晚有多少时间、想和谁看开始，在本地片库里挑电影。</p><small>Python</small><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a><a class="tool-card" href="/voice-memos-organizer/"><span>04</span>
+<h3>语音备忘录整理器</h3>
+<p>从一堆录音里找到那句话，先预览转录和标题，再决定如何整理。</p><small>Voice Memos Organizer</small><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a><a class="tool-card" href="/quota-footer-skill/"><span>05</span>
+<h3>额度尾注 Skill</h3>
+<p>给回复末尾附上一行工具用量，省去来回切换窗口。</p><small>Codex</small><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a></div>
+ <div class="morelinks"><a class="jump" href="/ai-diagnostic/">自动化自测 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a><a class="jump" href="/skill-store/">Agent Skills <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a><a class="jump" href="/lit-visual/">生成式视觉实验 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a><a class="jump" href="/backrooms-space-error-ios/">空间错误 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a></div>
+</section>
+ <section class="slice biofoot">
+<div><span class="over">About</span>
+<h2>从带人看一座城，<br>到一起看一张照片。</h2></div>
+<div>
+<p>我做过导游。后来在常熟办摄影创作营，和听友用 48 小时扫街、选片、布展。走的还是那些街，带路的却成了每个人拍回来的照片。</p><a class="textlink" href="/field/#camp">回看常熟创作营 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a></div>
+</section>
+</main>
+<footer class="foot wrap">
+<div><a class="brand" href="/" aria-label="小明工作台首页"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 34" fill="#191915"><path d="M1 0h11v4H5v7H1zm38 0H28v4h7v7h4zM1 34h11v-4H5v-7H1zM39 34H28v-4h7v-7h4z"/><circle cx="20" cy="17" r="10.7" fill="#ef4526"/></svg><span>小明工作台</span></a><nav aria-label="站外主页"><a class="social" href="https://space.bilibili.com/14987">哔哩哔哩 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="social" href="https://www.xiaohongshu.com/user/profile/5ca42c54000000001603c81a">小红书 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="social" href="https://www.xiaoyuzhoufm.com/podcast/6106db87d8dd6e8d8f872427">小宇宙 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="social" href="https://github.com/smwswk">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+</nav><a class="backtop" href="#top">回顶部 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22V3M4 11l8-8 8 8"/></svg></a></div>
+<div class="legal"><span>© 2026 搞艺术的小明</span><span>常熟，中国 &nbsp; / &nbsp; 更新于 2026.12.15</span></div>
+</footer>
+<dialog id="lookup" aria-label="搜索小明工作台">
+<div class="qline"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="7.2"/><path d="m15.5 15.5 6 6"/></svg><input id="query" type="search" placeholder="搜索项目、单集、视频、工具…" aria-label="搜索关键词" autocomplete="off"><button data-close aria-label="关闭搜索"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5l14 14m0-14L5 19"/></svg></button></div>
+<div id="found" aria-live="polite"></div>
+<div id="hits"></div></dialog>
+<dialog id="loupe" aria-label="大图查看器"><button data-close aria-label="关闭大图"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+<figure><img alt=""><figcaption></figcaption></figure><button data-turn="-1" aria-label="上一张"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 12H3m8-8-8 8 8 8"/></svg></button><button data-turn="1" aria-label="下一张"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></button></dialog>
 </body>
 </html>

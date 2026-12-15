@@ -1,98 +1,92 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>额度尾注 Skill · 小明工作台</title>
-  <meta name="description" content="一个开源 Codex Skill：在最终回复结尾显示 Codex 额度使用情况。">
-  <link rel="stylesheet" href="/css/poole.css">
-  <link rel="stylesheet" href="/css/syntax.css">
-  <link rel="stylesheet" href="/css/hyde.css?v=20260605-quota">
-  <style>
-    :root {
-      --s-bg: #f7f7f4;
-      --s-ink: #172026;
-      --s-muted: #66717d;
-      --s-line: rgba(23, 32, 38, 0.14);
-      --s-panel: #ffffff;
-      --s-accent: #2f6f58;
-    }
-    body { background: var(--s-bg); color: var(--s-ink); overflow-x: hidden; }
-    .s-page { max-width: 1040px; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
-    .s-nav { margin-bottom: 2rem; font-size: 0.82rem; }
-    .s-hero { padding-bottom: 2rem; border-bottom: 1px solid var(--s-line); }
-    .s-kicker { margin: 0 0 0.8rem; color: var(--s-accent); font-size: 0.76rem; font-weight: 800; }
-    h1 { margin: 0; max-width: 760px; font-size: clamp(2.4rem, 7vw, 5.2rem); line-height: 0.98; letter-spacing: 0; }
-    .s-lead { max-width: 720px; margin: 1rem 0 0; color: var(--s-muted); font-size: 1.04rem; line-height: 1.8; }
-    .s-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.3rem; }
-    .s-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 1rem; border-radius: 8px; border: 1px solid var(--s-accent); background: var(--s-accent); color: #fff; font-weight: 800; text-decoration: none; }
-    .s-btn.secondary { background: transparent; color: var(--s-accent); }
-    .s-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.85rem; margin-top: 1.5rem; }
-    .s-panel { border: 1px solid var(--s-line); border-radius: 8px; background: var(--s-panel); padding: 1rem; box-shadow: 0 14px 34px rgba(23, 32, 38, 0.07); }
-    .s-panel h2, .s-panel h3 { margin: 0 0 0.65rem; letter-spacing: 0; }
-    .s-panel p, .s-panel li { color: var(--s-muted); font-size: 0.84rem; line-height: 1.75; }
-    .s-section { margin-top: 2.2rem; }
-    pre { overflow-x: auto; border-radius: 8px; border: 1px solid var(--s-line); background: #172026; color: #f4f0e8; padding: 1rem; font-size: 0.8rem; line-height: 1.6; }
-    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-    .footer-sample { display: inline-block; padding: 0.75rem 0.9rem; border: 1px solid var(--s-line); border-radius: 8px; background: #fff; font-weight: 800; }
-    @media (max-width: 780px) {
-      .s-page { padding: 2rem 1rem 3rem; }
-      .s-grid { grid-template-columns: 1fr; }
-      .s-actions .s-btn { width: 100%; }
-      h1 { font-size: 2.8rem; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>额度尾注 Skill · 小明工作台</title>
+<meta name="description" content="给回复末尾附上一行工具用量，省去来回切换窗口。">
+<meta name="theme-color" content="#f8f8f5">
+<link rel="icon" href="/studio/mark.svg" type="image/svg+xml">
+<link rel="canonical" href="https://ai-xiaomin.onrender.com/quota-footer-skill/">
+<meta property="og:url" content="https://ai-xiaomin.onrender.com/quota-footer-skill/">
+<meta property="og:title" content="额度尾注 Skill · 小明工作台">
+<meta property="og:type" content="website">
+<meta property="og:description" content="给回复末尾附上一行工具用量，省去来回切换窗口。">
+<meta property="og:image" content="https://ai-xiaomin.onrender.com/studio/sea-1560.webp">
+
+<link rel="stylesheet" href="/studio/studio.css?v=20261215">
+<script src="/studio/index-data.js?v=20261215" defer></script>
+<script src="/studio/studio.js?v=20261215" defer></script>
 </head>
-<body>
-  <main class="s-page">
-    <nav class="s-nav"><a href="/">返回主页</a></nav>
-    <section class="s-hero">
-      <p class="s-kicker">Open Source Codex Skill</p>
-      <h1>额度尾注 Skill</h1>
-      <p class="s-lead">一个很小但实用的 Codex Skill：读取本机 Codex OAuth token，查询 WHAM usage 接口，在最终回复结尾追加一行额度状态。</p>
-      <div class="s-actions">
-        <a class="s-btn" href="./SKILL.md">下载 SKILL.md</a>
-        <a class="s-btn secondary" href="./quota_footer.py">下载脚本</a>
-        <a class="s-btn secondary" href="./LICENSE">查看许可证</a>
-      </div>
-    </section>
+<body class="editorial">
+<a class="skip" href="#content">跳到正文</a>
+<header class="topbar wrap" id="top">
+<a class="brand" href="/" aria-label="小明工作台首页"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 34" fill="#191915"><path d="M1 0h11v4H5v7H1zm38 0H28v4h7v7h4zM1 34h11v-4H5v-7H1zM39 34H28v-4h7v-7h4z"/><circle cx="20" cy="17" r="10.7" fill="#ef4526"/></svg><span>小明工作台</span></a>
+<nav id="nav" aria-label="主导航"><a href="/" >首页</a><a href="/projects/" >项目索引</a><a href="/creator/" >摄影</a><a href="/podcast/" >播客</a><a href="/field/" >教学与在地</a><a href="/tools/" aria-current="page">工具</a><a href="/about/" >关于</a>
+</nav>
+<div class="util"><span class="city"><span class="dial" aria-hidden="true"></span>常熟 <time id="time"></time></span>
+<button type="button" class="find" aria-label="搜索全站" title="搜索 ⌘ K" data-search><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="7.2"/><path d="m15.5 15.5 6 6"/></svg></button>
+<button type="button" class="burger" aria-label="菜单" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 8h22M1 16h22"/></svg><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5l14 14m0-14L5 19"/></svg></button></div></header>
+<main id="content" class="wrap">
+<div class="utility">
+<div class="s-page">
 
-    <div class="s-grid">
-      <article class="s-panel">
-        <h3>显示格式</h3>
-        <p class="footer-sample">额度：5h 29%｜周 21%</p>
-      </article>
-      <article class="s-panel">
-        <h3>数据来源</h3>
-        <p>读取 <code>~/.codex/auth.json</code> 中的 OAuth token，请求 <code>chatgpt.com/backend-api/wham/usage</code>。</p>
-      </article>
-      <article class="s-panel">
-        <h3>默认克制</h3>
-        <p>只显示短尾注；重置时间、错误细节和原始 JSON 只有在追问或接近触顶时展开。</p>
-      </article>
-    </div>
-
-    <section class="s-section s-panel">
-      <h2>安装</h2>
-      <pre><code>mkdir -p ~/.codex/skills/quota-footer/scripts
+<section class="s-hero">
+<p class="over">Open Source Codex Skill</p>
+<h1>额度尾注 Skill</h1>
+<p class="s-lead">一个很小但实用的 Codex Skill：读取本机 Codex OAuth token，查询 WHAM usage 接口，在最终回复结尾追加一行额度状态。</p>
+<div class="s-actions">
+<a class="s-btn" href="./SKILL.md">下载 SKILL.md</a>
+<a class="s-btn secondary" href="./quota_footer.py">下载脚本</a>
+<a class="s-btn secondary" href="./LICENSE">查看许可证</a>
+</div>
+</section>
+<div class="s-grid">
+<article class="s-panel">
+<h3>显示格式</h3>
+<p class="footer-sample">额度：5h 29%｜周 21%</p>
+</article>
+<article class="s-panel">
+<h3>数据来源</h3>
+<p>读取 <code>~/.codex/auth.json</code> 中的 OAuth token，请求 <code>chatgpt.com/backend-api/wham/usage</code>。</p>
+</article>
+<article class="s-panel">
+<h3>默认克制</h3>
+<p>只显示短尾注；重置时间、错误细节和原始 JSON 只有在追问或接近触顶时展开。</p>
+</article>
+</div>
+<section class="s-section s-panel">
+<h2>安装</h2>
+<pre><code>mkdir -p ~/.codex/skills/quota-footer/scripts
 curl -fsSL https://ai-xiaomin.onrender.com/quota-footer-skill/SKILL.md -o ~/.codex/skills/quota-footer/SKILL.md
 curl -fsSL https://ai-xiaomin.onrender.com/quota-footer-skill/quota_footer.py -o ~/.codex/skills/quota-footer/scripts/quota_footer.py
 chmod +x ~/.codex/skills/quota-footer/scripts/quota_footer.py</code></pre>
-    </section>
-
-    <section class="s-section s-panel">
-      <h2>运行</h2>
-      <pre><code>python3 ~/.codex/skills/quota-footer/scripts/quota_footer.py</code></pre>
-    </section>
-
-    <section class="s-section s-panel">
-      <h2>边界</h2>
-      <ul>
-        <li>只适用于本机已有 Codex 登录态的环境。</li>
-        <li>不上传对话内容，只请求使用量接口。</li>
-        <li>接口字段可能变化，脚本失败时应降级为“额度：读取失败”。</li>
-      </ul>
-    </section>
-  </main>
+</section>
+<section class="s-section s-panel">
+<h2>运行</h2>
+<pre><code>python3 ~/.codex/skills/quota-footer/scripts/quota_footer.py</code></pre>
+</section>
+<section class="s-section s-panel">
+<h2>边界</h2>
+<ul>
+<li>只适用于本机已有 Codex 登录态的环境。</li>
+<li>不上传对话内容，只请求使用量接口。</li>
+<li>接口字段可能变化，脚本失败时应降级为“额度：读取失败”。</li>
+</ul>
+</section>
+</div>
+</div>
+</main>
+<footer class="foot wrap">
+<div><a class="brand" href="/" aria-label="小明工作台首页"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 34" fill="#191915"><path d="M1 0h11v4H5v7H1zm38 0H28v4h7v7h4zM1 34h11v-4H5v-7H1zM39 34H28v-4h7v-7h4z"/><circle cx="20" cy="17" r="10.7" fill="#ef4526"/></svg><span>小明工作台</span></a><nav aria-label="站外主页"><a class="social" href="https://space.bilibili.com/14987">哔哩哔哩 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="social" href="https://www.xiaohongshu.com/user/profile/5ca42c54000000001603c81a">小红书 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="social" href="https://www.xiaoyuzhoufm.com/podcast/6106db87d8dd6e8d8f872427">小宇宙 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="social" href="https://github.com/smwswk">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+</nav><a class="backtop" href="#top">回顶部 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22V3M4 11l8-8 8 8"/></svg></a></div>
+<div class="legal"><span>© 2026 搞艺术的小明</span><span>常熟，中国 &nbsp; / &nbsp; 更新于 2026.12.15</span></div>
+</footer>
+<dialog id="lookup" aria-label="搜索小明工作台">
+<div class="qline"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="7.2"/><path d="m15.5 15.5 6 6"/></svg><input id="query" type="search" placeholder="搜索项目、单集、视频、工具…" aria-label="搜索关键词" autocomplete="off"><button data-close aria-label="关闭搜索"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5l14 14m0-14L5 19"/></svg></button></div>
+<div id="found" aria-live="polite"></div>
+<div id="hits"></div></dialog>
+<dialog id="loupe" aria-label="大图查看器"><button data-close aria-label="关闭大图"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+<figure><img alt=""><figcaption></figcaption></figure><button data-turn="-1" aria-label="上一张"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 12H3m8-8-8 8 8 8"/></svg></button><button data-turn="1" aria-label="下一张"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></button></dialog>
 </body>
 </html>

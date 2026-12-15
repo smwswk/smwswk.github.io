@@ -1,251 +1,60 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="生命与灵魂 · 以AI接续纪实摄影传统，捕捉眼神中的尊严与故事">
-<title>生命与灵魂 · Lit-Visual</title>
-<style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
-  background: linear-gradient(180deg, #f8f5f0 0%, #faf7f2 100%);
-  color: #2c1810;
-  line-height: 1.6;
-  min-height: 100vh;
-}
-.container { max-width: 1300px; margin: 0 auto; padding: 40px 5% 80px; }
-.back-link {
-  display: inline-block;
-  color: #b8773d;
-  text-decoration: none;
-  font-size: 14px;
-  letter-spacing: 2px;
-  margin-bottom: 32px;
-  transition: color 0.2s;
-}
-.back-link:hover { color: #9e6330; }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>生命与灵魂 · 小明工作台</title>
+<meta name="description" content="Life &amp; Soul　本组为 AI 生成的视觉实验。">
+<meta name="theme-color" content="#f8f8f5">
+<link rel="icon" href="/studio/mark.svg" type="image/svg+xml">
+<link rel="canonical" href="https://ai-xiaomin.onrender.com/lit-visual/life-and-soul/">
+<meta property="og:url" content="https://ai-xiaomin.onrender.com/lit-visual/life-and-soul/">
+<meta property="og:title" content="生命与灵魂 · 小明工作台">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Life &amp; Soul　本组为 AI 生成的视觉实验。">
+<meta property="og:image" content="https://ai-xiaomin.onrender.com/studio/sea-1560.webp">
 
-header {
-  text-align: center;
-  margin-bottom: 48px;
-  padding-bottom: 32px;
-  border-bottom: 1px solid #d4a574;
-}
-header h1 {
-  font-size: 38px;
-  letter-spacing: 5px;
-  font-weight: 500;
-  margin-bottom: 8px;
-}
-header .subtitle {
-  color: #b8773d;
-  font-size: 15px;
-  letter-spacing: 3px;
-  font-weight: 400;
-}
-
-/* Inspiration Block */
-.inspiration {
-  max-width: 800px;
-  margin: 0 auto 48px;
-  background: white;
-  border-radius: 14px;
-  padding: 32px 36px;
-  box-shadow: 0 4px 22px rgba(76, 48, 24, 0.06);
-  border: 1px solid rgba(212, 165, 116, 0.2);
-}
-.inspiration h2 {
-  font-size: 20px;
-  letter-spacing: 3px;
-  margin-bottom: 20px;
-  color: #2c1810;
-  font-weight: 500;
-}
-.inspiration-section { margin-bottom: 22px; }
-.inspiration-section:last-child { margin-bottom: 0; }
-.inspiration-section .label {
-  font-size: 11px;
-  color: #b8773d;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  margin-bottom: 6px;
-}
-.inspiration-section .content {
-  font-size: 14px;
-  color: #5a4636;
-  line-height: 1.8;
-}
-.inspiration-section .content em { color: #b8773d; font-style: normal; }
-
-/* Prompt Toggle */
-.prompt-section {
-  max-width: 800px;
-  margin: 0 auto 48px;
-}
-.prompt-toggle {
-  display: inline-block;
-  font-size: 13px;
-  color: #886f5c;
-  letter-spacing: 2px;
-  cursor: pointer;
-  padding: 10px 20px;
-  background: #f7f2ea;
-  border-radius: 8px;
-  border: 1px solid rgba(212, 165, 116, 0.2);
-  transition: all 0.2s;
-}
-.prompt-toggle:hover { background: #ede3d5; }
-.prompt-body {
-  display: none;
-  margin-top: 16px;
-  background: white;
-  border-radius: 14px;
-  padding: 24px 28px;
-  box-shadow: 0 4px 22px rgba(76, 48, 24, 0.06);
-  border: 1px solid rgba(212, 165, 116, 0.2);
-}
-.prompt-body.visible { display: block; }
-.prompt-item { margin-bottom: 20px; }
-.prompt-item:last-child { margin-bottom: 0; }
-.prompt-item .p-name {
-  font-size: 13px;
-  font-weight: 600;
-  color: #2c1810;
-  letter-spacing: 2px;
-  margin-bottom: 8px;
-}
-.prompt-item .p-text {
-  font-size: 12px;
-  color: #5a4636;
-  line-height: 1.8;
-  font-style: italic;
-  background: #faf7f2;
-  padding: 14px 18px;
-  border-radius: 8px;
-  border-left: 3px solid #d4a574;
-}
-
-/* Image Grid */
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
-}
-@media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
-.card {
-  background: white;
-  border-radius: 14px;
-  overflow: hidden;
-  box-shadow: 0 4px 22px rgba(76, 48, 24, 0.08);
-  border: 1px solid rgba(212, 165, 116, 0.18);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-.card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 32px rgba(76, 48, 24, 0.16);
-}
-.card img {
-  width: 100%;
-  height: 380px;
-  object-fit: cover;
-  display: block;
-}
-.card-body { padding: 14px 18px; }
-.card-title {
-  font-size: 14px;
-  font-weight: 600;
-  color: #2c1810;
-  letter-spacing: 1px;
-}
-.card-desc {
-  font-size: 12px;
-  color: #886f5c;
-  margin-top: 4px;
-  letter-spacing: 1px;
-}
-
-footer {
-  text-align: center;
-  margin-top: 60px;
-  padding-top: 30px;
-  border-top: 1px solid #e5d6c2;
-  color: #886f5c;
-  font-size: 12px;
-  letter-spacing: 2px;
-}
-</style>
+<link rel="stylesheet" href="/studio/studio.css?v=20261215">
+<script src="/studio/index-data.js?v=20261215" defer></script>
+<script src="/studio/studio.js?v=20261215" defer></script>
 </head>
-<body>
-<div class="container">
-
-<a href="../" class="back-link">← 返回作品主页</a>
-
-<header>
-  <h1>生命与灵魂</h1>
-  <div class="subtitle">Life & Soul</div>
-</header>
-
-<div class="inspiration">
-  <h2>灵感来源</h2>
-  <div class="inspiration-section">
-    <div class="label">摄影参考</div>
-    <div class="content">Steve McCurry 的纪实肖像（色彩与眼神）、Sebastião Salgado《劳动者》的尊严凝视、Dorothea Lange 大萧条肖像中的人性重量。</div>
-  </div>
-  <div class="inspiration-section">
-    <div class="label">文学锚点</div>
-    <div class="content"><em>《穷忙》The Working Poor</em> — 底层劳动者的尊严而非怜悯；<em>《印度礼记》</em> — 街头人物的神韵与生命力；失去与怀念 — 眼神中的记忆重量。</div>
-  </div>
-  <div class="inspiration-section">
-    <div class="label">技术路线</div>
-    <div class="content">gpt-image-2 · 35mm胶片质感 · 浅景深 · 环境肖像 · 自然光与钨丝灯混合</div>
-  </div>
-</div>
-
-<div class="prompt-section">
-  <span class="prompt-toggle" onclick="document.getElementById('prompts').classList.toggle('visible'); this.textContent = document.getElementById('prompts').classList.contains('visible') ? '收起 Prompt ▲' : '查看代表性 Prompt ▼'">查看代表性 Prompt ▼</span>
-  <div class="prompt-body" id="prompts">
-    <div class="prompt-item">
-      <div class="p-name">rajasthan_girl · 拉贾斯坦女孩</div>
-      <div class="p-text">A young Rajasthani girl, 8 years old, in bright traditional clothing with mirror embroidery, standing in a desert village doorway, looking at camera with curious fearless eyes full of life and mischief, desert wind blowing her hair, late afternoon golden light, dust in the air, vivid colors against sand, documentary portrait, warm tones, shallow depth of field, 35mm film</div>
-    </div>
-    <div class="prompt-item">
-      <div class="p-name">old_man_empty_chair · 老人与空椅子</div>
-      <div class="p-text">An elderly man in his 80s, sitting in a sunlit living room, looking at an empty armchair beside him with tender grieving eyes full of memory, afternoon light through lace curtains, a half-finished cup of tea on the side table, the weight of absence visible in his posture, emotional documentary portrait, warm tones, shallow depth of field, 35mm film</div>
-    </div>
-  </div>
-</div>
-
-<div class="grid" id="grid"></div>
-
-<footer><p>所有图片由 AI 生成 · 灵感来源为纪实摄影传统与底层叙事</p></footer>
-
-</div>
-
-<script>
-const names = [
-  {f:"night_janitor_191717.webp", t:"夜班清洁工", d:"《穷忙》" },
-  {f:"waitress_break_184843.webp", t:"女服务员休息", d:"《穷忙》" },
-  {f:"factory_worker_lunch_184922.webp", t:"工厂工人午餐", d:"《穷忙》" },
-  {f:"farm_worker_sunset_185007.webp", t:"农场工人日落", d:"《穷忙》" },
-  {f:"cashier_night_shift_185044.webp", t:"便利店收银员", d:"《穷忙》" },
-  {f:"varanasi_old_man_191806.webp", t:"瓦拉纳西苦行僧", d:"《印度礼记》" },
-  {f:"rajasthan_girl_185442.webp", t:"拉贾斯坦女孩", d:"《印度礼记》" },
-  {f:"kolkata_rickshaw_185520.webp", t:"加尔各答车夫", d:"《印度礼记》" },
-  {f:"kerala_boatman_185603.webp", t:"喀拉拉船夫", d:"《印度礼记》" },
-  {f:"tibetan_refugee_woman_185641.webp", t:"西藏难民妇女", d:"《印度礼记》" },
-  {f:"old_man_empty_chair_190010.webp", t:"老人与空椅子", d:"失去与怀念" },
-  {f:"widow_garden_191847.webp", t:"寡妇与玫瑰园", d:"失去与怀念" },
-  {f:"portrait_eyes_story_190106.webp", t:"眼神特写", d:"通用" },
-  {f:"portrait_father_son_190152.webp", t:"父子", d:"通用" },
-];
-const prefix = "images/";
-let html = '';
-names.forEach(n => {
-  html += `<div class="card"><img src="${prefix}${n.f}" alt="${n.t}" loading="lazy"><div class="card-body"><div class="card-title">${n.t}</div><div class="card-desc">${n.d}</div></div></div>`;
-});
-document.getElementById('grid').innerHTML = html;
-</script>
+<body class="editorial">
+<a class="skip" href="#content">跳到正文</a>
+<header class="topbar wrap" id="top">
+<a class="brand" href="/" aria-label="小明工作台首页"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 34" fill="#191915"><path d="M1 0h11v4H5v7H1zm38 0H28v4h7v7h4zM1 34h11v-4H5v-7H1zM39 34H28v-4h7v-7h4z"/><circle cx="20" cy="17" r="10.7" fill="#ef4526"/></svg><span>小明工作台</span></a>
+<nav id="nav" aria-label="主导航"><a href="/" >首页</a><a href="/projects/" aria-current="page">项目索引</a><a href="/creator/" >摄影</a><a href="/podcast/" >播客</a><a href="/field/" >教学与在地</a><a href="/tools/" >工具</a><a href="/about/" >关于</a>
+</nav>
+<div class="util"><span class="city"><span class="dial" aria-hidden="true"></span>常熟 <time id="time"></time></span>
+<button type="button" class="find" aria-label="搜索全站" title="搜索 ⌘ K" data-search><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="7.2"/><path d="m15.5 15.5 6 6"/></svg></button>
+<button type="button" class="burger" aria-label="菜单" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 8h22M1 16h22"/></svg><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5l14 14m0-14L5 19"/></svg></button></div></header>
+<main id="content" class="wrap"><header class="intro">
+<div><span class="over">Visual lab / AI 影像</span>
+<h1>生命与灵魂</h1></div>
+<div>
+<p>Life & Soul　本组为 AI 生成的视觉实验。</p><a class="textlink" href="/lit-visual/">返回系列 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a></div></header>
+<div class="inspo">
+<details><summary>摄影参考</summary>
+<p>Steve McCurry 的纪实肖像（色彩与眼神）、Sebastião Salgado《劳动者》的尊严凝视、Dorothea Lange 大萧条肖像中的人性重量。</p></details>
+<details><summary>文学锚点</summary>
+<p><em>《穷忙》The Working Poor</em> — 底层劳动者的尊严而非怜悯；<em>《印度礼记》</em> — 街头人物的神韵与生命力；失去与怀念 — 眼神中的记忆重量。</p></details>
+<details><summary>技术路线</summary>
+<p>gpt-image-2 · 35mm胶片质感 · 浅景深 · 环境肖像 · 自然光与钨丝灯混合</p></details></div>
+<details class="prompt"><summary>查看图像提示词</summary>
+<p><b>rajasthan_girl · 拉贾斯坦女孩</b><br>A young Rajasthani girl, 8 years old, in bright traditional clothing with mirror embroidery, standing in a desert village doorway, looking at camera with curious fearless eyes full of life and mischief, desert wind blowing her hair, late afternoon golden light, dust in the air, vivid colors against sand, documentary portrait, warm tones, shallow depth of field, 35mm film</p>
+<p><b>old_man_empty_chair · 老人与空椅子</b><br>An elderly man in his 80s, sitting in a sunlit living room, looking at an empty armchair beside him with tender grieving eyes full of memory, afternoon light through lace curtains, a half-finished cup of tea on the side table, the weight of absence visible in his posture, emotional documentary portrait, warm tones, shallow depth of field, 35mm film</p></details>
+<div class="gallery artWall"><a class="artframe" data-photo href="images/night_janitor_191717.webp"><img src="images/night_janitor_191717.webp" alt="夜班清洁工" loading="lazy" decoding="async" class=""><b>夜班清洁工</b><small>《穷忙》</small></a><a class="artframe" data-photo href="images/waitress_break_184843.webp"><img src="images/waitress_break_184843.webp" alt="女服务员休息" loading="lazy" decoding="async" class=""><b>女服务员休息</b><small>《穷忙》</small></a><a class="artframe" data-photo href="images/factory_worker_lunch_184922.webp"><img src="images/factory_worker_lunch_184922.webp" alt="工厂工人午餐" loading="lazy" decoding="async" class=""><b>工厂工人午餐</b><small>《穷忙》</small></a><a class="artframe" data-photo href="images/farm_worker_sunset_185007.webp"><img src="images/farm_worker_sunset_185007.webp" alt="农场工人日落" loading="lazy" decoding="async" class=""><b>农场工人日落</b><small>《穷忙》</small></a><a class="artframe" data-photo href="images/cashier_night_shift_185044.webp"><img src="images/cashier_night_shift_185044.webp" alt="便利店收银员" loading="lazy" decoding="async" class=""><b>便利店收银员</b><small>《穷忙》</small></a><a class="artframe" data-photo href="images/varanasi_old_man_191806.webp"><img src="images/varanasi_old_man_191806.webp" alt="瓦拉纳西苦行僧" loading="lazy" decoding="async" class=""><b>瓦拉纳西苦行僧</b><small>《印度礼记》</small></a><a class="artframe" data-photo href="images/rajasthan_girl_185442.webp"><img src="images/rajasthan_girl_185442.webp" alt="拉贾斯坦女孩" loading="lazy" decoding="async" class=""><b>拉贾斯坦女孩</b><small>《印度礼记》</small></a><a class="artframe" data-photo href="images/kolkata_rickshaw_185520.webp"><img src="images/kolkata_rickshaw_185520.webp" alt="加尔各答车夫" loading="lazy" decoding="async" class=""><b>加尔各答车夫</b><small>《印度礼记》</small></a><a class="artframe" data-photo href="images/kerala_boatman_185603.webp"><img src="images/kerala_boatman_185603.webp" alt="喀拉拉船夫" loading="lazy" decoding="async" class=""><b>喀拉拉船夫</b><small>《印度礼记》</small></a><a class="artframe" data-photo href="images/tibetan_refugee_woman_185641.webp"><img src="images/tibetan_refugee_woman_185641.webp" alt="西藏难民妇女" loading="lazy" decoding="async" class=""><b>西藏难民妇女</b><small>《印度礼记》</small></a><a class="artframe" data-photo href="images/old_man_empty_chair_190010.webp"><img src="images/old_man_empty_chair_190010.webp" alt="老人与空椅子" loading="lazy" decoding="async" class=""><b>老人与空椅子</b><small>失去与怀念</small></a><a class="artframe" data-photo href="images/widow_garden_191847.webp"><img src="images/widow_garden_191847.webp" alt="寡妇与玫瑰园" loading="lazy" decoding="async" class=""><b>寡妇与玫瑰园</b><small>失去与怀念</small></a><a class="artframe" data-photo href="images/portrait_eyes_story_190106.webp"><img src="images/portrait_eyes_story_190106.webp" alt="眼神特写" loading="lazy" decoding="async" class=""><b>眼神特写</b><small>通用</small></a><a class="artframe" data-photo href="images/portrait_father_son_190152.webp"><img src="images/portrait_father_son_190152.webp" alt="父子" loading="lazy" decoding="async" class=""><b>父子</b><small>通用</small></a></div>
+<div class="turnpage"><a class="jump" href="/lit-visual/">全部视觉实验 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a><a class="jump" href="/projects/">项目索引 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a></div>
+</main>
+<footer class="foot wrap">
+<div><a class="brand" href="/" aria-label="小明工作台首页"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 34" fill="#191915"><path d="M1 0h11v4H5v7H1zm38 0H28v4h7v7h4zM1 34h11v-4H5v-7H1zM39 34H28v-4h7v-7h4z"/><circle cx="20" cy="17" r="10.7" fill="#ef4526"/></svg><span>小明工作台</span></a><nav aria-label="站外主页"><a class="social" href="https://space.bilibili.com/14987">哔哩哔哩 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="social" href="https://www.xiaohongshu.com/user/profile/5ca42c54000000001603c81a">小红书 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="social" href="https://www.xiaoyuzhoufm.com/podcast/6106db87d8dd6e8d8f872427">小宇宙 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="social" href="https://github.com/smwswk">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+</nav><a class="backtop" href="#top">回顶部 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22V3M4 11l8-8 8 8"/></svg></a></div>
+<div class="legal"><span>© 2026 搞艺术的小明</span><span>常熟，中国 &nbsp; / &nbsp; 更新于 2026.12.15</span></div>
+</footer>
+<dialog id="lookup" aria-label="搜索小明工作台">
+<div class="qline"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="7.2"/><path d="m15.5 15.5 6 6"/></svg><input id="query" type="search" placeholder="搜索项目、单集、视频、工具…" aria-label="搜索关键词" autocomplete="off"><button data-close aria-label="关闭搜索"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5l14 14m0-14L5 19"/></svg></button></div>
+<div id="found" aria-live="polite"></div>
+<div id="hits"></div></dialog>
+<dialog id="loupe" aria-label="大图查看器"><button data-close aria-label="关闭大图"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+<figure><img alt=""><figcaption></figcaption></figure><button data-turn="-1" aria-label="上一张"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 12H3m8-8-8 8 8 8"/></svg></button><button data-turn="1" aria-label="下一张"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></button></dialog>
 </body>
 </html>
